@@ -222,7 +222,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.19</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.21</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -242,18 +242,7 @@
 
       <!-- Right: Game Stats + PWA Install + Overlays + Sound + Theme -->
       <div class="pointer-events-auto flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <!-- Game Stats Pill -->
-        <div id="hud-stats" class="hidden glass-panel shadow-glass rounded-2xl px-2.5 py-1.5 sm:px-3 sm:py-2 items-center gap-2 sm:gap-2.5 text-xs font-semibold">
-          <div id="hud-lives" class="flex items-center gap-0.5 text-rose-500" title="Оставшиеся жизни"></div>
-          <div id="hud-timer" class="hidden items-center gap-1 text-slate-700 dark:text-slate-200 tabular-nums" title="Время сессии">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
-            <span id="hud-timer-val">00:00</span>
-          </div>
-          <div class="flex items-center gap-0.5 text-amber-500" title="Серия верных ответов">
-            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-            <span id="hud-streak-val" class="tabular-nums">0</span>
-          </div>
-        </div>
+
 
 
 
@@ -366,7 +355,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[530]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.19</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.21</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -422,31 +411,46 @@
       </div>
     </div>
 
-    <!-- Compact Question Prompt Bar (centered below top row during gameplay so it never collides on mobile) -->
+    <!-- Unified Compact Gameplay HUD (Status + Question in one sleek bar) -->
     <div id="hud-center" class="hidden pointer-events-auto w-full max-w-md mx-auto">
-      <div id="prompt-card" class="glass-panel shadow-glass rounded-2xl px-3.5 py-2 text-center transition">
-        <div class="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          <span id="hud-progress">1 / 10</span>
-          <span>•</span>
-          <span id="hud-category-label" class="text-indigo-600 dark:text-indigo-400">Районы</span>
-          <span id="hud-attempt-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 text-[10px]">Попытка 2/2</span>
+      <div id="prompt-card" class="glass-panel shadow-glass rounded-2xl px-3.5 py-2 transition">
+        <div class="flex items-center justify-between gap-2 pb-1.5 mb-1 border-b border-slate-200/60 dark:border-white/10">
+          <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 min-w-0">
+            <span id="hud-progress" class="tabular-nums font-bold text-slate-700 dark:text-slate-200">1 / 10</span>
+            <span class="opacity-50">•</span>
+            <span id="hud-category-label" class="text-indigo-600 dark:text-indigo-400 truncate">Районы</span>
+            <span id="hud-attempt-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 text-[9px] font-bold shrink-0">2/2</span>
+          </div>
+          <div id="hud-stats" class="hidden items-center gap-2 text-[11px] font-semibold shrink-0">
+            <div id="hud-lives" class="flex items-center gap-0.5 text-rose-500" title="Оставшиеся жизни"></div>
+            <div id="hud-timer" class="hidden items-center gap-0.5 text-slate-600 dark:text-slate-300 tabular-nums" title="Время раунда">
+              <i data-lucide="clock" class="w-3 h-3 text-slate-400"></i>
+              <span id="hud-timer-val">00:00</span>
+            </div>
+            <div class="flex items-center gap-0.5 text-amber-500" title="Серия верных ответов">
+              <i data-lucide="flame" class="w-3 h-3"></i>
+              <span id="hud-streak-val" class="tabular-nums">0</span>
+            </div>
+          </div>
         </div>
-        <div class="flex items-center justify-center gap-1.5 flex-wrap mt-0.5">
-          <h2 id="hud-question-text" class="text-sm sm:text-base font-bold tracking-tight leading-snug">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="hud-question-text" class="text-sm sm:text-base font-extrabold tracking-tight leading-snug text-left truncate">
             Найдите объект
           </h2>
-          <button id="btn-hint" type="button" title="Факт-подсказка"
-            class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
-            <i data-lucide="lightbulb" class="w-3 h-3"></i>
-            <span class="hidden sm:inline">Подсказка</span>
-          </button>
-          <button id="btn-reveal" type="button" title="Показать ответ"
-            class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-            <i data-lucide="eye" class="w-3 h-3"></i>
-            <span class="hidden sm:inline">Ответ</span>
-          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-hint" type="button" title="Факт-подсказка"
+              class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[11px] font-semibold bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Подсказка</span>
+            </button>
+            <button id="btn-reveal" type="button" title="Показать ответ"
+              class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[11px] font-semibold bg-slate-100/90 dark:bg-zinc-800/90 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Ответ</span>
+            </button>
+          </div>
         </div>
-        <p id="hud-hint-text" class="hidden mt-1.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 bg-slate-100/85 dark:bg-slate-800/85 rounded-xl px-2.5 py-1.5 leading-snug"></p>
+        <p id="hud-hint-text" class="hidden mt-1.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 bg-slate-100/85 dark:bg-zinc-800/85 rounded-xl px-2.5 py-1.5 leading-snug text-left"></p>
       </div>
     </div>
   </header>
@@ -471,184 +475,165 @@
   <!-- NON-BLOCKING START PANEL (LEFT RAIL ON DESKTOP, BOTTOM SHEET MOBILE)  -->
   <!-- ===================================================================== -->
   <section id="menu-screen" class="fixed inset-x-0 bottom-0 md:inset-x-auto md:left-3 md:top-16 md:bottom-auto md:w-[348px] z-[520] pointer-events-none flex flex-col justify-end md:justify-start">
-    <div id="menu-card" class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl md:rounded-3xl w-full flex flex-col overflow-hidden transition-all duration-300 max-h-[64dvh] md:max-h-[calc(100dvh-5.25rem)]">
-      <!-- Compact Header + Collapse Handle (lets user peek full map anytime!) -->
-      <div id="menu-header-bar" class="px-4 pt-2.5 pb-2 border-b border-slate-200/60 dark:border-slate-700/60 shrink-0">
+    <div id="menu-card" class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl md:rounded-3xl w-full flex flex-col overflow-hidden transition-all duration-300 max-h-[66dvh] md:max-h-[calc(100dvh-5.25rem)]">
+      <!-- Slim Unified Profile Strip + Tabs (Zero duplicate headers!) -->
+      <div id="menu-header-bar" class="px-3.5 pt-2 pb-2.5 border-b border-slate-200/60 dark:border-white/10 shrink-0 space-y-2">
         <!-- Mobile Drag Pill -->
         <button id="btn-toggle-menu-sheet" type="button" aria-label="Свернуть или развернуть меню"
-          class="w-full flex flex-col items-center pb-1.5 md:hidden">
-          <span class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+          class="w-full flex flex-col items-center pb-0.5 md:hidden">
+          <span class="w-10 h-1 rounded-full bg-slate-300 dark:bg-zinc-600"></span>
         </button>
 
-        <div class="flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.19</span></p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-open-stats" type="button" title="Статистика и достижения"
-              class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200/80 dark:border-slate-700/80 transition text-xs font-bold">
-              <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-500"></i>
-              <span id="menu-overall-pct">0%</span>
-            </button>
-            <button id="btn-collapse-menu" type="button" title="Свернуть панель, чтобы рассмотреть карту"
-              class="p-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition">
-              <i id="icon-collapse-menu" data-lucide="chevron-down" class="w-4 h-4 text-slate-500 dark:text-slate-300"></i>
-            </button>
-          </div>
+        <!-- Single-Line Profile Strip + Collapse Toggle -->
+        <div class="flex items-center gap-1.5">
+          <button id="btn-rank-card" type="button" title="Открыть профиль, статистику и достижения"
+            class="flex-1 min-w-0 text-left px-2.5 py-1.5 rounded-xl bg-slate-100/80 dark:bg-zinc-900/75 hover:bg-indigo-50/80 dark:hover:bg-zinc-800/90 border border-slate-200/70 dark:border-white/10 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="menu-rank-emoji" class="text-sm leading-none shrink-0">🧳</span>
+                <span id="menu-rank-title" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">Турист у Вокзала</span>
+                <span id="menu-overall-pct" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-100/80 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300 shrink-0">0%</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px] font-bold shrink-0">
+                <span id="menu-daily-goal" class="text-emerald-600 dark:text-emerald-400" title="Цель на сегодня: 10 объектов">🎯 0/10</span>
+                <span id="menu-daily-streak" class="text-amber-500" title="Дней подряд">🔥 0</span>
+              </div>
+            </div>
+            <div class="h-1 rounded-full bg-slate-200/80 dark:bg-zinc-800 overflow-hidden mt-1.5">
+              <div id="menu-rank-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 transition-all duration-500" style="width: 4%"></div>
+            </div>
+          </button>
+
+          <button id="btn-collapse-menu" type="button" title="Свернуть панель, чтобы рассмотреть карту"
+            class="p-2 rounded-xl bg-slate-100/85 dark:bg-zinc-900/75 hover:bg-slate-200/80 dark:hover:bg-zinc-800 border border-slate-200/70 dark:border-white/10 transition shrink-0">
+            <i id="icon-collapse-menu" data-lucide="chevron-down" class="w-4 h-4 text-slate-500 dark:text-slate-300"></i>
+          </button>
+        </div>
+
+        <!-- Two-Tab Switcher: Quick Start vs Custom Round -->
+        <div id="menu-tabs-bar" class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-zinc-900/80 border border-slate-200/70 dark:border-white/10">
+          <button id="tab-menu-quick" type="button" data-menu-tab="quick"
+            class="menu-tab-btn py-1.5 px-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <span>🚀</span>
+            <span>Быстрый старт</span>
+          </button>
+          <button id="tab-menu-custom" type="button" data-menu-tab="custom"
+            class="menu-tab-btn py-1.5 px-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <span>🎛</span>
+            <span>Свой раунд</span>
+          </button>
         </div>
       </div>
 
       <!-- Scrollable Body -->
-      <div id="menu-body" class="p-3.5 sm:p-4 overflow-y-auto thin-scroll space-y-3 safe-bottom">
-        <!-- Player Rank, XP Bar & Daily Goal Card -->
-        <button id="btn-rank-card" type="button" title="Открыть профиль, ранги и достижения"
-          class="w-full text-left p-2.5 rounded-2xl bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/80 dark:from-indigo-950/60 dark:via-slate-800/80 dark:to-emerald-950/40 border border-indigo-200/70 dark:border-indigo-800/50 hover:border-indigo-400 transition group">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="menu-rank-emoji" class="text-lg leading-none shrink-0">🧳</span>
-              <div class="min-w-0">
-                <div id="menu-rank-title" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">Турист у Вокзала</div>
-                <div id="menu-rank-xp-text" class="text-[10px] font-semibold text-indigo-600 dark:text-indigo-300">0 / 500 XP</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <span id="menu-daily-goal" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white/85 dark:bg-slate-900/75 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60" title="Цель на сегодня: 10 объектов">🎯 0/10</span>
-              <span id="menu-daily-streak" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white/85 dark:bg-slate-900/75 text-amber-600 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60" title="Дней подряд">🔥 0</span>
-            </div>
-          </div>
-          <div class="h-1.5 rounded-full bg-white/80 dark:bg-slate-900/80 overflow-hidden">
-            <div id="menu-rank-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 transition-all duration-500" style="width: 4%"></div>
-          </div>
-        </button>
-        <!-- Guided Beginner Path (4 Steps) -->
-        <div id="beginner-path-box" class="p-2.5 rounded-2xl bg-slate-100/75 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Путь новичка</span>
+      <div id="menu-body" class="p-3.5 overflow-y-auto thin-scroll space-y-3">
+        <!-- TAB 1: QUICK START (1-Click Guided Path + Mistakes + Atlas) -->
+        <div id="menu-tab-quick" class="space-y-2.5">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Путь новичка — жми и играй</span>
             <span id="beginner-path-progress" class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">0 / 4</span>
           </div>
-          <div id="beginner-path-steps" class="grid grid-cols-2 gap-1.5"></div>
+          <div id="beginner-path-steps" class="space-y-1.5"></div>
+
+          <!-- Quick Utility Shortcuts (Mistakes & Atlas) -->
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
+            <button id="btn-quick-mistakes" type="button"
+              class="px-3 py-2 rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/75 dark:bg-rose-950/35 hover:bg-rose-100/80 dark:hover:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Ошибки</span>
+              <span id="quick-mistakes-badge" class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold bg-rose-500 text-white">0</span>
+            </button>
+            <button id="btn-quick-atlas" type="button"
+              class="px-3 py-2 rounded-xl border border-sky-200/80 dark:border-sky-900/60 bg-sky-50/75 dark:bg-sky-950/35 hover:bg-sky-100/80 dark:hover:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Атлас карты</span>
+            </button>
+          </div>
         </div>
 
-        <!-- 1. Categories (Compact Chips) -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">1. Наборы (можно сочетать)</h2>
+        <!-- TAB 2: CUSTOM ROUND (Clean Constructor) -->
+        <div id="menu-tab-custom" class="hidden space-y-3">
+          <!-- 1. Categories -->
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 px-0.5">Наборы (можно сочетать)</div>
+            <div id="category-selector" class="grid grid-cols-3 gap-1.5"></div>
+            <!-- Street Importance Tiers (shown when 'Улицы' is selected) -->
+            <div id="street-tier-wrap" class="hidden mt-2 p-2 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1.5">Уровень улиц</div>
+              <div id="street-tier-selector" class="grid grid-cols-3 gap-1"></div>
+            </div>
           </div>
-          <div id="category-selector" class="grid grid-cols-3 gap-1.5"></div>
-          <!-- Street Importance Tiers (shown when 'Улицы' is selected) -->
-          <div id="street-tier-wrap" class="hidden mt-2 p-2 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1.5">Уровень важности улиц</div>
-            <div id="street-tier-selector" class="grid grid-cols-3 gap-1"></div>
+
+          <!-- 2. Compact Single-Row Segmented Mode Selector -->
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 px-0.5">Режим</div>
+            <div id="mode-selector" class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-zinc-900/80 border border-slate-200/70 dark:border-white/10">
+              <button type="button" data-mode="atlas" class="mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Атлас</button>
+              <button type="button" data-mode="find" class="mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Найди</button>
+              <button type="button" data-mode="guess" class="mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Угадай</button>
+              <button type="button" data-mode="mistakes" class="mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1">
+                <span>Ошибки</span>
+                <span id="mistakes-count-badge" class="px-1 rounded-full text-[9px] font-extrabold bg-rose-500 text-white leading-tight">0</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <!-- 2. Game Mode (Compact 2x2) -->
-        <div>
-          <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">2. Режим игры</h2>
-          <div id="mode-selector" class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-mode="atlas"
-              class="mode-btn text-left p-2.5 rounded-2xl border transition flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-                <i data-lucide="book-open" class="w-4 h-4"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold leading-tight">Атлас</div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Изучить карту</div>
-              </div>
+          <!-- 3. Collapsible Round Settings -->
+          <div id="session-settings" class="rounded-2xl bg-slate-100/80 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10 overflow-hidden">
+            <button id="btn-toggle-round-opts" type="button"
+              class="w-full px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-white/5 transition">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigo-500"></i>
+                <span>Настройки раунда</span>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span id="round-opts-summary" class="text-[10px] text-slate-400">10 вопр. • 3 ❤️ • ⏱</span>
+                <i id="icon-round-opts" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
+              </span>
             </button>
-
-            <button type="button" data-mode="find"
-              class="mode-btn text-left p-2.5 rounded-2xl border transition flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <i data-lucide="crosshair" class="w-4 h-4"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold leading-tight">Найди</div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Ткнуть на карте</div>
-              </div>
-            </button>
-
-            <button type="button" data-mode="guess"
-              class="mode-btn text-left p-2.5 rounded-2xl border transition flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="help-circle" class="w-4 h-4"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold leading-tight">Угадай</div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Выбрать название</div>
-              </div>
-            </button>
-
-            <button type="button" data-mode="mistakes"
-              class="mode-btn text-left p-2.5 rounded-2xl border transition flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1">
-                  <span class="text-xs font-bold leading-tight">Ошибки</span>
-                  <span id="mistakes-count-badge" class="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-rose-500 text-white">0</span>
+            <div id="round-opts-body" class="hidden px-2.5 pb-2.5 pt-1 border-t border-slate-200/60 dark:border-white/10 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Вопросов:</span>
+                <div class="inline-flex rounded-xl bg-white/90 dark:bg-zinc-900/80 p-0.5 border border-slate-200/80 dark:border-white/10">
+                  <button type="button" data-qcount="10" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">10</button>
+                  <button type="button" data-qcount="20" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">20</button>
+                  <button type="button" data-qcount="all" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Все</button>
                 </div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Умный повтор</div>
               </div>
-            </button>
-          </div>
-        </div>
 
-        <!-- 3. Collapsible Session Settings (clean first screen!) -->
-        <div id="session-settings" class="rounded-2xl bg-slate-100/80 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10 overflow-hidden">
-          <button id="btn-toggle-round-opts" type="button"
-            class="w-full px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-white/5 transition">
-            <span class="flex items-center gap-1.5">
-              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigo-500"></i>
-              <span>Настройки раунда</span>
-            </span>
-            <span class="flex items-center gap-1.5">
-              <span id="round-opts-summary" class="text-[10px] text-slate-400">10 вопр. • 3 ❤️ • ⏱</span>
-              <i id="icon-round-opts" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
-            </span>
-          </button>
-          <div id="round-opts-body" class="hidden px-2.5 pb-2.5 pt-1 border-t border-slate-200/60 dark:border-white/10 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Вопросов:</span>
-            <div class="inline-flex rounded-xl bg-white/90 dark:bg-slate-900/80 p-0.5 border border-slate-200/80 dark:border-slate-700/80">
-              <button type="button" data-qcount="10" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">10</button>
-              <button type="button" data-qcount="20" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">20</button>
-              <button type="button" data-qcount="all" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Все</button>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                  <input id="opt-lives" type="checkbox" checked class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
+                  <span>3 жизни ❤️</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                  <input id="opt-timer" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+                  <span>Таймер ⏱</span>
+                </label>
+              </div>
+
+              <!-- Sub-mode picker for Mistakes -->
+              <div id="mistakes-submode-row" class="hidden pt-2 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Формат:</span>
+                <div class="inline-flex rounded-xl bg-white/90 dark:bg-zinc-900/80 p-0.5 border border-slate-200/80 dark:border-white/10">
+                  <button type="button" data-msub="find" class="msub-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Найди</button>
+                  <button type="button" data-msub="guess" class="msub-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Угадай</button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-slate-700 dark:text-slate-200">
-              <input id="opt-lives" type="checkbox" checked class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
-              <span>3 жизни ❤️</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-slate-700 dark:text-slate-200">
-              <input id="opt-timer" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
-              <span>Таймер ⏱</span>
-            </label>
-          </div>
-
-          <!-- Sub-mode picker for Mistakes -->
-          <div id="mistakes-submode-row" class="hidden pt-2 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Формат:</span>
-            <div class="inline-flex rounded-xl bg-white/90 dark:bg-zinc-900/80 p-0.5 border border-slate-200/80 dark:border-white/10">
-              <button type="button" data-msub="find" class="msub-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Найди</button>
-              <button type="button" data-msub="guess" class="msub-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Угадай</button>
-            </div>
-          </div>
-          </div>
+          <!-- Inline Warning -->
+          <div id="menu-warning" class="hidden px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[11px] text-amber-800 dark:text-amber-200 leading-snug"></div>
         </div>
+      </div>
 
-        <!-- Inline Warning -->
-        <div id="menu-warning" class="hidden px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-[11px] text-amber-800 dark:text-amber-200 leading-snug"></div>
-
-        <!-- Primary CTA -->
+      <!-- Sticky CTA Footer (Always visible without scrolling in Custom Round tab!) -->
+      <div id="menu-footer" class="hidden px-3.5 pb-3 pt-2 border-t border-slate-200/60 dark:border-white/10 shrink-0 safe-bottom">
         <button id="btn-start-game" type="button"
-          class="game-btn-3d border-indigo-800/40 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition active:scale-[0.99] flex items-center justify-center gap-2">
+          class="game-btn-3d border-indigo-800/40 w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition active:scale-[0.99] flex items-center justify-center gap-2">
           <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-          <span id="btn-start-label">Начать тренировку</span>
+          <span id="btn-start-label">Начать игру</span>
         </button>
       </div>
     </div>
@@ -1035,12 +1020,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.19"></script>
+  <script src="./minsk-data.js?v=0.21"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.19';
+      const APP_VERSION = '0.21';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1463,6 +1448,7 @@
         useLives: true,
         useTimer: true,
         menuCollapsed: false,
+        menuTab: 'quick',
         atlasHeatmap: false,
 
         screen: 'menu',
@@ -2517,11 +2503,33 @@
         return Math.round((mastered / DATA.objects.length) * 100);
       }
 
+      function applyMenuTabUI() {
+        const isQuick = state.menuTab === 'quick';
+        const qPane = document.getElementById('menu-tab-quick');
+        const cPane = document.getElementById('menu-tab-custom');
+        const footer = document.getElementById('menu-footer');
+        if (qPane) qPane.classList.toggle('hidden', !isQuick);
+        if (cPane) cPane.classList.toggle('hidden', isQuick);
+        if (footer) footer.classList.toggle('hidden', isQuick || state.menuCollapsed);
+        document.querySelectorAll('.menu-tab-btn').forEach((btn) => {
+          const active = btn.dataset.menuTab === state.menuTab;
+          btn.className = `menu-tab-btn py-1.5 px-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+            active
+              ? 'bg-white dark:bg-zinc-800 text-indigo-600 dark:text-indigo-300 shadow-sm'
+              : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+          }`;
+        });
+      }
+
       function applyMenuCollapsedUI() {
         const body = document.getElementById('menu-body');
+        const tabs = document.getElementById('menu-tabs-bar');
+        const footer = document.getElementById('menu-footer');
         const icon = document.getElementById('icon-collapse-menu');
-        body.classList.toggle('hidden', state.menuCollapsed);
-        icon.setAttribute('data-lucide', state.menuCollapsed ? 'chevron-up' : 'chevron-down');
+        if (body) body.classList.toggle('hidden', state.menuCollapsed);
+        if (tabs) tabs.classList.toggle('hidden', state.menuCollapsed);
+        if (footer) footer.classList.toggle('hidden', state.menuCollapsed || state.menuTab === 'quick');
+        if (icon) icon.setAttribute('data-lucide', state.menuCollapsed ? 'chevron-up' : 'chevron-down');
         lucide.createIcons();
       }
 
@@ -2551,8 +2559,12 @@
         updatePlayerRankCard();
         renderBeginnerPath();
         updateRoundOptsSummary();
+        applyMenuTabUI();
         const mistakesCount = getMistakeObjectIds().length;
-        document.getElementById('mistakes-count-badge').textContent = String(mistakesCount);
+        const mBadge = document.getElementById('mistakes-count-badge');
+        if (mBadge) mBadge.textContent = String(mistakesCount);
+        const qmBadge = document.getElementById('quick-mistakes-badge');
+        if (qmBadge) qmBadge.textContent = String(mistakesCount);
 
         // Categories (Compact 3-col cards)
         const catWrap = document.getElementById('category-selector');
@@ -2631,13 +2643,13 @@
           });
         }
 
-        // Mode buttons
+        // Mode segmented buttons (compact single-row)
         document.querySelectorAll('.mode-btn').forEach((btn) => {
           const active = btn.dataset.mode === state.selectedMode;
-          btn.className = `mode-btn text-left p-2.5 rounded-2xl border transition flex items-center gap-2.5 ${
+          btn.className = `mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 ${
             active
-              ? 'border-indigo-500 bg-indigo-50/90 dark:bg-indigo-950/60 ring-2 ring-indigo-500/20'
-              : 'border-slate-200/90 dark:border-slate-700/80 bg-white/60 dark:bg-slate-800/50 hover:border-slate-300 dark:hover:border-slate-600'
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
           }`;
         });
 
@@ -2733,6 +2745,8 @@
       // MODE 1: ATLAS
       // =======================================================================
       function startAtlasMode() {
+        document.getElementById('menu-screen').classList.add('hidden');
+        document.getElementById('summary-modal').classList.add('hidden');
         state.screen = 'atlas';
         state.atlasFilterCat = 'all';
         state.atlasQuery = '';
@@ -2958,6 +2972,8 @@
       // =======================================================================
       function startGameSession(playMode, isMistakesRun, customIds = null) {
         stopTimers();
+        document.getElementById('menu-screen').classList.add('hidden');
+        document.getElementById('summary-modal').classList.add('hidden');
         state.screen = 'play';
         state.activePlayMode = playMode;
         state.isMistakesRun = isMistakesRun;
@@ -3759,7 +3775,7 @@
         },
         {
           id: 'step_all_streets',
-          title: '4. Все 51 улица',
+          title: '4. Все улицы (51)',
           cats: ['streets'],
           tiers: [1, 2, 3],
           done: (p) => DATA.objects.filter((o) => o.category === 'streets').filter((o) => isMastered(p, o.id)).length >= 35
@@ -3782,22 +3798,35 @@
         BEGINNER_STEPS.forEach((st, idx) => {
           const isDone = st.done(state.progress);
           const isNext = idx === firstPendingIdx;
+          const stepObjs = DATA.objects.filter((o) => st.cats.includes(o.category) && (o.category !== 'streets' || !o.tier || st.tiers.includes(o.tier)));
+          const stepMastered = stepObjs.filter((o) => isMastered(state.progress, o.id)).length;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-left flex items-center justify-between gap-1 border transition ${
+          btn.className = `w-full px-3 py-2 rounded-2xl text-xs font-bold text-left flex items-center justify-between gap-2 border transition ${
             isDone
               ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300/70 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300'
               : isNext
-                ? 'bg-indigo-50/95 dark:bg-indigo-950/50 border-indigo-400/80 dark:border-indigo-700 text-indigo-700 dark:text-indigo-200 shadow-sm'
-                : 'bg-white/75 dark:bg-zinc-800/70 border-slate-200/70 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
+                ? 'bg-indigo-50/95 dark:bg-indigo-950/55 border-indigo-400/80 dark:border-indigo-700 text-indigo-700 dark:text-indigo-200 shadow-sm'
+                : 'bg-white/75 dark:bg-zinc-900/70 border-slate-200/70 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
           }`;
-          btn.innerHTML = `<span class="truncate">${st.title}</span><span class="shrink-0">${isDone ? '✓' : (isNext ? '▶' : '')}</span>`;
+          const badgeHtml = isDone
+            ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Готово ✓</span>'
+            : isNext
+              ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-600 text-white">Играть ▶</span>'
+              : `<span class="text-[10px] font-semibold text-slate-400 tabular-nums">${stepMastered}/${stepObjs.length}</span>`;
+          btn.innerHTML = `
+            <div class="min-w-0">
+              <div class="truncate leading-tight">${st.title}</div>
+              <div class="text-[10px] font-medium opacity-70 mt-0.5">${stepMastered} из ${stepObjs.length} изучено</div>
+            </div>
+            <div class="shrink-0">${badgeHtml}</div>
+          `;
           btn.addEventListener('click', () => {
             playTone('click');
             state.selectedCategories = [...st.cats];
             state.selectedStreetTiers = [...st.tiers];
             state.selectedMode = 'find';
-            updateMenuUI();
+            renderMenu();
             startGameSession('find', false);
           });
           wrap.appendChild(btn);
@@ -4113,10 +4142,41 @@
       // Stats Modal controls
       const rankCardBtn = document.getElementById('btn-rank-card');
       if (rankCardBtn) rankCardBtn.addEventListener('click', () => { playTone('click'); openStatsModal(); });
-      document.getElementById('btn-open-stats').addEventListener('click', () => {
-        playTone('click');
-        openStatsModal();
+
+      // Menu Tabs (Quick Start vs Custom Round)
+      document.querySelectorAll('.menu-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          state.menuTab = btn.dataset.menuTab;
+          if (state.menuCollapsed) {
+            state.menuCollapsed = false;
+            applyMenuCollapsedUI();
+          }
+          applyMenuTabUI();
+        });
       });
+
+      // Quick Start utility buttons (Mistakes & Atlas)
+      const qMistakesBtn = document.getElementById('btn-quick-mistakes');
+      if (qMistakesBtn) {
+        qMistakesBtn.addEventListener('click', () => {
+          playTone('click');
+          const ids = getMistakeObjectIds();
+          if (!ids.length) {
+            showToast('Пока нет ошибок для повторения — отлично!', 'success');
+            return;
+          }
+          startGameSession('find', true);
+        });
+      }
+      const qAtlasBtn = document.getElementById('btn-quick-atlas');
+      if (qAtlasBtn) {
+        qAtlasBtn.addEventListener('click', () => {
+          playTone('click');
+          state.selectedMode = 'atlas';
+          startAtlasMode();
+        });
+      }
       document.getElementById('btn-close-stats').addEventListener('click', () => {
         document.getElementById('stats-modal').classList.add('hidden');
       });
@@ -4155,9 +4215,7 @@
       function syncVersionUI() {
         const label = `v${currentAppVersion}`;
         const b1 = document.getElementById('brand-version-badge');
-        const b2 = document.getElementById('menu-version-text');
         if (b1) b1.textContent = label;
-        if (b2) b2.textContent = label;
       }
 
       function compareVersions(a, b) {
