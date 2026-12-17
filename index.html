@@ -159,6 +159,51 @@
     .dark .thin-scroll::-webkit-scrollbar-thumb {
       background: rgba(100, 116, 139, 0.5);
     }
+
+    /* Game Feel Animations & Tactile 3D Buttons (v0.16) */
+    .game-btn-3d {
+      border-bottom-width: 4px;
+      transition: transform 0.1s ease, border-bottom-width 0.1s ease, filter 0.15s ease;
+    }
+    .game-btn-3d:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    @keyframes floatScoreUp {
+      0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      18%  { opacity: 1; transform: translate(-50%, -10px) scale(1.06); }
+      75%  { opacity: 1; transform: translate(-50%, -34px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50px) scale(0.95); }
+    }
+    .map-float-badge {
+      position: fixed;
+      z-index: 640;
+      pointer-events: none;
+      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    @keyframes starPopIn {
+      0%   { opacity: 0; transform: scale(0.3) rotate(-25deg); }
+      65%  { opacity: 1; transform: scale(1.25) rotate(8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .star-pop {
+      display: inline-block;
+      animation: starPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes confettiFall {
+      0%   { opacity: 1; transform: translate3d(0, -10px, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate3d(var(--cx, 20px), 100vh, 0) rotate(var(--cr, 540deg)); }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 700;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: confettiFall var(--cd, 2.2s) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    }
   </style>
 </head>
 <body class="h-full w-full text-slate-900 dark:text-slate-100 select-none">
@@ -177,7 +222,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.15</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.19</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -188,10 +233,10 @@
           <i data-lucide="search" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-indigo-500"></i>
           <span class="hidden sm:inline">Список</span>
         </button>
-        <button id="btn-atlas-heatmap-top" type="button" title="Тепловая карта знаний"
+        <button id="btn-atlas-heatmap-top" type="button" title="Карта знаний"
           class="hidden glass-panel shadow-glass rounded-2xl p-2 sm:px-3 sm:py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 shrink-0">
           <i data-lucide="flame" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-500"></i>
-          <span class="hidden sm:inline">Теплокарта</span>
+          <span class="hidden sm:inline">Карта знаний</span>
         </button>
       </div>
 
@@ -210,19 +255,7 @@
           </div>
         </div>
 
-        <!-- Check App Update Button -->
-        <button id="btn-check-update" type="button" title="Проверить обновление приложения"
-          class="glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 flex items-center gap-1.5">
-          <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-500"></i>
-          <span class="hidden lg:inline text-xs font-semibold">Обновить</span>
-        </button>
 
-        <!-- Install as Web App (PWA) Button -->
-        <button id="btn-install-pwa" type="button" title="Сохранить как веб-приложение (PWA)"
-          class="glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 flex items-center gap-1.5">
-          <i data-lucide="smartphone" class="w-4 h-4 text-indigo-500"></i>
-          <span class="hidden lg:inline text-xs font-semibold">Установить</span>
-        </button>
 
         <!-- Reference Overlays Popover -->
         <div class="relative">
@@ -322,17 +355,70 @@
           </div>
         </div>
 
-        <!-- Sound Toggle -->
-        <button id="btn-sound" type="button" title="Звуковые эффекты"
-          class="glass-panel shadow-glass rounded-2xl p-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
-          <i id="icon-sound" data-lucide="volume-2" class="w-4 h-4 text-slate-600 dark:text-slate-300"></i>
-        </button>
+        <!-- Unified Settings Popover (Theme 3-way, Sound, PWA, Update, Onboarding) -->
+        <div class="relative">
+          <button id="btn-settings" type="button" title="Настройки, тема и помощь"
+            class="glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-zinc-800 transition active:scale-95 flex items-center gap-1.5">
+            <i data-lucide="settings" class="w-4 h-4 text-slate-700 dark:text-slate-200"></i>
+            <span class="hidden sm:inline text-xs font-semibold">Настройки</span>
+          </button>
 
-        <!-- Theme Toggle -->
-        <button id="btn-theme" type="button" title="Светлая / Тёмная тема"
-          class="glass-panel shadow-glass rounded-2xl p-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
-          <i id="icon-theme" data-lucide="moon" class="w-4 h-4 text-slate-600 dark:text-amber-300"></i>
-        </button>
+          <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[530]">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.19</span>
+            </div>
+
+            <!-- 3-way Theme Selector -->
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-zinc-900/90 border border-slate-200/70 dark:border-white/10">
+              <button type="button" data-theme-choice="light"
+                class="theme-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex flex-col items-center gap-0.5">
+                <span>☀️</span>
+                <span>Светлая</span>
+              </button>
+              <button type="button" data-theme-choice="dark-ui"
+                class="theme-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex flex-col items-center gap-0.5">
+                <span>🌗</span>
+                <span>Тёмное меню</span>
+              </button>
+              <button type="button" data-theme-choice="dark"
+                class="theme-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex flex-col items-center gap-0.5">
+                <span>🌙</span>
+                <span>Ночная</span>
+              </button>
+            </div>
+
+            <!-- Quick Toggles & Actions -->
+            <div class="space-y-1 pt-1 border-t border-slate-200/70 dark:border-white/10">
+              <button id="btn-sound" type="button"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
+                <span class="flex items-center gap-2">
+                  <i id="icon-sound" data-lucide="volume-2" class="w-4 h-4 text-indigo-500"></i>
+                  <span>Звуковые эффекты</span>
+                </span>
+                <span id="sound-status-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">ВКЛ</span>
+              </button>
+
+              <button id="btn-open-onboarding" type="button"
+                class="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
+                <i data-lucide="compass" class="w-4 h-4 text-sky-500"></i>
+                <span>Как играть (обучение)</span>
+              </button>
+
+              <button id="btn-install-pwa" type="button"
+                class="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
+                <i data-lucide="smartphone" class="w-4 h-4 text-indigo-500"></i>
+                <span>Установить как приложение</span>
+              </button>
+
+              <button id="btn-check-update" type="button"
+                class="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
+                <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-500"></i>
+                <span>Проверить обновление</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -397,7 +483,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.15</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.19</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-open-stats" type="button" title="Статистика и достижения"
@@ -414,7 +500,36 @@
       </div>
 
       <!-- Scrollable Body -->
-      <div id="menu-body" class="p-3.5 sm:p-4 overflow-y-auto thin-scroll space-y-3.5 safe-bottom">
+      <div id="menu-body" class="p-3.5 sm:p-4 overflow-y-auto thin-scroll space-y-3 safe-bottom">
+        <!-- Player Rank, XP Bar & Daily Goal Card -->
+        <button id="btn-rank-card" type="button" title="Открыть профиль, ранги и достижения"
+          class="w-full text-left p-2.5 rounded-2xl bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/80 dark:from-indigo-950/60 dark:via-slate-800/80 dark:to-emerald-950/40 border border-indigo-200/70 dark:border-indigo-800/50 hover:border-indigo-400 transition group">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="menu-rank-emoji" class="text-lg leading-none shrink-0">🧳</span>
+              <div class="min-w-0">
+                <div id="menu-rank-title" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">Турист у Вокзала</div>
+                <div id="menu-rank-xp-text" class="text-[10px] font-semibold text-indigo-600 dark:text-indigo-300">0 / 500 XP</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span id="menu-daily-goal" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white/85 dark:bg-slate-900/75 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60" title="Цель на сегодня: 10 объектов">🎯 0/10</span>
+              <span id="menu-daily-streak" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white/85 dark:bg-slate-900/75 text-amber-600 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60" title="Дней подряд">🔥 0</span>
+            </div>
+          </div>
+          <div class="h-1.5 rounded-full bg-white/80 dark:bg-slate-900/80 overflow-hidden">
+            <div id="menu-rank-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 transition-all duration-500" style="width: 4%"></div>
+          </div>
+        </button>
+        <!-- Guided Beginner Path (4 Steps) -->
+        <div id="beginner-path-box" class="p-2.5 rounded-2xl bg-slate-100/75 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Путь новичка</span>
+            <span id="beginner-path-progress" class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">0 / 4</span>
+          </div>
+          <div id="beginner-path-steps" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+
         <!-- 1. Categories (Compact Chips) -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
@@ -439,7 +554,7 @@
               </div>
               <div class="min-w-0">
                 <div class="text-xs font-bold leading-tight">Атлас</div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Поиск и факты</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Изучить карту</div>
               </div>
             </button>
 
@@ -450,7 +565,7 @@
               </div>
               <div class="min-w-0">
                 <div class="text-xs font-bold leading-tight">Найди</div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Клик на карте</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Ткнуть на карте</div>
               </div>
             </button>
 
@@ -461,7 +576,7 @@
               </div>
               <div class="min-w-0">
                 <div class="text-xs font-bold leading-tight">Угадай</div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">4 вар. / ввод</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Выбрать название</div>
               </div>
             </button>
 
@@ -475,14 +590,26 @@
                   <span class="text-xs font-bold leading-tight">Ошибки</span>
                   <span id="mistakes-count-badge" class="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-rose-500 text-white">0</span>
                 </div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Повторение</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Умный повтор</div>
               </div>
             </button>
           </div>
         </div>
 
-        <!-- 3. Session Settings -->
-        <div id="session-settings" class="p-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/65 border border-slate-200/70 dark:border-slate-700/60 space-y-2">
+        <!-- 3. Collapsible Session Settings (clean first screen!) -->
+        <div id="session-settings" class="rounded-2xl bg-slate-100/80 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10 overflow-hidden">
+          <button id="btn-toggle-round-opts" type="button"
+            class="w-full px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-white/5 transition">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigo-500"></i>
+              <span>Настройки раунда</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span id="round-opts-summary" class="text-[10px] text-slate-400">10 вопр. • 3 ❤️ • ⏱</span>
+              <i id="icon-round-opts" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
+            </span>
+          </button>
+          <div id="round-opts-body" class="hidden px-2.5 pb-2.5 pt-1 border-t border-slate-200/60 dark:border-white/10 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Вопросов:</span>
             <div class="inline-flex rounded-xl bg-white/90 dark:bg-slate-900/80 p-0.5 border border-slate-200/80 dark:border-slate-700/80">
@@ -504,12 +631,13 @@
           </div>
 
           <!-- Sub-mode picker for Mistakes -->
-          <div id="mistakes-submode-row" class="hidden pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">
+          <div id="mistakes-submode-row" class="hidden pt-2 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2">
             <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Формат:</span>
-            <div class="inline-flex rounded-xl bg-white/90 dark:bg-slate-900/80 p-0.5 border border-slate-200/80 dark:border-slate-700/80">
+            <div class="inline-flex rounded-xl bg-white/90 dark:bg-zinc-900/80 p-0.5 border border-slate-200/80 dark:border-white/10">
               <button type="button" data-msub="find" class="msub-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Найди</button>
               <button type="button" data-msub="guess" class="msub-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Угадай</button>
             </div>
+          </div>
           </div>
         </div>
 
@@ -518,7 +646,7 @@
 
         <!-- Primary CTA -->
         <button id="btn-start-game" type="button"
-          class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition active:scale-[0.99] flex items-center justify-center gap-2">
+          class="game-btn-3d border-indigo-800/40 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition active:scale-[0.99] flex items-center justify-center gap-2">
           <i data-lucide="play" class="w-4 h-4 fill-current"></i>
           <span id="btn-start-label">Начать тренировку</span>
         </button>
@@ -548,7 +676,7 @@
           class="w-full px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center justify-between gap-2 bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition">
           <span class="flex items-center gap-1.5">
             <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500"></i>
-            <span>Тепловая карта знаний</span>
+            <span>Карта знаний</span>
           </span>
           <span id="atlas-heatmap-pill" class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-300">ВЫКЛ</span>
         </button>
@@ -614,7 +742,7 @@
         <button id="btn-atlas-next" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">След. →</button>
       </div>
       <button id="btn-next-after-miss" type="button"
-        class="hidden w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+        class="hidden game-btn-3d border-indigo-800/50 w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
         <span>Следующий вопрос</span>
         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
       </button>
@@ -669,11 +797,14 @@
   <!-- ===================================================================== -->
   <div id="summary-modal" class="hidden fixed inset-0 z-[650] flex items-center justify-center p-4 bg-slate-900/40 dark:bg-slate-950/70 backdrop-blur-sm">
     <div class="glass-panel shadow-glass-lg rounded-3xl w-full max-w-md p-5 sm:p-6 text-center max-h-[90dvh] overflow-y-auto thin-scroll">
-      <div id="summary-icon-wrap" class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center shadow-lg mb-3">
-        <i data-lucide="award" class="w-6 h-6"></i>
+      <div id="summary-stars" class="flex items-center justify-center gap-2 text-3xl sm:text-4xl mb-2 select-none"></div>
+      <h2 id="summary-title" class="text-lg sm:text-xl font-extrabold">Раунд завершён!</h2>
+      <p id="summary-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+      <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-700/60 text-xs font-extrabold text-amber-700 dark:text-amber-300">
+        <span id="sum-xp-earned">+0 XP</span>
+        <span class="opacity-50">•</span>
+        <span id="sum-rank-label">🧳 Турист у Вокзала</span>
       </div>
-      <h2 id="summary-title" class="text-lg sm:text-xl font-extrabold">Сессия завершена!</h2>
-      <p id="summary-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
 
       <div class="grid grid-cols-3 gap-2 my-4">
         <div class="p-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80">
@@ -875,15 +1006,41 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- 3-STEP FRIENDLY ONBOARDING MODAL (SHOWN ONCE TO NEW USERS)            -->
+  <!-- ===================================================================== -->
+  <div id="onboarding-modal" class="hidden fixed inset-0 z-[680] flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel shadow-glass-lg rounded-3xl w-full max-w-sm p-5 sm:p-6 text-center">
+      <div id="ob-emoji" class="text-4xl mb-2.5">🗺️</div>
+      <div class="flex items-center justify-center gap-1.5 mb-3">
+        <span id="ob-dot-0" class="w-5 h-1.5 rounded-full bg-indigo-500 transition-all"></span>
+        <span id="ob-dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 transition-all"></span>
+        <span id="ob-dot-2" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 transition-all"></span>
+      </div>
+      <h2 id="ob-title" class="text-lg font-extrabold leading-snug">Добро пожаловать в MinskGe!</h2>
+      <p id="ob-desc" class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex flex-col gap-2">
+        <button id="btn-ob-next" type="button"
+          class="game-btn-3d border-indigo-800/40 w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-sm shadow-lg transition">
+          Далее →
+        </button>
+        <button id="btn-ob-skip" type="button"
+          class="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">
+          Пропустить
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.15"></script>
+  <script src="./minsk-data.js?v=0.19"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.15';
+      const APP_VERSION = '0.19';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -940,8 +1097,63 @@
             const masteredCount = DATA.objects.filter((o) => isMastered(p, o.id)).length;
             return masteredCount / DATA.objects.length >= 0.8;
           }
+        },
+        {
+          id: 'flawless_round',
+          title: 'Безупречный раунд',
+          desc: 'Пройдите раунд из 5+ вопросов со 100% точностью',
+          icon: 'sparkles',
+          check: (p) => p.perfectSessions >= 1
+        },
+        {
+          id: 'night_owl',
+          title: 'Ночной Минск',
+          desc: 'Завершите раунд в тёмной теме',
+          icon: 'moon',
+          check: (p) => (p.nightSessions || 0) >= 1
+        },
+        {
+          id: 'daily_goal_done',
+          title: 'Цель дня',
+          desc: 'Ответьте на 10 объектов за один день',
+          icon: 'target',
+          check: (p) => (p.dailyGoalCompletions || 0) >= 1 || (p.todayCount || 0) >= 10
         }
       ];
+
+      const MINSK_RANKS = [
+        { minXp: 0,     emoji: '🧳', title: 'Турист у Вокзала' },
+        { minXp: 500,   emoji: '🚇', title: 'Пассажир метро' },
+        { minXp: 1500,  emoji: '🚶', title: 'Знаток центра' },
+        { minXp: 3000,  emoji: '🧭', title: 'Навигатор районов' },
+        { minXp: 5500,  emoji: '🛣️', title: 'Мастер проспектов' },
+        { minXp: 9000,  emoji: '🏛️', title: 'Хранитель Минска' },
+        { minXp: 14000, emoji: '👑', title: 'Легенда Минска' }
+      ];
+
+      function getRankInfo(xp) {
+        const val = Math.max(0, Math.floor(xp || 0));
+        let idx = 0;
+        for (let i = 0; i < MINSK_RANKS.length; i++) {
+          if (val >= MINSK_RANKS[i].minXp) idx = i;
+        }
+        const cur = MINSK_RANKS[idx];
+        const next = MINSK_RANKS[idx + 1] || null;
+        const pct = next
+          ? Math.min(100, Math.max(4, Math.round(((val - cur.minXp) / (next.minXp - cur.minXp)) * 100)))
+          : 100;
+        return { cur, next, xp: val, pct };
+      }
+
+      function getTodayIso() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getYesterdayIso() {
+        const d = new Date(Date.now() - 86400000);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
 
       // =======================================================================
       // PWA MANIFEST & SERVICE WORKER SETUP
@@ -1170,7 +1382,7 @@
         }
       }
 
-      function playTone(type) {
+      function playTone(type, streakStep) {
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
@@ -1180,11 +1392,14 @@
         gain.connect(ctx.destination);
 
         if (type === 'correct') {
+          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+          const sIdx = Math.min(scale.length - 1, Math.max(0, (streakStep || 1) - 1));
+          const baseFreq = scale[sIdx];
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.498, now + 0.12);
           gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
           osc.start(now);
           osc.stop(now + 0.26);
         } else if (type === 'wrong') {
@@ -1260,9 +1475,12 @@
         lives: 3,
         streak: 0,
         sessionBestStreak: 0,
+        sessionXp: 0,
         correctCount: 0,
+        firstTryCorrectCount: 0,
         answeredCount: 0,
         sessionMistakeIds: [],
+        sessionMistakeClicks: 0,
         timerSeconds: 0,
         timerHandle: null,
         autoNextHandle: null,
@@ -1278,6 +1496,15 @@
       // =======================================================================
       // LEAFLET MAP SETUP
       // =======================================================================
+      // Pre-render vector layers far beyond the viewport (250% buffer in all directions)
+      // so streets, districts, metro & rivers NEVER clip while dragging on mobile or desktop!
+      if (L.SVG && L.SVG.prototype && L.SVG.prototype.options) {
+        L.SVG.prototype.options.padding = 2.5;
+      }
+      if (L.Canvas && L.Canvas.prototype && L.Canvas.prototype.options) {
+        L.Canvas.prototype.options.padding = 2.5;
+      }
+
       const map = L.map('map', {
         center: DATA.meta.center,
         zoom: DATA.meta.defaultZoom,
@@ -1298,21 +1525,31 @@
 
       let tileLayer = null;
       function applyTheme(theme) {
-        state.prefs.theme = theme;
-        savePrefs();
-        document.documentElement.classList.toggle('dark', theme === 'dark');
+        const mode = (theme === 'dark' || theme === 'dark-ui' || theme === 'light') ? theme : 'light';
+        state.prefs.theme = mode;
+        state.progress.uiTheme = mode;
+        saveProgress();
+        const uiIsDark = (mode === 'dark' || mode === 'dark-ui');
+        const mapIsDark = (mode === 'dark');
+        document.documentElement.classList.toggle('dark', uiIsDark);
         const metaTheme = document.getElementById('meta-theme-color');
-        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0f172a' : '#4f46e5');
+        if (metaTheme) metaTheme.setAttribute('content', uiIsDark ? '#18181b' : '#4f46e5');
         if (tileLayer) map.removeLayer(tileLayer);
-        tileLayer = L.tileLayer(TILE_URLS[theme], {
+        tileLayer = L.tileLayer(mapIsDark ? TILE_URLS.dark : TILE_URLS.light, {
           maxZoom: 16,
+          keepBuffer: 8,
+          updateWhenIdle: false,
+          updateWhenZooming: false,
           attribution: '&copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
         }).addTo(map);
-        const iconEl = document.getElementById('icon-theme');
-        if (iconEl) {
-          iconEl.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
-          lucide.createIcons();
-        }
+        document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
+          const active = btn.dataset.themeChoice === mode;
+          btn.classList.toggle('bg-indigo-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-slate-600', !active);
+          btn.classList.toggle('dark:text-slate-300', !active);
+        });
         refreshActiveLayerStyles();
       }
 
@@ -2311,6 +2548,9 @@
 
       function renderMenu() {
         document.getElementById('menu-overall-pct').textContent = `${getOverallMasteryPct()}%`;
+        updatePlayerRankCard();
+        renderBeginnerPath();
+        updateRoundOptsSummary();
         const mistakesCount = getMistakeObjectIds().length;
         document.getElementById('mistakes-count-badge').textContent = String(mistakesCount);
 
@@ -2433,7 +2673,7 @@
             startLabel.textContent = 'Нет ошибок для отработки';
           } else {
             warnEl.classList.add('hidden');
-            startLabel.textContent = `Повторить по SRS (${mistakesCount})`;
+            startLabel.textContent = `Умный повтор (${mistakesCount})`;
           }
         } else {
           warnEl.classList.add('hidden');
@@ -2743,9 +2983,12 @@
         state.lives = 3;
         state.streak = 0;
         state.sessionBestStreak = 0;
+        state.sessionXp = 0;
         state.correctCount = 0;
+        state.firstTryCorrectCount = 0;
         state.answeredCount = 0;
         state.sessionMistakeIds = [];
+        state.sessionMistakeClicks = 0;
         state.timerSeconds = 0;
 
         document.getElementById('mode-subtitle').textContent = isMistakesRun
@@ -2832,6 +3075,13 @@
 
         if (state.activePlayMode === 'find') {
           document.getElementById('hud-question-text').textContent = current.name;
+          if (state.progress.totalAnswered === 0 && state.currentIndex === 0) {
+            const hintEl = document.getElementById('hud-hint-text');
+            if (hintEl) {
+              hintEl.textContent = '👆 Нажмите на нужный объект на карте (или 💡 для подсказки)';
+              hintEl.classList.remove('hidden');
+            }
+          }
           document.getElementById('btn-hint').classList.remove('hidden');
           document.getElementById('btn-reveal').classList.remove('hidden');
         } else {
@@ -2844,7 +3094,103 @@
         }
       }
 
-      function recordAnswer(objId, isCorrect) {
+      function getPlayerXp() {
+        const p = state.progress;
+        if (typeof p.xp === 'number') return p.xp;
+        return (p.totalCorrect || 0) * 100;
+      }
+
+      function updatePlayerRankCard() {
+        const p = state.progress;
+        const today = getTodayIso();
+        const yesterday = getYesterdayIso();
+        const todayCnt = p.lastPlayedDate === today ? (p.todayCount || 0) : 0;
+        const streakDays = (p.lastPlayedDate === today || p.lastPlayedDate === yesterday) ? (p.dailyStreak || 0) : 0;
+        const r = getRankInfo(getPlayerXp());
+        const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+        setTxt('menu-rank-emoji', r.cur.emoji);
+        setTxt('menu-rank-title', r.cur.title);
+        setTxt('menu-rank-xp-text', r.next ? `${r.xp} / ${r.next.minXp} XP` : `${r.xp} XP • Максимум!`);
+        setTxt('menu-daily-goal', `🎯 ${Math.min(todayCnt, 10)}/10`);
+        setTxt('menu-daily-streak', `🔥 ${streakDays}`);
+        const bar = document.getElementById('menu-rank-bar');
+        if (bar) bar.style.width = `${r.pct}%`;
+      }
+
+      function getObjectCenterLatLng(objId) {
+        const entry = layerRegistry.get(objId);
+        if (!entry || !entry.visualLayer) return null;
+        try {
+          return entry.visualLayer.getBounds().getCenter();
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function haversineKmAndDir(fromLL, toLL) {
+        const R = 6371;
+        const dLat = (toLL.lat - fromLL.lat) * Math.PI / 180;
+        const dLon = (toLL.lng - fromLL.lng) * Math.PI / 180;
+        const lat1 = fromLL.lat * Math.PI / 180;
+        const lat2 = toLL.lat * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+        const km = 2 * R * Math.asin(Math.sqrt(a));
+        const y = Math.sin(dLon) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+        const deg = ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+        const dirs = ['на север', 'на северо-восток', 'на восток', 'на юго-восток', 'на юг', 'на юго-запад', 'на запад', 'на северо-запад'];
+        const dir = dirs[Math.round(deg / 45) % 8];
+        return { km, dir };
+      }
+
+      function spawnFloatingBadge(objId, text, tone) {
+        const ll = getObjectCenterLatLng(objId);
+        if (!ll) return;
+        const pt = map.latLngToContainerPoint(ll);
+        const rect = map.getContainer().getBoundingClientRect();
+        const x = Math.max(70, Math.min(window.innerWidth - 70, rect.left + pt.x));
+        const y = Math.max(95, Math.min(window.innerHeight - 95, rect.top + pt.y));
+        const el = document.createElement('div');
+        el.className = 'map-float-badge px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-lg';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        if (tone === 'good') {
+          el.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+          el.style.color = '#ffffff';
+        } else if (tone === 'warm') {
+          el.style.background = 'linear-gradient(135deg, #f59e0b, #ea580c)';
+          el.style.color = '#ffffff';
+        } else {
+          el.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+          el.style.color = '#ffffff';
+        }
+        el.textContent = text;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+
+      function launchConfettiBurst() {
+        const colors = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#0ea5e9', '#fbbf24'];
+        for (let i = 0; i < 42; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.width = `${6 + Math.random() * 6}px`;
+          piece.style.height = `${8 + Math.random() * 8}px`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.setProperty('--cx', `${(Math.random() - 0.5) * 220}px`);
+          piece.style.setProperty('--cr', `${360 + Math.random() * 540}deg`);
+          piece.style.setProperty('--cd', `${1.6 + Math.random() * 1.1}s`);
+          piece.style.animationDelay = `${Math.random() * 0.35}s`;
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 3100);
+        }
+      }
+
+      const PRAISE_WORDS = ['В точку!', 'Отлично!', 'Снайпер!', 'Точно в цель!', 'Красиво!', 'Так держать!'];
+
+      function recordAnswer(objId, isCorrect, opts = {}) {
+        const hadPriorMiss = Boolean(opts && opts.hadPriorMiss);
         const p = state.progress;
         if (!p.items[objId]) {
           p.items[objId] = {
@@ -2863,10 +3209,11 @@
         state.answeredCount += 1;
         item.lastReviewedAt = now;
 
-        if (isCorrect) {
+        if (isCorrect && !hadPriorMiss) {
           item.correct += 1;
           p.totalCorrect += 1;
           state.correctCount += 1;
+          state.firstTryCorrectCount += 1;
           state.streak += 1;
           if (state.streak > state.sessionBestStreak) state.sessionBestStreak = state.streak;
           if (state.streak > p.bestStreak) p.bestStreak = state.streak;
@@ -2875,6 +3222,18 @@
           item.nextReviewAt = now + SRS_INTERVALS_MS[item.box];
           item.needsReview = false;
           item.mistakeStreak = 0;
+        } else if (isCorrect && hadPriorMiss) {
+          // Found on 2nd attempt after losing a life: keep mistake recorded for honest results & SRS
+          item.wrong += 1;
+          state.correctCount += 1;
+          state.streak = 0;
+          item.box = Math.min(1, typeof item.box === 'number' ? item.box : 0);
+          item.nextReviewAt = now;
+          item.needsReview = true;
+          item.mistakeStreak = 0;
+          if (!state.sessionMistakeIds.includes(objId)) {
+            state.sessionMistakeIds.push(objId);
+          }
         } else {
           item.wrong += 1;
           item.box = 0;
@@ -2886,8 +3245,30 @@
             state.sessionMistakeIds.push(objId);
           }
         }
+        // XP, Combo & Daily Streak / Goal
+        if (typeof p.xp !== 'number') p.xp = Math.max(0, (p.totalCorrect - (isCorrect && !hadPriorMiss ? 1 : 0)) * 100);
+        const today = getTodayIso();
+        const yesterday = getYesterdayIso();
+        if (p.lastPlayedDate !== today) {
+          p.dailyStreak = p.lastPlayedDate === yesterday ? (p.dailyStreak || 0) + 1 : 1;
+          p.todayCount = 0;
+          p.lastPlayedDate = today;
+        }
+        p.todayCount = (p.todayCount || 0) + 1;
+        if (p.todayCount === 10) {
+          p.dailyGoalCompletions = (p.dailyGoalCompletions || 0) + 1;
+        }
+        let earnedXp = 0;
+        if (isCorrect) {
+          const baseXp = hadPriorMiss ? 60 : 125;
+          const mult = hadPriorMiss ? 1 : Math.min(3, 1 + Math.floor(Math.max(0, state.streak - 1) / 3) * 0.5);
+          earnedXp = Math.round(baseXp * mult);
+          p.xp += earnedXp;
+          state.sessionXp += earnedXp;
+        }
         saveProgress();
         updateHudStats();
+        return earnedXp;
       }
 
       function handleObjectClick(clickedId) {
@@ -2902,10 +3283,14 @@
 
         if (clickedId === current.id) {
           state.locked = true;
-          playTone('correct');
           setObjectStatus(current.id, 'correct');
-          recordAnswer(current.id, true);
-          showToast(`Верно! ${current.name}`, 'success');
+          const hadPriorMiss = state.attemptsOnCurrent > 0;
+          const earnedXp = recordAnswer(current.id, true, { hadPriorMiss });
+          playTone('correct', state.streak);
+          const praise = hadPriorMiss ? 'Найдено со 2-й попытки:' : PRAISE_WORDS[state.correctCount % PRAISE_WORDS.length];
+          const comboTag = !hadPriorMiss && state.streak >= 3 ? ` • ×${state.streak} 🔥` : '';
+          spawnFloatingBadge(current.id, `+${earnedXp} XP${comboTag}`, hadPriorMiss ? 'warm' : 'good');
+          showToast(`${praise} ${current.name}`, 'success');
           state.autoNextHandle = setTimeout(() => {
             state.currentIndex += 1;
             loadCurrentQuestion();
@@ -2913,6 +3298,11 @@
         } else {
           playTone('wrong');
           state.attemptsOnCurrent += 1;
+          state.sessionMistakeClicks += 1;
+          state.streak = 0;
+          if (!state.sessionMistakeIds.includes(current.id)) {
+            state.sessionMistakeIds.push(current.id);
+          }
           setObjectStatus(clickedId, 'wrong');
           const clickedObj = DATA.objects.find((o) => o.id === clickedId);
           const promptCard = document.getElementById('prompt-card');
@@ -2922,8 +3312,8 @@
 
           if (state.useLives) {
             state.lives = Math.max(0, state.lives - 1);
-            updateHudStats();
           }
+          updateHudStats();
 
           if (state.attemptsOnCurrent >= 2 || (state.useLives && state.lives <= 0)) {
             state.locked = true;
@@ -2934,7 +3324,22 @@
             showInfoCard(current.id, { isAfterMiss: true });
           } else {
             document.getElementById('hud-attempt-badge').classList.remove('hidden');
-            showToast(`Нет, это ${clickedObj ? clickedObj.name : 'другой объект'}. Ещё попытка!`, 'error');
+            const cLL = getObjectCenterLatLng(clickedId);
+            const tLL = getObjectCenterLatLng(current.id);
+            let distMsg = '';
+            if (cLL && tLL) {
+              const d = haversineKmAndDir(cLL, tLL);
+              const kmTxt = d.km < 1 ? `${Math.round(d.km * 1000)} м` : `${d.km.toFixed(1)} км`;
+              const tempIcon = d.km < 2.2 ? '🔥 Рядом!' : d.km < 4.5 ? '🧭 Теплее:' : '❄️ Далеко:';
+              distMsg = `${tempIcon} ${kmTxt} ${d.dir}`;
+              spawnFloatingBadge(clickedId, distMsg, d.km < 2.2 ? 'warm' : 'bad');
+              const hintEl = document.getElementById('hud-hint-text');
+              if (hintEl) {
+                hintEl.textContent = distMsg;
+                hintEl.classList.remove('hidden');
+              }
+            }
+            showToast(`Это ${clickedObj ? clickedObj.name : 'другой объект'}${distMsg ? ' • ' + distMsg : ''}`, 'error');
             setTimeout(() => {
               if (!state.locked && layerRegistry.has(clickedId)) {
                 setObjectStatus(clickedId, 'default');
@@ -2949,6 +3354,7 @@
         const current = state.queue[state.currentIndex];
         state.locked = true;
         playTone('wrong');
+        state.sessionMistakeClicks += 1;
         if (state.useLives) {
           state.lives = Math.max(0, state.lives - 1);
         }
@@ -3020,10 +3426,13 @@
         document.getElementById('guess-input').disabled = true;
         document.getElementById('btn-guess-submit').disabled = true;
 
-        if (!isCorrect && state.useLives) {
-          state.lives = Math.max(0, state.lives - 1);
+        if (!isCorrect) {
+          state.sessionMistakeClicks += 1;
+          if (state.useLives) {
+            state.lives = Math.max(0, state.lives - 1);
+          }
         }
-        recordAnswer(current.id, Boolean(isCorrect));
+        const guessEarnedXp = recordAnswer(current.id, Boolean(isCorrect));
 
         document.querySelectorAll('.guess-opt-btn').forEach((btn) => {
           btn.disabled = true;
@@ -3037,8 +3446,10 @@
         const fb = document.getElementById('guess-feedback');
         const fbText = document.getElementById('guess-feedback-text');
         if (isCorrect) {
-          playTone('correct');
+          playTone('correct', state.streak);
           setObjectStatus(current.id, 'correct');
+          const comboTag = state.streak >= 3 ? ` • ×${state.streak} 🔥` : '';
+          spawnFloatingBadge(current.id, `+${guessEarnedXp} XP${comboTag}`, 'good');
           fb.className = 'mt-2 p-2.5 rounded-xl text-xs flex items-center justify-between gap-2 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800';
           fbText.innerHTML = `<strong>Верно!</strong> ${current.fact}`;
           state.autoNextHandle = setTimeout(() => {
@@ -3116,26 +3527,52 @@
       function finishSession() {
         stopTimers();
         const total = state.answeredCount || state.queue.length;
-        const acc = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+        const cleanCorrect = state.firstTryCorrectCount;
+        const mistakesCount = state.sessionMistakeClicks;
+        const acc = total > 0 ? Math.round((cleanCorrect / total) * 100) : 0;
         const outOfLives = state.useLives && state.lives <= 0;
+        const isFlawless = !outOfLives && total > 0 && mistakesCount === 0 && cleanCorrect === total;
 
         state.progress.completedSessions += 1;
-        if (!outOfLives && total >= 10 && acc === 100) {
+        if (isFlawless && total >= 5) {
           state.progress.perfectSessions += 1;
+        }
+        if (state.prefs.theme === 'dark' || state.prefs.theme === 'dark-ui') {
+          state.progress.nightSessions = (state.progress.nightSessions || 0) + 1;
         }
         const newlyUnlocked = checkAndUnlockAchievements();
 
         if (!outOfLives && acc >= 70) playTone('win');
 
+        const starsCount = outOfLives
+          ? (acc >= 50 ? 1 : 0)
+          : (isFlawless ? 3 : acc >= 70 ? 2 : acc >= 35 ? 1 : 0);
+        const starsWrap = document.getElementById('summary-stars');
+        if (starsWrap) {
+          starsWrap.innerHTML = [0, 1, 2].map((i) =>
+            `<span class="star-pop" style="animation-delay:${i * 120}ms; color:${i < starsCount ? '#f59e0b' : '#cbd5e1'}">${i < starsCount ? '★' : '☆'}</span>`
+          ).join('');
+        }
+        const rankInfo = getRankInfo(getPlayerXp());
+        const xpEl = document.getElementById('sum-xp-earned');
+        const rkEl = document.getElementById('sum-rank-label');
+        if (xpEl) xpEl.textContent = `+${state.sessionXp} XP`;
+        if (rkEl) rkEl.textContent = `${rankInfo.cur.emoji} ${rankInfo.cur.title}`;
+
         document.getElementById('summary-title').textContent = outOfLives
           ? 'Жизни закончились'
-          : (acc === 100 ? 'Идеальный результат!' : 'Тренировка завершена!');
+          : (isFlawless ? 'Идеальный раунд!' : acc >= 70 ? 'Отличная игра!' : 'Раунд завершён!');
         document.getElementById('summary-subtitle').textContent = outOfLives
-          ? 'Ошибки сохранены для отработки.'
-          : 'Прогресс и статистика сохранены.';
+          ? `Допущено ошибок: ${mistakesCount}. Сложные объекты добавлены в умный повтор.`
+          : (isFlawless
+            ? 'Ни одной ошибки — Минск покоряется вам!'
+            : `Допущено ошибок: ${mistakesCount} — сложные объекты добавлены в умный повтор.`);
+        if (!outOfLives && (isFlawless || acc >= 80)) {
+          launchConfettiBurst();
+        }
 
         document.getElementById('sum-accuracy').textContent = `${acc}%`;
-        document.getElementById('sum-score').textContent = `${state.correctCount}/${total}`;
+        document.getElementById('sum-score').textContent = `${cleanCorrect}/${total}`;
         document.getElementById('sum-streak').textContent = String(state.sessionBestStreak);
 
         const timeRow = document.getElementById('sum-time-row');
@@ -3241,9 +3678,203 @@
         applyMenuCollapsedUI();
       });
 
-      document.getElementById('btn-theme').addEventListener('click', () => {
+      // Unified Settings Popover + 3-Way Theme Switcher
+      const settingsBtn = document.getElementById('btn-settings');
+      const settingsPopover = document.getElementById('settings-popover');
+      if (settingsBtn && settingsPopover) {
+        settingsBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playTone('click');
+          document.getElementById('layers-popover').classList.add('hidden');
+          settingsPopover.classList.toggle('hidden');
+          lucide.createIcons();
+        });
+        settingsPopover.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', () => settingsPopover.classList.add('hidden'));
+      }
+
+      document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          applyTheme(btn.dataset.themeChoice);
+        });
+      });
+
+      // Update sound pill inside Settings when sound toggles
+      function syncSoundUI() {
+        const icon = document.getElementById('icon-sound');
+        if (icon) icon.setAttribute('data-lucide', state.prefs.sound ? 'volume-2' : 'volume-x');
+        const pill = document.getElementById('sound-status-pill');
+        if (pill) {
+          pill.textContent = state.prefs.sound ? 'ВКЛ' : 'ВЫКЛ';
+          pill.className = state.prefs.sound
+            ? 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+            : 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-500 dark:text-slate-300';
+        }
+        lucide.createIcons();
+      }
+
+      // Collapsible Round Options Accordion
+      function updateRoundOptsSummary() {
+        const el = document.getElementById('round-opts-summary');
+        if (!el) return;
+        const qTxt = state.questionCount === 'all' ? 'Все' : `${state.questionCount} вопр.`;
+        const lTxt = state.useLives ? ' • 3 ❤️' : '';
+        const tTxt = state.useTimer ? ' • ⏱' : '';
+        el.textContent = `${qTxt}${lTxt}${tTxt}`;
+      }
+      const btnRoundOpts = document.getElementById('btn-toggle-round-opts');
+      const roundOptsBody = document.getElementById('round-opts-body');
+      const iconRoundOpts = document.getElementById('icon-round-opts');
+      if (btnRoundOpts && roundOptsBody) {
+        btnRoundOpts.addEventListener('click', () => {
+          playTone('click');
+          const hidden = roundOptsBody.classList.toggle('hidden');
+          if (iconRoundOpts) iconRoundOpts.style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      }
+
+      // 4-Step Guided Beginner Path ("Путь новичка")
+      const BEGINNER_STEPS = [
+        {
+          id: 'step_districts',
+          title: '1. 9 районов',
+          cats: ['districts'],
+          tiers: [1, 2, 3],
+          done: (p) => DATA.objects.filter((o) => o.category === 'districts').every((o) => isMastered(p, o.id))
+        },
+        {
+          id: 'step_main_streets',
+          title: '2. Главные улицы',
+          cats: ['streets'],
+          tiers: [1],
+          done: (p) => DATA.objects.filter((o) => o.category === 'streets' && o.tier === 1).filter((o) => isMastered(p, o.id)).length >= 10
+        },
+        {
+          id: 'step_micro',
+          title: '3. Микрорайоны',
+          cats: ['microdistricts'],
+          tiers: [1, 2, 3],
+          done: (p) => DATA.objects.filter((o) => o.category === 'microdistricts').filter((o) => isMastered(p, o.id)).length >= 16
+        },
+        {
+          id: 'step_all_streets',
+          title: '4. Все 51 улица',
+          cats: ['streets'],
+          tiers: [1, 2, 3],
+          done: (p) => DATA.objects.filter((o) => o.category === 'streets').filter((o) => isMastered(p, o.id)).length >= 35
+        }
+      ];
+
+      function renderBeginnerPath() {
+        const wrap = document.getElementById('beginner-path-steps');
+        const progEl = document.getElementById('beginner-path-progress');
+        if (!wrap) return;
+        let doneCnt = 0;
+        wrap.innerHTML = '';
+        let firstPendingIdx = -1;
+        BEGINNER_STEPS.forEach((st, idx) => {
+          const isDone = st.done(state.progress);
+          if (isDone) doneCnt++;
+          else if (firstPendingIdx === -1) firstPendingIdx = idx;
+        });
+        if (progEl) progEl.textContent = `${doneCnt} / ${BEGINNER_STEPS.length}`;
+        BEGINNER_STEPS.forEach((st, idx) => {
+          const isDone = st.done(state.progress);
+          const isNext = idx === firstPendingIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-left flex items-center justify-between gap-1 border transition ${
+            isDone
+              ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300/70 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300'
+              : isNext
+                ? 'bg-indigo-50/95 dark:bg-indigo-950/50 border-indigo-400/80 dark:border-indigo-700 text-indigo-700 dark:text-indigo-200 shadow-sm'
+                : 'bg-white/75 dark:bg-zinc-800/70 border-slate-200/70 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
+          }`;
+          btn.innerHTML = `<span class="truncate">${st.title}</span><span class="shrink-0">${isDone ? '✓' : (isNext ? '▶' : '')}</span>`;
+          btn.addEventListener('click', () => {
+            playTone('click');
+            state.selectedCategories = [...st.cats];
+            state.selectedStreetTiers = [...st.tiers];
+            state.selectedMode = 'find';
+            updateMenuUI();
+            startGameSession('find', false);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // 3-Step Friendly Onboarding Modal
+      const ONBOARDING_SLIDES = [
+        {
+          emoji: '🗺️',
+          title: 'Изучай Минск на карте без подписей',
+          desc: 'Так мозг запоминает реальное расположение районов, микрорайонов и улиц, а не просто читает названия.'
+        },
+        {
+          emoji: '🎯',
+          title: 'Начни с малого — и расти',
+          desc: 'Попробуй сначала 9 районов (это 2 минуты), затем главные проспекты и микрорайоны. За каждый ответ ты получаешь XP и новые звания.'
+        },
+        {
+          emoji: '🧭',
+          title: 'Метро и парки — твои маяки',
+          desc: 'В кнопке «Ориентиры» сверху можно включить метро, Свислочь, парки и ТЦ, а в «Настройках» — выбрать любимую тему карты и меню.'
+        }
+      ];
+      let obStep = 0;
+
+      function renderOnboardingSlide() {
+        const slide = ONBOARDING_SLIDES[obStep];
+        document.getElementById('ob-emoji').textContent = slide.emoji;
+        document.getElementById('ob-title').textContent = slide.title;
+        document.getElementById('ob-desc').textContent = slide.desc;
+        document.getElementById('btn-ob-next').textContent = obStep === ONBOARDING_SLIDES.length - 1 ? 'Начать с 9 районов 🚀' : 'Далее →';
+        for (let i = 0; i < 3; i++) {
+          const dot = document.getElementById(`ob-dot-${i}`);
+          if (dot) {
+            dot.className = i === obStep
+              ? 'w-5 h-1.5 rounded-full bg-indigo-500 transition-all'
+              : 'w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 transition-all';
+          }
+        }
+      }
+
+      function openOnboarding() {
+        obStep = 0;
+        renderOnboardingSlide();
+        document.getElementById('onboarding-modal').classList.remove('hidden');
+      }
+
+      function closeOnboarding(startFirstRound) {
+        state.progress.seenOnboarding = true;
+        saveProgress();
+        document.getElementById('onboarding-modal').classList.add('hidden');
+        if (startFirstRound) {
+          state.selectedCategories = ['districts'];
+          state.selectedMode = 'find';
+          updateMenuUI();
+          startGameSession('find', false);
+        }
+      }
+
+      document.getElementById('btn-ob-next').addEventListener('click', () => {
         playTone('click');
-        applyTheme(state.prefs.theme === 'dark' ? 'light' : 'dark');
+        if (obStep < ONBOARDING_SLIDES.length - 1) {
+          obStep += 1;
+          renderOnboardingSlide();
+        } else {
+          closeOnboarding(true);
+        }
+      });
+      document.getElementById('btn-ob-skip').addEventListener('click', () => {
+        playTone('click');
+        closeOnboarding(false);
+      });
+      document.getElementById('btn-open-onboarding').addEventListener('click', () => {
+        playTone('click');
+        if (settingsPopover) settingsPopover.classList.add('hidden');
+        openOnboarding();
       });
 
       document.getElementById('btn-sound').addEventListener('click', () => {
@@ -3480,6 +4111,8 @@
       });
 
       // Stats Modal controls
+      const rankCardBtn = document.getElementById('btn-rank-card');
+      if (rankCardBtn) rankCardBtn.addEventListener('click', () => { playTone('click'); openStatsModal(); });
       document.getElementById('btn-open-stats').addEventListener('click', () => {
         playTone('click');
         openStatsModal();
@@ -3723,11 +4356,14 @@
       syncVersionUI();
       setupPWA();
       buildOverlays();
-      applyTheme(state.prefs.theme);
+      applyTheme(state.progress.uiTheme || state.prefs.theme || 'light');
       syncOverlays();
-      document.getElementById('icon-sound').setAttribute('data-lucide', state.prefs.sound ? 'volume-2' : 'volume-x');
+      syncSoundUI();
       lucide.createIcons();
       openMenu();
+      if (state.progress.totalAnswered === 0 && !state.progress.seenOnboarding) {
+        setTimeout(openOnboarding, 450);
+      }
     })();
   </script>
 </body>
