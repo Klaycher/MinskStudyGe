@@ -175,7 +175,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.4</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.7</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -227,7 +227,7 @@
 
           <div id="layers-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[75dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 z-[600]">
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (9)</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (10)</span>
               <div class="flex items-center gap-1">
                 <button id="btn-layers-all" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 transition">Все</button>
                 <button id="btn-layers-none" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 transition">Скрыть</button>
@@ -275,10 +275,17 @@
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
                 <span class="flex items-center gap-2 font-medium">
-                  <span class="w-3.5 h-2.5 rounded bg-emerald-500/75"></span>
-                  Крупные парки
+                  <span class="w-3.5 h-2.5 rounded bg-emerald-500/80"></span>
+                  Крупные парки (22)
                 </span>
                 <input id="toggle-parks" type="checkbox" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer py-1 pl-5 pr-1.5 ml-2 border-l-2 border-emerald-400/50 rounded-r-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition text-[11px] text-slate-600 dark:text-slate-300">
+                <span class="flex items-center gap-2 font-medium">
+                  <span class="w-2.5 h-2 rounded bg-teal-400/80"></span>
+                  Маленькие парки и скверы (55)
+                </span>
+                <input id="toggle-small-parks" type="checkbox" class="w-3.5 h-3.5 accent-teal-500 rounded cursor-pointer" />
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
                 <span class="flex items-center gap-2 font-medium">
@@ -383,7 +390,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 57 объектов • <span id="menu-version-text">v0.4</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 57 объектов • <span id="menu-version-text">v0.7</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-open-stats" type="button" title="Статистика и достижения"
@@ -794,6 +801,37 @@
 
 
   <!-- ===================================================================== -->
+  <!-- OVERLAY SUMMARY CARD (PHOTO + ADDRESS + FACT ON CLICK)                -->
+  <!-- ===================================================================== -->
+  <div id="overlay-info-card"
+    class="hidden fixed left-2.5 right-2.5 sm:left-auto sm:right-3 bottom-3 sm:bottom-4 sm:w-[340px] z-[540] glass-panel shadow-glass-lg rounded-3xl overflow-hidden safe-bottom">
+    <div id="ov-photo-wrap" class="relative h-36 w-full bg-gradient-to-br from-indigo-500/20 via-sky-500/15 to-emerald-500/20 overflow-hidden">
+      <img id="ov-photo" src="" alt="" referrerpolicy="no-referrer"
+        class="w-full h-full object-cover hidden" />
+      <div id="ov-photo-fallback" class="w-full h-full flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-300">
+        <span id="ov-fallback-emoji" class="text-4xl leading-none">📍</span>
+        <span id="ov-fallback-sub" class="text-[10px] font-semibold uppercase tracking-wider opacity-75">Ориентир Минска</span>
+      </div>
+      <button id="btn-close-overlay-info" type="button" title="Закрыть"
+        class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900/55 hover:bg-slate-900/75 text-white backdrop-blur-sm flex items-center justify-center transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="absolute bottom-2 left-2.5 flex items-center gap-1.5">
+        <span id="ov-cat-badge" class="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-900/70 text-white backdrop-blur-sm">Ориентир</span>
+        <span id="ov-extra-badge" class="hidden px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-600/85 text-white backdrop-blur-sm"></span>
+      </div>
+    </div>
+    <div class="p-3.5 sm:p-4 space-y-2">
+      <h3 id="ov-title" class="text-base font-extrabold leading-snug text-slate-900 dark:text-white"></h3>
+      <div class="flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5"></i>
+        <span id="ov-addr" class="leading-snug"></span>
+      </div>
+      <p id="ov-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- GITHUB ZIP DEPLOY MODAL (AUTO UNZIP + VERSION BUMP + GITHUB API)      -->
   <!-- ===================================================================== -->
   <div id="github-modal" class="hidden fixed inset-0 z-[665] flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 dark:bg-slate-950/75 backdrop-blur-sm">
@@ -805,7 +843,7 @@
             Обновление GitHub из ZIP
           </h2>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.4</strong> → Автообновление при деплое
+            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.7</strong> → Автообновление при деплое
           </p>
         </div>
         <button id="btn-close-github" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70">
@@ -814,37 +852,35 @@
       </div>
 
       <div class="space-y-3 text-xs">
-        <!-- GitHub API Token (persisted locally) -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <label for="gh-token" class="font-semibold text-slate-600 dark:text-slate-300">
+        <!-- Force-Open Toggle for API Token, Repository & Branch Settings (ALL hidden by default & on success) -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <button id="btn-gh-toggle-repo" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-semibold transition">
+            <i data-lucide="settings-2" class="w-3.5 h-3.5 text-indigo-500"></i>
+            <span>Настройки API и репозитория</span>
+          </button>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="gh-token-status" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0"></span>
+            <span id="gh-repo-summary" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></span>
+          </div>
+        </div>
+
+        <!-- Hidden-by-default GitHub Credentials Block (API Token + Owner + Repo + Branch) -->
+        <div id="gh-repo-settings" class="hidden space-y-2.5 p-3 rounded-2xl bg-slate-100/75 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
+          <div>
+            <label for="gh-token" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
               GitHub API Token (PAT: Contents Write)
             </label>
-            <span id="gh-token-status" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+            <div class="flex items-center gap-1.5">
+              <input id="gh-token" type="password" autocomplete="off" placeholder="ghp_... или github_pat_..."
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="btn-gh-verify-token" type="button" title="Проверить и сохранить API-токен"
+                class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shrink-0 transition active:scale-95">
+                Проверить
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400 mt-1">Сохраняется локально (localStorage). После успешной проверки блок автоматически скроется.</p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <input id="gh-token" type="password" autocomplete="off" placeholder="ghp_... или github_pat_..."
-              class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <button id="btn-gh-verify-token" type="button" title="Проверить и сохранить API-токен"
-              class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shrink-0 transition active:scale-95">
-              Проверить
-            </button>
-          </div>
-          <p class="text-[10px] text-slate-400 mt-1">Токен сохраняется локально в вашем браузере (localStorage) и отправляется только напрямую в api.github.com.</p>
-        </div>
-
-        <!-- Force-Open Toggle for Repository & Branch Settings -->
-        <div class="flex items-center justify-between gap-2">
-          <button id="btn-gh-toggle-repo" type="button"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold transition">
-            <i data-lucide="settings-2" class="w-3.5 h-3.5 text-indigo-500"></i>
-            <span>Репозиторий и ветка</span>
-          </button>
-          <span id="gh-repo-summary" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></span>
-        </div>
-
-        <!-- Hidden-by-default Repository & Branch Fields -->
-        <div id="gh-repo-settings" class="hidden space-y-2.5 p-3 rounded-2xl bg-slate-100/75 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label for="gh-owner" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Логин / Owner</label>
@@ -867,12 +903,12 @@
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label for="gh-next-ver" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Новая версия</label>
-            <input id="gh-next-ver" type="text" value="0.6" placeholder="0.6"
+            <input id="gh-next-ver" type="text" value="0.8" placeholder="0.8"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold" />
           </div>
           <div class="col-span-2">
             <label for="gh-commit-msg" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Сообщение коммита</label>
-            <input id="gh-commit-msg" type="text" value="Обновление до v0.6"
+            <input id="gh-commit-msg" type="text" value="Обновление до v0.8"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
@@ -1176,6 +1212,7 @@
           showMkad: savedPrefs.showMkad !== undefined ? savedPrefs.showMkad : true,
           showRailways: savedPrefs.showRailways !== undefined ? savedPrefs.showRailways : false,
           showParks: savedPrefs.showParks !== undefined ? savedPrefs.showParks : false,
+          showSmallParks: savedPrefs.showSmallParks !== undefined ? savedPrefs.showSmallParks : false,
           showLandmarks: savedPrefs.showLandmarks !== undefined ? savedPrefs.showLandmarks : false,
           showMalls: savedPrefs.showMalls !== undefined ? savedPrefs.showMalls : false,
           showExits: savedPrefs.showExits !== undefined ? savedPrefs.showExits : false,
@@ -1269,6 +1306,7 @@
         mkad: L.layerGroup(),
         railways: L.layerGroup(),
         parks: L.layerGroup(),
+        smallParks: L.layerGroup(),
         landmarks: L.layerGroup(),
         malls: L.layerGroup(),
         exits: L.layerGroup()
@@ -1351,9 +1389,129 @@
         return [mid[1], mid[0]];
       }
 
-      function registerLabeledOverlayMarker(marker, labelText, minZoom, groupKey, priority) {
+      function hideOverlayInfoCard() {
+        const el = document.getElementById('overlay-info-card');
+        if (el) el.classList.add('hidden');
+      }
+
+      const livePhotoCache = new Map();
+      let activeOverlayPhotoSeq = 0;
+
+      async function fetchLiveOverlayPhoto(meta) {
+        const cacheKey = meta.title || '';
+        if (livePhotoCache.has(cacheKey)) return livePhotoCache.get(cacheKey);
+
+        const rawTitle = (meta.wikiQuery || meta.title || '')
+          .replace(/^(Станция метро|ТЦ|ТРЦ)\s*/i, '')
+          .replace(/[«»"]/g, '')
+          .trim();
+
+        const queries = [
+          rawTitle.includes('Минск') || rawTitle.includes('Minsk') ? rawTitle : `${rawTitle} Минск`,
+          rawTitle.includes('Minsk') ? rawTitle : `${rawTitle} Minsk`
+        ];
+
+        for (const q of queries) {
+          try {
+            const url = `https://commons.wikimedia.org/w/api.php?origin=*&action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=640&format=json`;
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const d = await res.json();
+            const pages = Object.values((d.query && d.query.pages) || {}).sort((a, b) => (a.index || 999) - (b.index || 999));
+            for (const p of pages) {
+              const t = (p.title || '').toLowerCase();
+              if (/\.(svg|pdf|ogv|webm)$|map|plan|logo|coat_of_arms|flag|scheme|схема|карта|герб/.test(t)) continue;
+              const ii = (p.imageinfo && p.imageinfo[0]) || {};
+              if (!['image/jpeg', 'image/png', 'image/webp'].includes(ii.mime || '')) continue;
+              if ((ii.width || 0) < 280) continue;
+              const photoUrl = ii.thumburl || ii.url || '';
+              if (photoUrl) {
+                livePhotoCache.set(cacheKey, photoUrl);
+                meta.photo = photoUrl;
+                return photoUrl;
+              }
+            }
+          } catch (e) { /* continue to next query */ }
+        }
+        livePhotoCache.set(cacheKey, '');
+        return '';
+      }
+
+      function showOverlayInfoCard(meta) {
+        const card = document.getElementById('overlay-info-card');
+        if (!card || !meta) return;
+        const atlasCard = document.getElementById('info-card');
+        if (atlasCard) atlasCard.classList.add('hidden');
+
+        document.getElementById('ov-cat-badge').textContent = meta.catLabel || 'Ориентир';
+        const extraEl = document.getElementById('ov-extra-badge');
+        if (meta.extra) {
+          extraEl.textContent = meta.extra;
+          extraEl.classList.remove('hidden');
+        } else {
+          extraEl.classList.add('hidden');
+        }
+        document.getElementById('ov-title').textContent = meta.title || '';
+        document.getElementById('ov-addr').textContent = meta.addr || 'г. Минск';
+        document.getElementById('ov-desc').textContent = meta.desc || '';
+        document.getElementById('ov-fallback-emoji').textContent = meta.emoji || '📍';
+        document.getElementById('ov-fallback-sub').textContent = meta.photo ? 'Загрузка фото...' : 'Поиск фото...';
+
+        const seq = ++activeOverlayPhotoSeq;
+        const img = document.getElementById('ov-photo');
+        const fallback = document.getElementById('ov-photo-fallback');
+        let triedLiveFallback = false;
+
+        const applyPhotoUrl = (url) => {
+          if (seq !== activeOverlayPhotoSeq) return;
+          if (!url) {
+            document.getElementById('ov-fallback-sub').textContent = meta.catLabel || 'Ориентир Минска';
+            img.classList.add('hidden');
+            fallback.classList.remove('hidden');
+            return;
+          }
+          img.onload = () => {
+            if (seq !== activeOverlayPhotoSeq) return;
+            img.classList.remove('hidden');
+            fallback.classList.add('hidden');
+          };
+          img.onerror = () => {
+            if (seq !== activeOverlayPhotoSeq) return;
+            if (!triedLiveFallback) {
+              triedLiveFallback = true;
+              fetchLiveOverlayPhoto(meta).then((liveUrl) => {
+                if (liveUrl && liveUrl !== url) applyPhotoUrl(liveUrl);
+                else applyPhotoUrl('');
+              });
+            } else {
+              applyPhotoUrl('');
+            }
+          };
+          img.src = url;
+          img.alt = meta.title || '';
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.remove('hidden');
+            fallback.classList.add('hidden');
+          }
+        };
+
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        if (meta.photo) {
+          applyPhotoUrl(meta.photo);
+        } else {
+          triedLiveFallback = true;
+          fetchLiveOverlayPhoto(meta).then(applyPhotoUrl);
+        }
+
+        card.classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      function registerLabeledOverlayMarker(marker, labelText, minZoom, groupKey, priority, meta) {
         marker.on('click', (e) => {
           L.DomEvent.stopPropagation(e);
+          playTone('click');
           if (state.screen === 'play') {
             marker.unbindTooltip();
             marker.bindTooltip(labelText, {
@@ -1362,6 +1520,8 @@
               offset: [0, -10],
               className: 'overlay-auto-label'
             }).openTooltip();
+          } else if (meta) {
+            showOverlayInfoCard(meta);
           }
         });
         labeledOverlayMarkers.push({
@@ -1603,7 +1763,14 @@
               interactive: true
             });
             const prio = TRANSFER_METRO_NAMES.has(st.name) ? 62 : 48;
-            registerLabeledOverlayMarker(marker, `м. ${st.name}`, 12.5, 'metro', prio);
+            registerLabeledOverlayMarker(marker, `м. ${st.name}`, 12.5, 'metro', prio, {
+              title: `Станция метро «${st.name}»`,
+              catLabel: `${line.name} линия`,
+              addr: st.addr || 'г. Минск',
+              desc: st.desc || `Станция Минского метрополитена (${line.name} линия).`,
+              photo: st.photo || '',
+              emoji: '🚇'
+            });
             marker.addTo(overlayGroups.metro);
           });
         });
@@ -1631,7 +1798,14 @@
                 iconAnchor: [10, 10]
               });
               const wm = L.marker(center, { pane: 'highlightPane', icon: wIcon });
-              registerLabeledOverlayMarker(wm, wp.name, 11.5, 'waterbodies', 78);
+              registerLabeledOverlayMarker(wm, wp.name, 11.5, 'waterbodies', 78, {
+                title: wp.name,
+                catLabel: 'Водоём',
+                addr: wp.addr || 'г. Минск',
+                desc: wp.desc || 'Водный объект в черте Минска.',
+                photo: wp.photo || '',
+                emoji: '💧'
+              });
               wm.addTo(overlayGroups.waterbodies);
             }
           });
@@ -1658,28 +1832,45 @@
           }).addTo(overlayGroups.railways);
         }
 
-        // Major Parks
+        // Major Parks & separate Small Parks / Skvery sub-layer
         if (DATA.overlays.parks) {
           DATA.overlays.parks.polygons.forEach((pk) => {
+            const isMajor = pk.isMajor !== false;
+            const targetGroupKey = isMajor ? 'parks' : 'smallParks';
+            const targetGroup = overlayGroups[targetGroupKey];
+
             L.polygon(geoCoordsToLatLngs(pk.geometry), {
               pane: 'overlaysPane',
-              color: '#16a34a',
+              color: isMajor ? '#16a34a' : '#0d9488',
               weight: 1,
-              fillColor: '#22c55e',
-              fillOpacity: 0.28,
+              fillColor: isMajor ? '#22c55e' : '#14b8a6',
+              fillOpacity: isMajor ? 0.28 : 0.24,
               interactive: false
-            }).addTo(overlayGroups.parks);
+            }).addTo(targetGroup);
 
             const center = getPolygonCenterLatLng(pk.geometry);
             const pIcon = L.divIcon({
               className: 'minsk-park-icon',
-              html: '<div class="w-5 h-5 rounded-full bg-emerald-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[10px] leading-none">🌿</div>',
-              iconSize: [20, 20],
-              iconAnchor: [10, 10]
+              html: isMajor
+                ? '<div class="w-5 h-5 rounded-full bg-emerald-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[10px] leading-none">🌿</div>'
+                : '<div class="w-4 h-4 rounded-full bg-teal-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[9px] leading-none">🌱</div>',
+              iconSize: isMajor ? [20, 20] : [16, 16],
+              iconAnchor: isMajor ? [10, 10] : [8, 8]
             });
             const pm = L.marker(center, { pane: 'highlightPane', icon: pIcon });
-            registerLabeledOverlayMarker(pm, pk.name, 11.5, 'parks', 82);
-            pm.addTo(overlayGroups.parks);
+            const parkMinZoom = isMajor ? 11.5 : 13;
+            const parkPrio = isMajor ? 82 : 42;
+            registerLabeledOverlayMarker(pm, pk.name, parkMinZoom, targetGroupKey, parkPrio, {
+              title: pk.name,
+              catLabel: isMajor ? 'Крупный парк' : 'Сквер / Малый парк',
+              extra: pk.area_ha ? `${pk.area_ha} га` : '',
+              addr: pk.addr || 'г. Минск',
+              desc: pk.desc || 'Парковая зона Минска.',
+              photo: pk.photo || '',
+              wikiQuery: pk.wikiQuery || '',
+              emoji: isMajor ? '🌿' : '🌱'
+            });
+            pm.addTo(targetGroup);
           });
         }
 
@@ -1701,7 +1892,14 @@
               iconAnchor: [12, 12]
             });
             const m = L.marker(lm.coords, { pane: 'highlightPane', icon });
-            registerLabeledOverlayMarker(m, lm.name, 12, 'landmarks', 70);
+            registerLabeledOverlayMarker(m, lm.name, 12, 'landmarks', 70, {
+              title: lm.name,
+              catLabel: 'Знаковое место',
+              addr: lm.addr || 'г. Минск',
+              desc: lm.desc || 'Знаковый городской ориентир Минска.',
+              photo: lm.photo || '',
+              emoji: kindEmoji[lm.kind] || '🏛️'
+            });
             m.addTo(overlayGroups.landmarks);
           });
         }
@@ -1717,7 +1915,15 @@
             });
             const m = L.marker(ml.coords, { pane: 'highlightPane', icon });
             const mallLabel = /^ТЦ/i.test(ml.name) ? ml.name : `ТЦ ${ml.name}`;
-            registerLabeledOverlayMarker(m, mallLabel, 13, 'malls', 38);
+            registerLabeledOverlayMarker(m, mallLabel, 13, 'malls', 38, {
+              title: mallLabel,
+              catLabel: 'Торговый центр',
+              addr: ml.addr || 'г. Минск',
+              desc: ml.desc || 'Торгово-развлекательный центр Минска.',
+              photo: ml.photo || '',
+              wikiQuery: ml.wikiQuery || '',
+              emoji: '🛍️'
+            });
             m.addTo(overlayGroups.malls);
           });
         }
@@ -1743,6 +1949,7 @@
         ['mkad', 'showMkad', 'toggle-mkad'],
         ['railways', 'showRailways', 'toggle-railways'],
         ['parks', 'showParks', 'toggle-parks'],
+        ['smallParks', 'showSmallParks', 'toggle-small-parks'],
         ['landmarks', 'showLandmarks', 'toggle-landmarks'],
         ['malls', 'showMalls', 'toggle-malls'],
         ['exits', 'showExits', 'toggle-exits']
@@ -2369,6 +2576,7 @@
       }
 
       function showInfoCard(id, { isAtlas = false, isAfterMiss = false } = {}) {
+        hideOverlayInfoCard();
         const obj = DATA.objects.find((o) => o.id === id);
         if (!obj) return;
 
@@ -3026,6 +3234,8 @@
       document.getElementById('btn-close-atlas-panel').addEventListener('click', () => {
         document.getElementById('atlas-panel').classList.add('hidden');
       });
+      document.getElementById('btn-close-overlay-info').addEventListener('click', hideOverlayInfoCard);
+      map.on('click', hideOverlayInfoCard);
       document.getElementById('btn-close-info').addEventListener('click', () => {
         document.getElementById('info-card').classList.add('hidden');
         if (state.screen === 'atlas' && state.atlasSelectedId) {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minskge-v0.4';
+const CACHE_NAME = 'minskge-v0.7';
 const APP_SHELL = [
   './',
   './index.html',
