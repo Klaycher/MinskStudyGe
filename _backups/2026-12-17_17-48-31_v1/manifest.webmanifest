@@ -1,0 +1,21 @@
+{
+  "name": "MinskGe — География Минска",
+  "short_name": "MinskGe",
+  "description": "Интерактивный тренажёр по районам, микрорайонам и главным улицам Минска на карте без подписей.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "lang": "ru",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
