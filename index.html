@@ -177,7 +177,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.11</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.13</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -392,7 +392,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.11</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.13</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-open-stats" type="button" title="Статистика и достижения"
@@ -849,9 +849,15 @@
             <i data-lucide="upload-cloud" class="w-5 h-5 text-emerald-500"></i>
             Обновление GitHub из ZIP
           </h2>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.11</strong> → Автообновление при деплое
-          </p>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+              Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.13</strong>
+            </p>
+            <button id="btn-check-update" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              Проверить обновление
+            </button>
+          </div>
         </div>
         <button id="btn-close-github" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -910,12 +916,12 @@
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label for="gh-next-ver" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Новая версия</label>
-            <input id="gh-next-ver" type="text" value="0.12" placeholder="0.12"
+            <input id="gh-next-ver" type="text" value="0.14" placeholder="0.14"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold" />
           </div>
           <div class="col-span-2">
             <label for="gh-commit-msg" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Сообщение коммита</label>
-            <input id="gh-commit-msg" type="text" value="Обновление до v0.12"
+            <input id="gh-commit-msg" type="text" value="Обновление до v0.14"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
@@ -960,12 +966,12 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="./minsk-data.js?v=0.11"></script>
+  <script src="./minsk-data.js?v=0.13"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.11';
+      const APP_VERSION = '0.13';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -3415,18 +3421,118 @@
         if (msgInput) msgInput.value = `Обновление до v${nextVer}`;
       }
 
-      async function refreshLiveVersionBadge() {
+      function compareVersions(a, b) {
+        const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+        const pb = String(b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i++) {
+          const diff = (pa[i] || 0) - (pb[i] || 0);
+          if (diff !== 0) return diff;
+        }
+        return 0;
+      }
+
+      function showUpdateToast(msg, tone) {
+        let el = document.getElementById('update-toast');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'update-toast';
+          el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[1200] px-4 py-2 rounded-2xl text-xs font-bold shadow-lg transition-opacity duration-300 pointer-events-none';
+          document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.style.background = tone === 'ok' ? '#059669' : tone === 'warn' ? '#d97706' : '#4f46e5';
+        el.style.color = '#ffffff';
+        el.style.opacity = '1';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.style.opacity = '0'; }, 3200);
+      }
+
+      async function forceReloadToVersion(targetVer) {
         try {
-          if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
-          const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (!res.ok) return;
-          const d = await res.json();
-          if (d && d.version && String(d.version) !== String(currentAppVersion)) {
-            currentAppVersion = String(d.version);
-            syncVersionUI();
-      refreshLiveVersionBadge();
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
           }
-        } catch (e) { /* ignore in inline/sandbox preview */ }
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((r) => r.update().catch(() => {})));
+          }
+        } catch (e) { /* ignore */ }
+        const u = new URL(window.location.href);
+        u.searchParams.set('v', String(targetVer || Date.now()));
+        u.searchParams.set('t', String(Date.now()));
+        window.location.replace(u.toString());
+      }
+
+      let lastUpdateCheckAt = 0;
+      async function checkForAppUpdate(opts) {
+        const manual = Boolean(opts && opts.manual);
+        const now = Date.now();
+        if (!manual && now - lastUpdateCheckAt < 15000) return false;
+        lastUpdateCheckAt = now;
+        try {
+          if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
+            if (manual) showUpdateToast(`Версия v${APP_VERSION} (локальный предпросмотр)`, 'info');
+            return false;
+          }
+          const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) {
+            if (manual) showUpdateToast(`Установлена версия v${APP_VERSION}`, 'info');
+            return false;
+          }
+          const d = await res.json();
+          const serverVer = d && d.version ? String(d.version).trim() : '';
+          if (serverVer && compareVersions(serverVer, APP_VERSION) > 0) {
+            const reloadKey = 'minskge_auto_reloaded_ver';
+            const alreadyTried = sessionStorage.getItem(reloadKey);
+            if (manual || alreadyTried !== serverVer) {
+              sessionStorage.setItem(reloadKey, serverVer);
+              showUpdateToast(`Найдена версия v${serverVer}, обновляю...`, 'ok');
+              setTimeout(() => forceReloadToVersion(serverVer), 350);
+              return true;
+            }
+          } else if (manual) {
+            showUpdateToast(`Установлена актуальная версия v${APP_VERSION}`, 'ok');
+          }
+        } catch (e) {
+          if (manual) showUpdateToast('Не удалось проверить обновление', 'warn');
+        }
+        return false;
+      }
+
+      // Clean cache-busting query params (?v=...&t=...) from address bar after successful load
+      try {
+        const curUrl = new URL(window.location.href);
+        if (curUrl.searchParams.has('v') || curUrl.searchParams.has('t')) {
+          curUrl.searchParams.delete('v');
+          curUrl.searchParams.delete('t');
+          window.history.replaceState({}, '', curUrl.toString());
+        }
+      } catch (e) { /* ignore */ }
+
+      // Auto-check on startup and when returning to PWA/tab
+      setTimeout(() => checkForAppUpdate({ manual: false }), 500);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          checkForAppUpdate({ manual: false });
+        }
+      });
+
+      const brandBadgeEl = document.getElementById('brand-version-badge');
+      if (brandBadgeEl) {
+        brandBadgeEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playTone('click');
+          checkForAppUpdate({ manual: true });
+        });
+      }
+      const btnCheckUpd = document.getElementById('btn-check-update');
+      if (btnCheckUpd) {
+        btnCheckUpd.addEventListener('click', () => {
+          playTone('click');
+          checkForAppUpdate({ manual: true });
+        });
       }
 
       // =======================================================================
@@ -3533,6 +3639,7 @@
           updated = updated.replace(/(id="brand-version-badge"[^>]*>)v[^<]+(<\/span>)/g, `$1v${nextVer}$2`);
           updated = updated.replace(/(id="menu-version-text"[^>]*>)v[^<]+(<\/span>)/g, `$1v${nextVer}$2`);
           updated = updated.replace(/(id="gh-current-ver"[^>]*>)v[^<]+(<\/strong>)/g, `$1v${nextVer}$2`);
+          updated = updated.replace(/\.\/minsk-data\.js\?v=[0-9.]+/g, `./minsk-data.js?v=${nextVer}`);
           return updated;
         }
         if (/version\.json$/i.test(filePath)) {
@@ -3842,9 +3949,41 @@
           playTone('win');
 
           const commitUrl = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commit/${newCommit.sha}`;
-          resultEl.className = 'p-3 rounded-2xl text-xs bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800';
-          resultEl.innerHTML = `<strong>Успешно обновлено до v${nextVer}!</strong> Загружено файлов: ${treeItems.length}. <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold">Открыть коммит в GitHub →</a>`;
+          resultEl.className = 'p-3 rounded-2xl text-xs bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 space-y-2';
+          resultEl.innerHTML = `<div><strong>Коммит v${nextVer} отправлен!</strong> Файлов: ${treeItems.length}. <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold">Открыть в GitHub →</a></div><div id="gh-deploy-poll-status" class="text-[11px] opacity-90">⏳ Ожидаем сборку GitHub Pages (обычно 30–60 сек)...</div>`;
           resultEl.classList.remove('hidden');
+
+          // Poll version.json every 5s until GitHub Pages actually serves nextVer, then offer instant cache-busted reload
+          if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+            let pollAttempts = 0;
+            const pollTimer = setInterval(async () => {
+              pollAttempts++;
+              const pollEl = document.getElementById('gh-deploy-poll-status');
+              try {
+                const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (r.ok) {
+                  const vd = await r.json();
+                  if (vd && vd.version && compareVersions(vd.version, nextVer) >= 0) {
+                    clearInterval(pollTimer);
+                    if (pollEl) {
+                      pollEl.innerHTML = `<button type="button" id="btn-apply-live-update" class="mt-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">✓ GitHub Pages обновлён — открыть v${vd.version} сейчас</button>`;
+                      const applyBtn = document.getElementById('btn-apply-live-update');
+                      if (applyBtn) applyBtn.addEventListener('click', () => forceReloadToVersion(vd.version));
+                    }
+                    return;
+                  }
+                }
+              } catch (e) { /* keep polling */ }
+              if (pollAttempts >= 24) {
+                clearInterval(pollTimer);
+                if (pollEl) {
+                  pollEl.innerHTML = `Сборка ещё идёт. <button type="button" id="btn-apply-live-update" class="underline font-bold">Попробовать открыть v${nextVer}</button>`;
+                  const applyBtn = document.getElementById('btn-apply-live-update');
+                  if (applyBtn) applyBtn.addEventListener('click', () => forceReloadToVersion(nextVer));
+                }
+              }
+            }, 5000);
+          }
         } catch (err) {
           setProgress(0, 'Ошибка загрузки');
           // Automatically reveal repository & branch fields on error
