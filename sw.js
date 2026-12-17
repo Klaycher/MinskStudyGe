@@ -1,4 +1,4 @@
-// MinskGe v0.14 — Network-only Service Worker (NO offline caching + HTTP cache bypass)
+// MinskGe v0.11 — Network-only Service Worker (NO offline caching of site files)
 self.addEventListener('install', () => {
   self.skipWaiting();
 });
@@ -12,17 +12,6 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  try {
-    const url = new URL(req.url);
-    // Bypass browser HTTP cache for all same-origin app files (index.html, minsk-data.js, version.json)
-    if (req.method === 'GET' && url.origin === self.location.origin) {
-      event.respondWith(
-        fetch(req.url, { cache: 'no-store', credentials: 'same-origin' })
-          .catch(() => fetch(req))
-      );
-      return;
-    }
-  } catch (e) { /* fallback */ }
-  event.respondWith(fetch(req));
+  // Always load fresh files directly from network; never store site assets offline
+  event.respondWith(fetch(event.request));
 });
