@@ -177,7 +177,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.14</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.15</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -187,6 +187,11 @@
           class="hidden glass-panel shadow-glass rounded-2xl p-2 sm:px-3 sm:py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 shrink-0">
           <i data-lucide="search" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-indigo-500"></i>
           <span class="hidden sm:inline">Список</span>
+        </button>
+        <button id="btn-atlas-heatmap-top" type="button" title="Тепловая карта знаний"
+          class="hidden glass-panel shadow-glass rounded-2xl p-2 sm:px-3 sm:py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 shrink-0">
+          <i data-lucide="flame" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-500"></i>
+          <span class="hidden sm:inline">Теплокарта</span>
         </button>
       </div>
 
@@ -392,7 +397,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.14</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.15</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-open-stats" type="button" title="Статистика и достижения"
@@ -538,6 +543,34 @@
           class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       </div>
       <div id="atlas-cat-pills" class="flex gap-1 overflow-x-auto thin-scroll pb-0.5"></div>
+      <div class="pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
+        <button id="btn-atlas-heatmap" type="button"
+          class="w-full px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center justify-between gap-2 bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span>Тепловая карта знаний</span>
+          </span>
+          <span id="atlas-heatmap-pill" class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-300">ВЫКЛ</span>
+        </button>
+        <div id="atlas-heatmap-legend" class="grid grid-cols-2 gap-1 text-[10px] text-slate-600 dark:text-slate-300">
+          <div class="flex items-center gap-1.5 px-1.5 py-0.5 rounded-lg bg-emerald-50/80 dark:bg-emerald-950/40">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span>Усвоено: <strong id="hm-cnt-mastered">0</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5 px-1.5 py-0.5 rounded-lg bg-amber-50/80 dark:bg-amber-950/40">
+            <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+            <span>Повтор: <strong id="hm-cnt-due">0</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5 px-1.5 py-0.5 rounded-lg bg-rose-50/80 dark:bg-rose-950/40">
+            <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+            <span>Ошибки: <strong id="hm-cnt-weak">0</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5 px-1.5 py-0.5 rounded-lg bg-slate-100/80 dark:bg-slate-800/60">
+            <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+            <span>Новые: <strong id="hm-cnt-new">0</strong></span>
+          </div>
+        </div>
+      </div>
     </div>
     <div id="atlas-list" class="flex-1 overflow-y-auto thin-scroll p-2 space-y-1 safe-bottom"></div>
   </aside>
@@ -567,6 +600,10 @@
       <div class="flex items-start gap-2">
         <i data-lucide="train-front" class="w-3.5 h-3.5 text-sky-500 shrink-0 mt-0.5"></i>
         <span><strong class="text-slate-800 dark:text-slate-100">Метро:</strong> <span id="info-metro"></span></span>
+      </div>
+      <div id="info-srs-row" class="hidden pt-1.5 mt-1 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+        <span id="info-srs-accuracy" class="font-semibold"></span>
+        <span id="info-srs-next" class="text-[10px] text-slate-500 dark:text-slate-400"></span>
       </div>
       <p id="info-fact" class="pt-1.5 mt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-xs leading-relaxed text-slate-700 dark:text-slate-200"></p>
     </div>
@@ -841,12 +878,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.14"></script>
+  <script src="./minsk-data.js?v=0.15"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.14';
+      const APP_VERSION = '0.15';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1008,21 +1045,111 @@
         } catch (e) { /* sandbox fallback */ }
       }
 
+      // Spaced Repetition (Leitner SRS) intervals: 0 (immediate), 10m, 12h, 2d, 7d, 21d
+      const SRS_INTERVALS_MS = [
+        0,
+        10 * 60 * 1000,
+        12 * 3600 * 1000,
+        2 * 86400 * 1000,
+        7 * 86400 * 1000,
+        21 * 86400 * 1000
+      ];
+
       function getItemStats(progress, id) {
-        return progress.items[id] || { correct: 0, wrong: 0, mistakeStreak: 0, needsReview: false };
+        return progress.items[id] || {
+          correct: 0,
+          wrong: 0,
+          mistakeStreak: 0,
+          needsReview: false,
+          box: 0,
+          nextReviewAt: 0,
+          lastReviewedAt: 0
+        };
+      }
+
+      function getItemSrsInfo(progress, id) {
+        const s = progress.items[id];
+        if (!s || ((s.correct || 0) === 0 && (s.wrong || 0) === 0)) {
+          return { level: 'new', box: 0, accuracy: null, total: 0, isDue: false, nextReviewAt: 0 };
+        }
+        const correct = s.correct || 0;
+        const wrong = s.wrong || 0;
+        const total = correct + wrong;
+        const accuracy = total > 0 ? correct / total : 0;
+        // Backwards-compatible box estimation for progress saved before v0.15
+        const box = typeof s.box === 'number'
+          ? Math.max(0, Math.min(5, s.box))
+          : (s.needsReview ? 0 : (wrong === 0 ? Math.min(3, correct) : (accuracy >= 0.7 ? 2 : 1)));
+        const nextReviewAt = s.nextReviewAt || 0;
+        const now = Date.now();
+        const isOverdue = nextReviewAt > 0 && nextReviewAt <= now;
+
+        let level;
+        if (s.needsReview || (wrong > 0 && box === 0) || (total >= 2 && accuracy < 0.5)) {
+          level = 'weak';
+        } else if (box >= 3 && !isOverdue) {
+          level = 'mastered';
+        } else {
+          level = 'due';
+        }
+        const isDue = Boolean(s.needsReview || (wrong > 0 && box === 0) || isOverdue);
+        return { level, box, accuracy, total, isDue, nextReviewAt };
+      }
+
+      function formatSrsNextReview(nextReviewAt, isDue) {
+        if (isDue) return 'Пора повторить';
+        if (!nextReviewAt) return 'По расписанию';
+        const diff = nextReviewAt - Date.now();
+        if (diff <= 0) return 'Пора повторить';
+        const mins = Math.round(diff / 60000);
+        if (mins < 60) return `Через ${Math.max(1, mins)} мин`;
+        const hrs = Math.round(diff / 3600000);
+        if (hrs < 24) return `Через ${hrs} ч`;
+        const days = Math.round(diff / 86400000);
+        return `Через ${days} дн.`;
       }
 
       function isMastered(progress, id) {
-        const s = progress.items[id];
-        if (!s) return false;
-        if (s.needsReview) return false;
-        return s.correct >= 1 && (s.wrong === 0 || s.correct / (s.correct + s.wrong) >= 0.7);
+        return getItemSrsInfo(progress, id).level === 'mastered';
       }
 
       function getMistakeObjectIds() {
+        const now = Date.now();
         return Object.keys(state.progress.items)
-          .filter((id) => state.progress.items[id] && state.progress.items[id].needsReview)
-          .sort((a, b) => (state.progress.items[b].wrong || 0) - (state.progress.items[a].wrong || 0));
+          .filter((id) => {
+            const info = getItemSrsInfo(state.progress, id);
+            return info.isDue;
+          })
+          .sort((a, b) => {
+            const sa = state.progress.items[a] || {};
+            const sb = state.progress.items[b] || {};
+            const aErr = sa.needsReview ? 1 : 0;
+            const bErr = sb.needsReview ? 1 : 0;
+            if (bErr !== aErr) return bErr - aErr;
+            if (aErr && bErr) return (sb.wrong || 0) - (sa.wrong || 0);
+            return (sa.nextReviewAt || now) - (sb.nextReviewAt || now);
+          });
+      }
+
+      function buildSrsWeightedQueue(pool, limit) {
+        const weak = [];
+        const due = [];
+        const fresh = [];
+        const mastered = [];
+        pool.forEach((o) => {
+          const info = getItemSrsInfo(state.progress, o.id);
+          if (info.level === 'weak') weak.push(o);
+          else if (info.level === 'due' || info.isDue) due.push(o);
+          else if (info.level === 'new') fresh.push(o);
+          else mastered.push(o);
+        });
+        const ordered = [
+          ...shuffle(weak),
+          ...shuffle(due),
+          ...shuffle(fresh),
+          ...shuffle(mastered)
+        ];
+        return ordered.slice(0, limit);
       }
 
       // =======================================================================
@@ -1121,6 +1248,7 @@
         useLives: true,
         useTimer: true,
         menuCollapsed: false,
+        atlasHeatmap: false,
 
         screen: 'menu',
         activePlayMode: null,
@@ -1881,6 +2009,26 @@
             ? { color: dark ? '#475569' : '#94a3b8', weight: 3, opacity: 0.3 }
             : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.35 };
         }
+        if (state.screen === 'atlas' && state.atlasHeatmap) {
+          const srs = getItemSrsInfo(state.progress, obj.id);
+          const hmColor = srs.level === 'mastered'
+            ? '#10b981'
+            : srs.level === 'due'
+              ? '#f59e0b'
+              : srs.level === 'weak'
+                ? '#ef4444'
+                : (dark ? '#64748b' : '#94a3b8');
+          if (isLine) {
+            return { color: hmColor, weight: 4.5, opacity: srs.level === 'new' ? 0.65 : 0.95, lineCap: 'butt', lineJoin: 'round' };
+          }
+          return {
+            color: hmColor,
+            weight: obj.category === 'districts' ? 2.2 : 1.9,
+            fillColor: hmColor,
+            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.36 : 0.32),
+            opacity: srs.level === 'new' ? 0.6 : 0.92
+          };
+        }
         if (isLine) {
           return { color: getStreetColor(obj.id, dark), weight: 4, opacity: 0.88, lineCap: 'butt', lineJoin: 'round' };
         }
@@ -2285,7 +2433,7 @@
             startLabel.textContent = 'Нет ошибок для отработки';
           } else {
             warnEl.classList.add('hidden');
-            startLabel.textContent = `Отработать ошибки (${mistakesCount})`;
+            startLabel.textContent = `Повторить по SRS (${mistakesCount})`;
           }
         } else {
           warnEl.classList.add('hidden');
@@ -2309,6 +2457,8 @@
         document.getElementById('atlas-panel').classList.add('hidden');
         document.getElementById('btn-atlas-drawer').classList.add('hidden');
         document.getElementById('btn-atlas-drawer').classList.remove('flex');
+        document.getElementById('btn-atlas-heatmap-top').classList.add('hidden');
+        document.getElementById('btn-atlas-heatmap-top').classList.remove('flex');
         document.getElementById('info-card').classList.add('hidden');
         if (state.screen === 'play') updateOverlayLabels();
         document.getElementById('guess-dock').classList.add('hidden');
@@ -2352,6 +2502,8 @@
         document.getElementById('atlas-search').value = '';
         document.getElementById('btn-atlas-drawer').classList.remove('hidden');
         document.getElementById('btn-atlas-drawer').classList.add('flex');
+        document.getElementById('btn-atlas-heatmap-top').classList.remove('hidden');
+        document.getElementById('btn-atlas-heatmap-top').classList.add('flex');
         document.getElementById('info-card').classList.add('hidden');
 
         // Keep Atlas drawer open on wide desktop, hidden by default on mobile/tablet so map is 100% open
@@ -2365,8 +2517,56 @@
         renderObjectsOnMap(objs, { interactive: true, defaultStatus: 'default' });
         renderAtlasPills();
         renderAtlasList();
+        updateAtlasHeatmapUI();
         updateOverlayLabels();
         resetCamera();
+      }
+
+      function updateAtlasHeatmapUI() {
+        const on = Boolean(state.atlasHeatmap);
+        const pill = document.getElementById('atlas-heatmap-pill');
+        const btn = document.getElementById('btn-atlas-heatmap');
+        const topBtn = document.getElementById('btn-atlas-heatmap-top');
+        if (pill) {
+          pill.textContent = on ? 'ВКЛ' : 'ВЫКЛ';
+          pill.className = on
+            ? 'px-1.5 py-0.5 rounded-md text-[9px] font-extrabold bg-amber-500 text-white'
+            : 'px-1.5 py-0.5 rounded-md text-[9px] font-extrabold bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-300';
+        }
+        if (btn) {
+          btn.classList.toggle('ring-2', on);
+          btn.classList.toggle('ring-amber-400', on);
+        }
+        if (topBtn) {
+          topBtn.classList.toggle('ring-2', on);
+          topBtn.classList.toggle('ring-amber-400', on);
+        }
+        // Update 4-state counters for current Atlas pool
+        const pool = getSelectedObjectsPool();
+        const cnt = { mastered: 0, due: 0, weak: 0, new: 0 };
+        pool.forEach((o) => {
+          const lvl = getItemSrsInfo(state.progress, o.id).level;
+          cnt[lvl] = (cnt[lvl] || 0) + 1;
+        });
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+        setTxt('hm-cnt-mastered', cnt.mastered);
+        setTxt('hm-cnt-due', cnt.due);
+        setTxt('hm-cnt-weak', cnt.weak);
+        setTxt('hm-cnt-new', cnt.new);
+      }
+
+      function toggleAtlasHeatmap() {
+        playTone('click');
+        state.atlasHeatmap = !state.atlasHeatmap;
+        updateAtlasHeatmapUI();
+        layerRegistry.forEach((entry, id) => {
+          const st = state.atlasSelectedId === id ? 'highlight' : 'default';
+          setObjectStatus(id, st);
+          if (entry.endMarkers && entry.endMarkers.length && st === 'default') {
+            const style = getObjectStyle(entry.obj, 'default');
+            entry.endMarkers.forEach((m) => m.setStyle({ fillColor: style.color }));
+          }
+        });
       }
 
       function getFilteredAtlasObjects() {
@@ -2416,7 +2616,21 @@
         }
 
         items.forEach((obj) => {
-          const mastered = isMastered(state.progress, obj.id);
+          const srs = getItemSrsInfo(state.progress, obj.id);
+          const dotClass = srs.level === 'mastered'
+            ? 'bg-emerald-500'
+            : srs.level === 'due'
+              ? 'bg-amber-400'
+              : srs.level === 'weak'
+                ? 'bg-rose-500'
+                : 'bg-slate-300 dark:bg-slate-600';
+          const dotTitle = srs.level === 'mastered'
+            ? `Усвоен (SRS ${srs.box}/5)`
+            : srs.level === 'due'
+              ? `Повтор (SRS ${srs.box}/5)`
+              : srs.level === 'weak'
+                ? 'Слабое место — нужно повторить'
+                : 'Ещё не изучен';
           const selected = state.atlasSelectedId === obj.id;
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -2427,7 +2641,7 @@
           }`;
           btn.innerHTML = `
             <span class="truncate">${obj.name}</span>
-            <span class="shrink-0 w-2 h-2 rounded-full ${mastered ? 'bg-emerald-400' : 'bg-slate-300 dark:bg-slate-600'}" title="${mastered ? 'Освоен' : 'Не освоен'}"></span>
+            <span class="shrink-0 w-2 h-2 rounded-full ${dotClass}" title="${dotTitle}"></span>
           `;
           btn.addEventListener('click', () => {
             selectAtlasObject(obj.id);
@@ -2465,14 +2679,32 @@
 
         const statusBadge = document.getElementById('info-status-badge');
         const st = getItemStats(state.progress, id);
-        if (isMastered(state.progress, id)) {
-          statusBadge.textContent = 'Освоен ✓';
+        const srs = getItemSrsInfo(state.progress, id);
+        if (srs.level === 'mastered') {
+          statusBadge.textContent = `Усвоен • SRS ${srs.box}/5`;
           statusBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
-        } else if (st.needsReview) {
-          statusBadge.textContent = `Ошибок: ${st.wrong}`;
+        } else if (srs.level === 'weak') {
+          statusBadge.textContent = `Слабое место (ошибок: ${st.wrong})`;
           statusBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+        } else if (srs.level === 'due') {
+          statusBadge.textContent = `Повторить • SRS ${srs.box}/5`;
+          statusBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
         } else {
           statusBadge.className = 'hidden';
+        }
+
+        const srsRow = document.getElementById('info-srs-row');
+        const srsAcc = document.getElementById('info-srs-accuracy');
+        const srsNext = document.getElementById('info-srs-next');
+        if (srsRow && srsAcc && srsNext) {
+          if (srs.total > 0) {
+            const pct = Math.round(srs.accuracy * 100);
+            srsAcc.textContent = `Точность: ${pct}% (${st.correct}/${srs.total})`;
+            srsNext.textContent = formatSrsNextReview(srs.nextReviewAt, srs.isDue);
+            srsRow.classList.remove('hidden');
+          } else {
+            srsRow.classList.add('hidden');
+          }
         }
 
         document.getElementById('info-atlas-nav').classList.toggle('hidden', !isAtlas);
@@ -2495,14 +2727,16 @@
           pool = DATA.objects.filter((o) => customIds.includes(o.id));
         } else if (isMistakesRun) {
           const mIds = getMistakeObjectIds();
-          pool = DATA.objects.filter((o) => mIds.includes(o.id));
+          const byId = new Map(DATA.objects.map((o) => [o.id, o]));
+          pool = mIds.map((id) => byId.get(id)).filter(Boolean);
         } else {
           pool = getSelectedObjectsPool();
         }
 
-        const shuffled = shuffle(pool);
-        const limit = state.questionCount === 'all' ? shuffled.length : Math.min(Number(state.questionCount), shuffled.length);
-        state.queue = shuffled.slice(0, limit);
+        const limit = state.questionCount === 'all' ? pool.length : Math.min(Number(state.questionCount), pool.length);
+        state.queue = isMistakesRun
+          ? pool.slice(0, limit)
+          : buildSrsWeightedQueue(pool, limit);
         state.currentIndex = 0;
         state.attemptsOnCurrent = 0;
         state.locked = false;
@@ -2524,6 +2758,8 @@
         document.getElementById('atlas-panel').classList.add('hidden');
         document.getElementById('btn-atlas-drawer').classList.add('hidden');
         document.getElementById('btn-atlas-drawer').classList.remove('flex');
+        document.getElementById('btn-atlas-heatmap-top').classList.add('hidden');
+        document.getElementById('btn-atlas-heatmap-top').classList.remove('flex');
         document.getElementById('guess-dock').classList.toggle('hidden', playMode !== 'guess');
 
         const mapPool = isMistakesRun
@@ -2611,11 +2847,21 @@
       function recordAnswer(objId, isCorrect) {
         const p = state.progress;
         if (!p.items[objId]) {
-          p.items[objId] = { correct: 0, wrong: 0, mistakeStreak: 0, needsReview: false };
+          p.items[objId] = {
+            correct: 0,
+            wrong: 0,
+            mistakeStreak: 0,
+            needsReview: false,
+            box: 0,
+            nextReviewAt: 0,
+            lastReviewedAt: 0
+          };
         }
         const item = p.items[objId];
+        const now = Date.now();
         p.totalAnswered += 1;
         state.answeredCount += 1;
+        item.lastReviewedAt = now;
 
         if (isCorrect) {
           item.correct += 1;
@@ -2624,15 +2870,15 @@
           state.streak += 1;
           if (state.streak > state.sessionBestStreak) state.sessionBestStreak = state.streak;
           if (state.streak > p.bestStreak) p.bestStreak = state.streak;
-          if (item.needsReview) {
-            item.mistakeStreak = (item.mistakeStreak || 0) + 1;
-            if (item.mistakeStreak >= 2) {
-              item.needsReview = false;
-              item.mistakeStreak = 0;
-            }
-          }
+          const prevBox = typeof item.box === 'number' ? item.box : 0;
+          item.box = Math.min(5, prevBox + 1);
+          item.nextReviewAt = now + SRS_INTERVALS_MS[item.box];
+          item.needsReview = false;
+          item.mistakeStreak = 0;
         } else {
           item.wrong += 1;
+          item.box = 0;
+          item.nextReviewAt = now;
           item.needsReview = true;
           item.mistakeStreak = 0;
           state.streak = 0;
@@ -3111,6 +3357,8 @@
       document.getElementById('btn-close-atlas-panel').addEventListener('click', () => {
         document.getElementById('atlas-panel').classList.add('hidden');
       });
+      document.getElementById('btn-atlas-heatmap').addEventListener('click', toggleAtlasHeatmap);
+      document.getElementById('btn-atlas-heatmap-top').addEventListener('click', toggleAtlasHeatmap);
       document.getElementById('btn-close-overlay-info').addEventListener('click', hideOverlayInfoCard);
       map.on('click', hideOverlayInfoCard);
       document.getElementById('btn-close-info').addEventListener('click', () => {
