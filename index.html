@@ -102,22 +102,45 @@
       animation: shake 0.36s ease-in-out;
     }
     .overlay-auto-label {
-      background: rgba(255, 255, 255, 0.9) !important;
-      border: 1px solid rgba(148, 163, 184, 0.45) !important;
+      background: rgba(255, 255, 255, 0.94) !important;
+      border: 1px solid rgba(148, 163, 184, 0.5) !important;
       color: #0f172a !important;
-      font-size: 10px !important;
+      font-size: 10.5px !important;
       font-weight: 700 !important;
-      padding: 1px 6px !important;
-      border-radius: 6px !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14) !important;
+      line-height: 1.25 !important;
+      padding: 2px 7px !important;
+      border-radius: 7px !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16) !important;
       white-space: nowrap !important;
+      pointer-events: none !important;
     }
     .dark .overlay-auto-label {
-      background: rgba(15, 23, 42, 0.9) !important;
-      border-color: rgba(100, 116, 139, 0.55) !important;
+      background: rgba(15, 23, 42, 0.94) !important;
+      border-color: rgba(100, 116, 139, 0.6) !important;
       color: #f1f5f9 !important;
     }
     .overlay-auto-label::before {
+      display: none !important;
+    }
+    .street-auto-label {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1.5px solid rgba(99, 102, 241, 0.55) !important;
+      color: #0f172a !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      line-height: 1.25 !important;
+      padding: 2px 8px !important;
+      border-radius: 8px !important;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22) !important;
+      white-space: nowrap !important;
+      pointer-events: none !important;
+    }
+    .dark .street-auto-label {
+      background: rgba(15, 23, 42, 0.96) !important;
+      border-color: rgba(129, 140, 248, 0.65) !important;
+      color: #f8fafc !important;
+    }
+    .street-auto-label::before {
       display: none !important;
     }
     .thin-scroll::-webkit-scrollbar {
@@ -158,10 +181,10 @@
         </button>
 
         <!-- Atlas List Toggle (works on both mobile & desktop so map stays clean) -->
-        <button id="btn-atlas-drawer" type="button"
-          class="hidden glass-panel shadow-glass rounded-2xl px-3 py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-indigo-500"></i>
-          <span>Список</span>
+        <button id="btn-atlas-drawer" type="button" title="Список объектов"
+          class="hidden glass-panel shadow-glass rounded-2xl p-2 sm:px-3 sm:py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-indigo-500"></i>
+          <span class="hidden sm:inline">Список</span>
         </button>
       </div>
 
@@ -204,7 +227,7 @@
 
           <div id="layers-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[75dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 z-[600]">
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (10)</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (9)</span>
               <div class="flex items-center gap-1">
                 <button id="btn-layers-all" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 transition">Все</button>
                 <button id="btn-layers-none" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 transition">Скрыть</button>
@@ -242,13 +265,6 @@
                   Контур МКАД
                 </span>
                 <input id="toggle-mkad" type="checkbox" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
-              </label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
-                <span class="flex items-center gap-2 font-medium">
-                  <span class="w-3.5 h-1.5 rounded-full bg-purple-500"></span>
-                  1-е и 2-е кольца
-                </span>
-                <input id="toggle-rings" type="checkbox" class="w-4 h-4 accent-purple-500 rounded cursor-pointer" />
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
                 <span class="flex items-center gap-2 font-medium">
@@ -798,45 +814,67 @@
       </div>
 
       <div class="space-y-3 text-xs">
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="gh-owner" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Логин / Owner</label>
-            <input id="gh-owner" type="text" placeholder="username"
-              class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <!-- GitHub API Token (persisted locally) -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="gh-token" class="font-semibold text-slate-600 dark:text-slate-300">
+              GitHub API Token (PAT: Contents Write)
+            </label>
+            <span id="gh-token-status" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
           </div>
-          <div>
-            <label for="gh-repo" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Репозиторий</label>
-            <input id="gh-repo" type="text" placeholder="minsk-studyge"
-              class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div class="flex items-center gap-1.5">
+            <input id="gh-token" type="password" autocomplete="off" placeholder="ghp_... или github_pat_..."
+              class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="btn-gh-verify-token" type="button" title="Проверить и сохранить API-токен"
+              class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shrink-0 transition active:scale-95">
+              Проверить
+            </button>
           </div>
+          <p class="text-[10px] text-slate-400 mt-1">Токен сохраняется локально в вашем браузере (localStorage) и отправляется только напрямую в api.github.com.</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
+        <!-- Force-Open Toggle for Repository & Branch Settings -->
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-gh-toggle-repo" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold transition">
+            <i data-lucide="settings-2" class="w-3.5 h-3.5 text-indigo-500"></i>
+            <span>Репозиторий и ветка</span>
+          </button>
+          <span id="gh-repo-summary" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></span>
+        </div>
+
+        <!-- Hidden-by-default Repository & Branch Fields -->
+        <div id="gh-repo-settings" class="hidden space-y-2.5 p-3 rounded-2xl bg-slate-100/75 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="gh-owner" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Логин / Owner</label>
+              <input id="gh-owner" type="text" placeholder="username"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="gh-repo" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Репозиторий</label>
+              <input id="gh-repo" type="text" placeholder="minsk-studyge"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
           <div>
             <label for="gh-branch" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Ветка</label>
             <input id="gh-branch" type="text" value="main" placeholder="main"
-              class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
           <div>
             <label for="gh-next-ver" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Новая версия</label>
-            <input id="gh-next-ver" type="text" value="0.5" placeholder="0.5"
+            <input id="gh-next-ver" type="text" value="0.6" placeholder="0.6"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold" />
           </div>
-        </div>
-
-        <div>
-          <label for="gh-token" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
-            GitHub Token (PAT с правом Contents: Write / repo)
-          </label>
-          <input id="gh-token" type="password" autocomplete="off" placeholder="ghp_... или github_pat_..."
-            class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <p class="text-[10px] text-slate-400 mt-1">Токен используется только в вашем браузере для прямого запроса к api.github.com и не сохраняется на диск.</p>
-        </div>
-
-        <div>
-          <label for="gh-commit-msg" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Сообщение коммита</label>
-          <input id="gh-commit-msg" type="text" value="Обновление до v0.5"
-            class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div class="col-span-2">
+            <label for="gh-commit-msg" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Сообщение коммита</label>
+            <input id="gh-commit-msg" type="text" value="Обновление до v0.6"
+              class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
         </div>
 
         <!-- ZIP File Dropzone -->
@@ -1136,7 +1174,6 @@
           showSvislach: savedPrefs.showSvislach !== undefined ? savedPrefs.showSvislach : true,
           showWaterbodies: savedPrefs.showWaterbodies !== undefined ? savedPrefs.showWaterbodies : true,
           showMkad: savedPrefs.showMkad !== undefined ? savedPrefs.showMkad : true,
-          showRings: savedPrefs.showRings !== undefined ? savedPrefs.showRings : false,
           showRailways: savedPrefs.showRailways !== undefined ? savedPrefs.showRailways : false,
           showParks: savedPrefs.showParks !== undefined ? savedPrefs.showParks : false,
           showLandmarks: savedPrefs.showLandmarks !== undefined ? savedPrefs.showLandmarks : false,
@@ -1145,7 +1182,8 @@
           guessInputMode: savedPrefs.guessInputMode || 'mc',
           ghOwner: savedPrefs.ghOwner || '',
           ghRepo: savedPrefs.ghRepo || 'minsk-studyge',
-          ghBranch: savedPrefs.ghBranch || 'main'
+          ghBranch: savedPrefs.ghBranch || 'main',
+          ghToken: savedPrefs.ghToken || ''
         },
         selectedCategories: ['districts'],
         selectedMode: 'find',
@@ -1199,6 +1237,7 @@
       map.createPane('overlaysPane').style.zIndex = 425;
       map.createPane('streetsPane').style.zIndex = 440;
       map.createPane('highlightPane').style.zIndex = 460;
+      map.createPane('streetLabelsPane').style.zIndex = 475;
 
       let tileLayer = null;
       function applyTheme(theme) {
@@ -1228,7 +1267,6 @@
         svislach: L.layerGroup(),
         waterbodies: L.layerGroup(),
         mkad: L.layerGroup(),
-        rings: L.layerGroup(),
         railways: L.layerGroup(),
         parks: L.layerGroup(),
         landmarks: L.layerGroup(),
@@ -1253,8 +1291,10 @@
         return [];
       }
 
-      // Registry of all labeled overlay markers for auto-zoom labels (outside quiz) & click-to-reveal (during quiz)
+      // Registry of all labeled overlay markers & Atlas street label anchors for collision-free progressive zoom reveal
       const labeledOverlayMarkers = [];
+      const streetLabelAnchors = [];
+      let labelUpdateRaf = null;
 
       function getPolygonCenterLatLng(geom) {
         const rings = geom.type === 'Polygon'
@@ -1273,11 +1313,48 @@
         return [sumLat / bestRing.length, sumLng / bestRing.length];
       }
 
-      function registerLabeledOverlayMarker(marker, labelText, minZoom) {
+      function getStreetMidpointLatLng(geom) {
+        const segs = geom.type === 'LineString'
+          ? [geom.coordinates]
+          : (geom.type === 'MultiLineString' ? geom.coordinates : []);
+        let bestSeg = segs[0] || [];
+        let bestLen = -1;
+        for (const seg of segs) {
+          if (seg.length < 2) continue;
+          let len = 0;
+          for (let i = 1; i < seg.length; i++) {
+            const dx = seg[i][0] - seg[i - 1][0];
+            const dy = seg[i][1] - seg[i - 1][1];
+            len += Math.hypot(dx, dy);
+          }
+          if (len > bestLen) { bestLen = len; bestSeg = seg; }
+        }
+        if (!bestSeg.length) return DATA.meta.center;
+        // Walk to 50% of arc length along the longest segment
+        let total = 0;
+        for (let i = 1; i < bestSeg.length; i++) {
+          total += Math.hypot(bestSeg[i][0] - bestSeg[i - 1][0], bestSeg[i][1] - bestSeg[i - 1][1]);
+        }
+        const half = total / 2;
+        let acc = 0;
+        for (let i = 1; i < bestSeg.length; i++) {
+          const d = Math.hypot(bestSeg[i][0] - bestSeg[i - 1][0], bestSeg[i][1] - bestSeg[i - 1][1]);
+          if (acc + d >= half && d > 0) {
+            const t = (half - acc) / d;
+            const lng = bestSeg[i - 1][0] + (bestSeg[i][0] - bestSeg[i - 1][0]) * t;
+            const lat = bestSeg[i - 1][1] + (bestSeg[i][1] - bestSeg[i - 1][1]) * t;
+            return [lat, lng];
+          }
+          acc += d;
+        }
+        const mid = bestSeg[Math.floor(bestSeg.length / 2)];
+        return [mid[1], mid[0]];
+      }
+
+      function registerLabeledOverlayMarker(marker, labelText, minZoom, groupKey, priority) {
         marker.on('click', (e) => {
           L.DomEvent.stopPropagation(e);
           if (state.screen === 'play') {
-            // In quiz mode: reveal name on click/tap
             marker.unbindTooltip();
             marker.bindTooltip(labelText, {
               permanent: false,
@@ -1287,48 +1364,197 @@
             }).openTooltip();
           }
         });
-        labeledOverlayMarkers.push({ marker, labelText, minZoom, isPermanentOpen: false });
+        labeledOverlayMarkers.push({
+          marker,
+          labelText,
+          minZoom,
+          groupKey,
+          priority: priority || 50,
+          isPermanentOpen: false,
+          lastDir: null
+        });
+      }
+
+      function rectsOverlap(a, b) {
+        return !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
+      }
+
+      function scheduleOverlayLabelsUpdate() {
+        if (labelUpdateRaf) cancelAnimationFrame(labelUpdateRaf);
+        labelUpdateRaf = requestAnimationFrame(() => {
+          labelUpdateRaf = null;
+          updateOverlayLabels();
+        });
       }
 
       function updateOverlayLabels() {
         const zoom = map.getZoom();
         const isPlay = state.screen === 'play';
-        labeledOverlayMarkers.forEach((item) => {
-          const shouldShowAuto = !isPlay && zoom >= item.minZoom;
-          if (shouldShowAuto) {
-            if (!item.isPermanentOpen) {
+        const isAtlas = state.screen === 'atlas';
+        const bounds = map.getBounds().pad(0.08);
+        const mapSize = map.getSize();
+
+        if (isPlay) {
+          // Quiz mode: hide all auto labels (overlay markers reveal only on click/tap)
+          labeledOverlayMarkers.forEach((item) => {
+            if (item.isPermanentOpen || item.marker.getTooltip()) {
+              item.marker.closeTooltip();
               item.marker.unbindTooltip();
-              item.marker.bindTooltip(item.labelText, {
-                permanent: true,
-                direction: 'top',
-                offset: [0, -10],
-                className: 'overlay-auto-label'
-              });
-              item.isPermanentOpen = true;
+              item.isPermanentOpen = false;
+              item.lastDir = null;
             }
+          });
+          streetLabelAnchors.forEach((s) => {
+            if (s.isPermanentOpen) {
+              s.marker.unbindTooltip();
+              s.isPermanentOpen = false;
+              s.lastDir = null;
+            }
+          });
+          return;
+        }
+
+        // Build unified candidate list (selected street > parks/water > landmarks > transfer metro > streets > metro > malls)
+        const candidates = [];
+
+        streetLabelAnchors.forEach((s) => {
+          const isSelected = isAtlas && state.atlasSelectedId === s.obj.id;
+          const eligible = isSelected || (isAtlas && zoom >= 12.2);
+          if (eligible && bounds.contains(s.latlng)) {
+            candidates.push({
+              kind: 'street',
+              ref: s,
+              marker: s.marker,
+              latlng: s.latlng,
+              labelText: s.labelText,
+              htmlLabel: `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:9999px;background:${s.color};flex-shrink:0;"></span><span>${s.labelText}</span></span>`,
+              priority: isSelected ? 110 : 56,
+              className: 'street-auto-label',
+              dirs: [
+                { dir: 'top', offset: [0, -14] },
+                { dir: 'bottom', offset: [0, 14] }
+              ]
+            });
+          } else if (s.isPermanentOpen) {
+            s.marker.unbindTooltip();
+            s.isPermanentOpen = false;
+            s.lastDir = null;
+          }
+        });
+
+        labeledOverlayMarkers.forEach((item) => {
+          const groupVisible = overlayGroups[item.groupKey] && map.hasLayer(overlayGroups[item.groupKey]);
+          const latlng = item.marker.getLatLng();
+          if (groupVisible && zoom >= item.minZoom && bounds.contains(latlng)) {
+            candidates.push({
+              kind: 'overlay',
+              ref: item,
+              marker: item.marker,
+              latlng,
+              labelText: item.labelText,
+              htmlLabel: item.labelText,
+              priority: item.priority,
+              className: 'overlay-auto-label',
+              dirs: [
+                { dir: 'top', offset: [0, -12] },
+                { dir: 'bottom', offset: [0, 12] },
+                { dir: 'right', offset: [12, 0] }
+              ]
+            });
           } else {
             if (item.isPermanentOpen) {
               item.marker.unbindTooltip();
               item.isPermanentOpen = false;
+              item.lastDir = null;
             }
-            if (!isPlay) {
-              // Hover hint when zoomed out outside quiz
-              if (!item.marker.getTooltip()) {
-                item.marker.bindTooltip(item.labelText, {
-                  permanent: false,
-                  direction: 'top',
-                  offset: [0, -10],
-                  className: 'overlay-auto-label'
-                });
-              }
+            if (groupVisible && !item.marker.getTooltip()) {
+              item.marker.bindTooltip(item.labelText, {
+                permanent: false,
+                direction: 'top',
+                offset: [0, -10],
+                className: 'overlay-auto-label'
+              });
+            }
+          }
+        });
+
+        // Deterministic priority sort so labels appear smoothly one-by-one as user zooms in
+        candidates.sort((a, b) => (b.priority - a.priority) || a.labelText.localeCompare(b.labelText, 'ru'));
+
+        const placedRects = [];
+        const pad = 6;
+        const topSafe = 68; // Avoid colliding with floating top bar
+
+        candidates.forEach((c) => {
+          const pt = map.latLngToContainerPoint(c.latlng);
+          const w = Math.max(52, Math.round(c.labelText.length * 6.5 + (c.kind === 'street' ? 28 : 16)));
+          const h = 22;
+
+          let chosen = null;
+          for (const opt of c.dirs) {
+            let x1, y1, x2, y2;
+            if (opt.dir === 'top') {
+              x1 = pt.x - w / 2;
+              y1 = pt.y + opt.offset[1] - h;
+              x2 = pt.x + w / 2;
+              y2 = pt.y + opt.offset[1];
+            } else if (opt.dir === 'bottom') {
+              x1 = pt.x - w / 2;
+              y1 = pt.y + opt.offset[1];
+              x2 = pt.x + w / 2;
+              y2 = pt.y + opt.offset[1] + h;
             } else {
-              // In quiz mode: keep hidden until user clicks/taps the marker
-              item.marker.closeTooltip();
-              item.marker.unbindTooltip();
+              x1 = pt.x + opt.offset[0];
+              y1 = pt.y - h / 2;
+              x2 = pt.x + opt.offset[0] + w;
+              y2 = pt.y + h / 2;
+            }
+            // Keep cleanly inside visible viewport (below top bar)
+            if (x1 < 6 || x2 > mapSize.x - 6 || y1 < topSafe || y2 > mapSize.y - 24) continue;
+
+            const box = { x1: x1 - pad, y1: y1 - pad, x2: x2 + pad, y2: y2 + pad };
+            const collides = placedRects.some((r) => rectsOverlap(box, r));
+            if (!collides) {
+              chosen = opt;
+              placedRects.push(box);
+              break;
+            }
+          }
+
+          if (chosen) {
+            if (!c.ref.isPermanentOpen || c.ref.lastDir !== chosen.dir) {
+              c.marker.unbindTooltip();
+              c.marker.bindTooltip(c.htmlLabel, {
+                permanent: true,
+                direction: chosen.dir,
+                offset: chosen.offset,
+                className: c.className
+              });
+              c.ref.isPermanentOpen = true;
+              c.ref.lastDir = chosen.dir;
+            }
+          } else {
+            if (c.ref.isPermanentOpen) {
+              c.marker.unbindTooltip();
+              c.ref.isPermanentOpen = false;
+              c.ref.lastDir = null;
+            }
+            if (c.kind === 'overlay' && !c.marker.getTooltip()) {
+              c.marker.bindTooltip(c.labelText, {
+                permanent: false,
+                direction: 'top',
+                offset: [0, -10],
+                className: 'overlay-auto-label'
+              });
             }
           }
         });
       }
+
+      const TRANSFER_METRO_NAMES = new Set([
+        'Октябрьская', 'Купаловская', 'Площадь Ленина', 'Вокзальная',
+        'Фрунзенская', 'Юбилейная площадь', 'Немига', 'Площадь Победы', 'Уручье', 'Малиновка', 'Каменная Горка', 'Могилёвская'
+      ]);
 
       function buildOverlays() {
         const mkadLatLngs = DATA.overlays.mkad.geometry
@@ -1376,7 +1602,8 @@
               fillOpacity: 0.95,
               interactive: true
             });
-            registerLabeledOverlayMarker(marker, `Метро «${st.name}»`, 13);
+            const prio = TRANSFER_METRO_NAMES.has(st.name) ? 62 : 48;
+            registerLabeledOverlayMarker(marker, `м. ${st.name}`, 12.5, 'metro', prio);
             marker.addTo(overlayGroups.metro);
           });
         });
@@ -1404,7 +1631,7 @@
                 iconAnchor: [10, 10]
               });
               const wm = L.marker(center, { pane: 'highlightPane', icon: wIcon });
-              registerLabeledOverlayMarker(wm, wp.name, 12.5);
+              registerLabeledOverlayMarker(wm, wp.name, 11.5, 'waterbodies', 78);
               wm.addTo(overlayGroups.waterbodies);
             }
           });
@@ -1417,26 +1644,6 @@
               interactive: false
             }).addTo(overlayGroups.waterbodies);
           }
-        }
-
-        // 1st & 2nd transport rings
-        if (DATA.overlays.rings) {
-          L.polyline(geoCoordsToLatLngs(DATA.overlays.rings.ring1.geometry), {
-            pane: 'overlaysPane',
-            color: DATA.overlays.rings.ring1.color,
-            weight: 2.5,
-            opacity: 0.65,
-            dashArray: '5 5',
-            interactive: false
-          }).addTo(overlayGroups.rings);
-          L.polyline(geoCoordsToLatLngs(DATA.overlays.rings.ring2.geometry), {
-            pane: 'overlaysPane',
-            color: DATA.overlays.rings.ring2.color,
-            weight: 2.5,
-            opacity: 0.55,
-            dashArray: '7 5',
-            interactive: false
-          }).addTo(overlayGroups.rings);
         }
 
         // Railways
@@ -1471,12 +1678,12 @@
               iconAnchor: [10, 10]
             });
             const pm = L.marker(center, { pane: 'highlightPane', icon: pIcon });
-            registerLabeledOverlayMarker(pm, pk.name, 12.5);
+            registerLabeledOverlayMarker(pm, pk.name, 11.5, 'parks', 82);
             pm.addTo(overlayGroups.parks);
           });
         }
 
-        // Iconic Landmarks & Squares (icon markers, tooltip only in Atlas!)
+        // Iconic Landmarks & Squares
         const kindEmoji = {
           train: '🚉',
           landmark: '🏛️',
@@ -1494,12 +1701,12 @@
               iconAnchor: [12, 12]
             });
             const m = L.marker(lm.coords, { pane: 'highlightPane', icon });
-            registerLabeledOverlayMarker(m, lm.name, 13);
+            registerLabeledOverlayMarker(m, lm.name, 12, 'landmarks', 70);
             m.addTo(overlayGroups.landmarks);
           });
         }
 
-        // Shopping Malls (ТЦ) — icon markers, tooltip only in Atlas!
+        // Shopping Malls (ТЦ) — no duplicate "ТЦ ТЦ" prefix!
         if (DATA.overlays.malls) {
           DATA.overlays.malls.items.forEach((ml) => {
             const icon = L.divIcon({
@@ -1509,7 +1716,8 @@
               iconAnchor: [12, 12]
             });
             const m = L.marker(ml.coords, { pane: 'highlightPane', icon });
-            registerLabeledOverlayMarker(m, `ТЦ ${ml.name}`, 13);
+            const mallLabel = /^ТЦ/i.test(ml.name) ? ml.name : `ТЦ ${ml.name}`;
+            registerLabeledOverlayMarker(m, mallLabel, 13, 'malls', 38);
             m.addTo(overlayGroups.malls);
           });
         }
@@ -1533,7 +1741,6 @@
         ['svislach', 'showSvislach', 'toggle-svislach'],
         ['waterbodies', 'showWaterbodies', 'toggle-waterbodies'],
         ['mkad', 'showMkad', 'toggle-mkad'],
-        ['rings', 'showRings', 'toggle-rings'],
         ['railways', 'showRailways', 'toggle-railways'],
         ['parks', 'showParks', 'toggle-parks'],
         ['landmarks', 'showLandmarks', 'toggle-landmarks'],
@@ -1548,6 +1755,7 @@
           const el = document.getElementById(inputId);
           if (el) el.checked = Boolean(state.prefs[prefKey]);
         });
+        scheduleOverlayLabelsUpdate();
       }
 
       // =======================================================================
@@ -1639,7 +1847,7 @@
             : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.35 };
         }
         if (isLine) {
-          return { color: getStreetColor(obj.id, dark), weight: 4.5, opacity: 0.9, lineCap: 'butt', lineJoin: 'round' };
+          return { color: getStreetColor(obj.id, dark), weight: 4, opacity: 0.88, lineCap: 'butt', lineJoin: 'round' };
         }
         return {
           color: base,
@@ -1653,6 +1861,7 @@
       function clearObjectLayers() {
         activeObjectsGroup.clearLayers();
         layerRegistry.clear();
+        streetLabelAnchors.length = 0;
       }
 
       function renderObjectsOnMap(objects, { interactive = true, defaultStatus = 'default' } = {}) {
@@ -1677,7 +1886,7 @@
             casingLayer = L.polyline(latlngs, {
               pane,
               color: dark ? '#0f172a' : '#ffffff',
-              weight: 7.5,
+              weight: 6.5,
               opacity: defaultStatus === 'muted' ? 0.25 : 0.9,
               lineCap: 'butt',
               lineJoin: 'round',
@@ -1713,6 +1922,25 @@
               opacity: 0,
               interactive
             }).addTo(activeObjectsGroup);
+
+            // Floating street label anchor positioned cleanly above/below the road line (never obscured by stroke)
+            const midPt = getStreetMidpointLatLng(obj.geometry);
+            const anchor = L.circleMarker(midPt, {
+              pane: 'streetLabelsPane',
+              radius: 0,
+              opacity: 0,
+              fillOpacity: 0,
+              interactive: false
+            }).addTo(activeObjectsGroup);
+            streetLabelAnchors.push({
+              obj,
+              marker: anchor,
+              latlng: midPt,
+              labelText: obj.name,
+              color: getStreetColor(obj.id, dark),
+              isPermanentOpen: false,
+              lastDir: null
+            });
           } else {
             visualLayer = L.polygon(latlngs, Object.assign({ pane, interactive }, getObjectStyle(obj, defaultStatus)));
             visualLayer.addTo(activeObjectsGroup);
@@ -1740,6 +1968,7 @@
             });
           }
         });
+        scheduleOverlayLabelsUpdate();
       }
 
       function syncStreetDecorations(entry) {
@@ -2136,6 +2365,7 @@
         flyToObject(id, 180);
         showInfoCard(id, { isAtlas: true });
         renderAtlasList();
+        scheduleOverlayLabelsUpdate();
       }
 
       function showInfoCard(id, { isAtlas = false, isAfterMiss = false } = {}) {
@@ -2937,7 +3167,7 @@
       });
 
       // Resize handler for Leaflet map
-      map.on('zoomend', updateOverlayLabels);
+      map.on('zoomend moveend', scheduleOverlayLabelsUpdate);
       window.addEventListener('resize', () => {
         map.invalidateSize();
       });
@@ -3179,6 +3409,90 @@
         return data;
       }
 
+      function updateGhRepoSummary() {
+        const owner = (document.getElementById('gh-owner').value || state.prefs.ghOwner || '').trim();
+        const repo = (document.getElementById('gh-repo').value || state.prefs.ghRepo || '').trim();
+        const branch = (document.getElementById('gh-branch').value || state.prefs.ghBranch || 'main').trim();
+        const el = document.getElementById('gh-repo-summary');
+        if (!el) return;
+        if (owner && repo) {
+          el.textContent = `${owner}/${repo} · ${branch}`;
+        } else {
+          el.textContent = 'Репозиторий не указан';
+        }
+      }
+
+      function setGhRepoSettingsVisible(visible) {
+        const box = document.getElementById('gh-repo-settings');
+        if (!box) return;
+        box.classList.toggle('hidden', !visible);
+      }
+
+      function setGhTokenStatus(ok, text) {
+        const badge = document.getElementById('gh-token-status');
+        if (!badge) return;
+        if (!text) {
+          badge.classList.add('hidden');
+          return;
+        }
+        badge.textContent = text;
+        badge.className = ok
+          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+          : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+      }
+
+      async function verifyAndSaveGitHubToken() {
+        const tokenInput = document.getElementById('gh-token');
+        const token = tokenInput.value.trim();
+        const verifyBtn = document.getElementById('btn-gh-verify-token');
+        const resultEl = document.getElementById('gh-result-box');
+
+        if (!token) {
+          state.prefs.ghToken = '';
+          savePrefs();
+          setGhTokenStatus(false, 'Токен пуст');
+          setGhRepoSettingsVisible(true);
+          return;
+        }
+
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = '...';
+        try {
+          const user = await ghApiFetch('https://api.github.com/user', token);
+          state.prefs.ghToken = token;
+          if (!document.getElementById('gh-owner').value.trim() && user && user.login) {
+            document.getElementById('gh-owner').value = user.login;
+            state.prefs.ghOwner = user.login;
+          }
+          if (!document.getElementById('gh-repo').value.trim()) {
+            document.getElementById('gh-repo').value = state.prefs.ghRepo || 'minsk-studyge';
+          }
+          if (!document.getElementById('gh-branch').value.trim()) {
+            document.getElementById('gh-branch').value = state.prefs.ghBranch || 'main';
+          }
+          state.prefs.ghRepo = document.getElementById('gh-repo').value.trim();
+          state.prefs.ghBranch = document.getElementById('gh-branch').value.trim() || 'main';
+          savePrefs();
+          updateGhRepoSummary();
+          setGhTokenStatus(true, `API ок (@${user.login})`);
+          // Hide repository & branch inputs automatically on successful API validation
+          setGhRepoSettingsVisible(false);
+          resultEl.classList.add('hidden');
+          playTone('correct');
+        } catch (err) {
+          setGhTokenStatus(false, 'Ошибка API');
+          // Reveal repository & branch inputs on error
+          setGhRepoSettingsVisible(true);
+          resultEl.className = 'p-3 rounded-2xl text-xs bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800';
+          resultEl.textContent = `Не удалось проверить GitHub Token: ${err.message}. Проверьте токен и настройки репозитория.`;
+          resultEl.classList.remove('hidden');
+          playTone('wrong');
+        } finally {
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Проверить';
+        }
+      }
+
       async function runGitHubZipDeploy() {
         const owner = document.getElementById('gh-owner').value.trim();
         const repo = document.getElementById('gh-repo').value.trim();
@@ -3202,8 +3516,9 @@
         }
 
         if (!owner || !repo || !token) {
+          setGhRepoSettingsVisible(true);
           resultEl.className = 'p-3 rounded-2xl text-xs bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800';
-          resultEl.textContent = 'Заполните Логин, Репозиторий и GitHub Token.';
+          resultEl.textContent = 'Заполните GitHub Token, Логин и Репозиторий.';
           resultEl.classList.remove('hidden');
           return;
         }
@@ -3217,7 +3532,9 @@
         state.prefs.ghOwner = owner;
         state.prefs.ghRepo = repo;
         state.prefs.ghBranch = branch;
+        state.prefs.ghToken = token;
         savePrefs();
+        updateGhRepoSummary();
 
         uploadBtn.disabled = true;
         resultEl.classList.add('hidden');
@@ -3289,6 +3606,9 @@
           setProgress(100, `Готово! Версия v${nextVer} опубликована.`);
           currentAppVersion = nextVer;
           syncVersionUI();
+          setGhTokenStatus(true, 'API сохранён');
+          // Hide repo & branch settings on successful deploy
+          setGhRepoSettingsVisible(false);
           playTone('win');
 
           const commitUrl = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commit/${newCommit.sha}`;
@@ -3297,6 +3617,8 @@
           resultEl.classList.remove('hidden');
         } catch (err) {
           setProgress(0, 'Ошибка загрузки');
+          // Automatically reveal repository & branch fields on error
+          setGhRepoSettingsVisible(true);
           resultEl.className = 'p-3 rounded-2xl text-xs bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800';
           resultEl.textContent = `Ошибка GitHub API: ${err.message}. Проверьте логин, имя репозитория, ветку и права токена (Contents: Read & Write).`;
           resultEl.classList.remove('hidden');
@@ -3311,6 +3633,11 @@
         document.getElementById('gh-owner').value = state.prefs.ghOwner || '';
         document.getElementById('gh-repo').value = state.prefs.ghRepo || 'minsk-studyge';
         document.getElementById('gh-branch').value = state.prefs.ghBranch || 'main';
+        document.getElementById('gh-token').value = state.prefs.ghToken || '';
+        updateGhRepoSummary();
+        // Hidden by default every time modal opens
+        setGhRepoSettingsVisible(false);
+        setGhTokenStatus(Boolean(state.prefs.ghToken), state.prefs.ghToken ? 'API сохранён' : '');
         syncVersionUI();
         document.getElementById('gh-result-box').classList.add('hidden');
         document.getElementById('gh-progress-wrap').classList.add('hidden');
@@ -3319,6 +3646,28 @@
       });
       document.getElementById('btn-close-github').addEventListener('click', () => {
         document.getElementById('github-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-gh-toggle-repo').addEventListener('click', () => {
+        playTone('click');
+        const box = document.getElementById('gh-repo-settings');
+        box.classList.toggle('hidden');
+      });
+      document.getElementById('btn-gh-verify-token').addEventListener('click', verifyAndSaveGitHubToken);
+      document.getElementById('gh-token').addEventListener('change', () => {
+        const val = document.getElementById('gh-token').value.trim();
+        state.prefs.ghToken = val;
+        savePrefs();
+        if (val) verifyAndSaveGitHubToken();
+        else setGhTokenStatus(false, '');
+      });
+      ['gh-owner', 'gh-repo', 'gh-branch'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          state.prefs.ghOwner = document.getElementById('gh-owner').value.trim();
+          state.prefs.ghRepo = document.getElementById('gh-repo').value.trim();
+          state.prefs.ghBranch = document.getElementById('gh-branch').value.trim() || 'main';
+          savePrefs();
+          updateGhRepoSummary();
+        });
       });
       document.getElementById('gh-next-ver').addEventListener('input', (e) => {
         const v = e.target.value.trim();
