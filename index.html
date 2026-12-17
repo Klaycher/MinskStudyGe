@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <title>MinskGe — Изучение географии Минска</title>
   <meta name="description" content="Интерактивный тренажёр по районам, микрорайонам и главным улицам Минска на карте без подписей." />
   <meta name="theme-color" content="#4f46e5" id="meta-theme-color" />
@@ -175,7 +177,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.8</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.9</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -390,7 +392,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 57 объектов • <span id="menu-version-text">v0.8</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.9</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-open-stats" type="button" title="Статистика и достижения"
@@ -414,6 +416,11 @@
             <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">1. Наборы (можно сочетать)</h2>
           </div>
           <div id="category-selector" class="grid grid-cols-3 gap-1.5"></div>
+          <!-- Street Importance Tiers (shown when 'Улицы' is selected) -->
+          <div id="street-tier-wrap" class="hidden mt-2 p-2 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1.5">Уровень важности улиц</div>
+            <div id="street-tier-selector" class="grid grid-cols-3 gap-1"></div>
+          </div>
         </div>
 
         <!-- 2. Game Mode (Compact 2x2) -->
@@ -843,7 +850,7 @@
             Обновление GitHub из ZIP
           </h2>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.8</strong> → Автообновление при деплое
+            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.9</strong> → Автообновление при деплое
           </p>
         </div>
         <button id="btn-close-github" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70">
@@ -903,12 +910,12 @@
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label for="gh-next-ver" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Новая версия</label>
-            <input id="gh-next-ver" type="text" value="0.9" placeholder="0.9"
+            <input id="gh-next-ver" type="text" value="0.11" placeholder="0.11"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold" />
           </div>
           <div class="col-span-2">
             <label for="gh-commit-msg" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Сообщение коммита</label>
-            <input id="gh-commit-msg" type="text" value="Обновление до v0.9"
+            <input id="gh-commit-msg" type="text" value="Обновление до v0.11"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
@@ -953,7 +960,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="./minsk-data.js"></script>
+  <script src="./minsk-data.js?v=0.10"></script>
   <script>
     (function () {
       'use strict';
@@ -1047,8 +1054,14 @@
             document.head.appendChild(link);
           }
 
+          // Remove any legacy offline site caches so the browser always displays the latest version
+          if ('caches' in window) {
+            caches.keys().then((keys) => keys.forEach((k) => caches.delete(k))).catch(() => {});
+          }
           if (isHttpHost && 'serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js').catch(() => { /* ignore in preview */ });
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+              .then((reg) => { try { reg.update(); } catch (e) {} })
+              .catch(() => { /* ignore in preview */ });
           }
         } catch (e) { /* safe fallback */ }
       }
@@ -1109,7 +1122,14 @@
 
       function savePrefs() {
         try {
-          localStorage.setItem(PREFS_KEY, JSON.stringify(state.prefs));
+          // Persist ONLY GitHub credentials locally; do not store site/map state offline
+          const ghOnly = {
+            ghOwner: state.prefs.ghOwner || '',
+            ghRepo: state.prefs.ghRepo || 'minsk-studyge',
+            ghBranch: state.prefs.ghBranch || 'main',
+            ghToken: state.prefs.ghToken || ''
+          };
+          localStorage.setItem(PREFS_KEY, JSON.stringify(ghOnly));
         } catch (e) { /* sandbox fallback */ }
       }
 
@@ -1223,6 +1243,7 @@
           ghToken: savedPrefs.ghToken || ''
         },
         selectedCategories: ['districts'],
+        selectedStreetTiers: [1, 2, 3],
         selectedMode: 'find',
         mistakesSubMode: 'find',
         questionCount: '10',
@@ -2248,9 +2269,24 @@
         lucide.createIcons();
       }
 
+      const STREET_TIER_META = [
+        { tier: 1, short: '1 ур.', name: 'Главные' },
+        { tier: 2, short: '2 ур.', name: 'Важные' },
+        { tier: 3, short: '3 ур.', name: 'Районные' }
+      ];
+
+      function getSelectedObjectsPool() {
+        return DATA.objects.filter((o) => {
+          if (!state.selectedCategories.includes(o.category)) return false;
+          if (o.category === 'streets' && o.tier && !state.selectedStreetTiers.includes(o.tier)) return false;
+          if (o.category === 'streets' && o.tier && !state.selectedStreetTiers.includes(o.tier)) return false;
+          return true;
+        });
+      }
+
       function renderMenuPreviewOnMap() {
         if (state.screen !== 'menu') return;
-        const previewObjs = DATA.objects.filter((o) => state.selectedCategories.includes(o.category));
+        const previewObjs = getSelectedObjectsPool();
         renderObjectsOnMap(previewObjs, { interactive: false, defaultStatus: 'default' });
       }
 
@@ -2302,6 +2338,40 @@
           catWrap.appendChild(btn);
         });
 
+        // Street Importance Levels selector (visible whenever 'streets' is active)
+        const tierWrap = document.getElementById('street-tier-wrap');
+        const tierSel = document.getElementById('street-tier-selector');
+        const hasStreets = state.selectedCategories.includes('streets');
+        tierWrap.classList.toggle('hidden', !hasStreets);
+        if (hasStreets) {
+          tierSel.innerHTML = '';
+          STREET_TIER_META.forEach((tm) => {
+            const active = state.selectedStreetTiers.includes(tm.tier);
+            const cnt = DATA.objects.filter((o) => o.category === 'streets' && o.tier === tm.tier).length;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `px-2 py-1.5 rounded-xl border text-center transition ${
+              active
+                ? 'border-amber-500 bg-amber-500 text-white shadow-sm'
+                : 'border-amber-200/80 dark:border-amber-800/60 bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-amber-400'
+            }`;
+            b.innerHTML = `<div class="text-[10px] font-extrabold leading-tight">${tm.short} ${tm.name}</div><div class="text-[9px] opacity-80 mt-0.5">${cnt} ул.</div>`;
+            b.addEventListener('click', () => {
+              playTone('click');
+              if (active) {
+                if (state.selectedStreetTiers.length > 1) {
+                  state.selectedStreetTiers = state.selectedStreetTiers.filter((t) => t !== tm.tier);
+                }
+              } else {
+                state.selectedStreetTiers.push(tm.tier);
+              }
+              renderMenu();
+              renderMenuPreviewOnMap();
+            });
+            tierSel.appendChild(b);
+          });
+        }
+
         // Mode buttons
         document.querySelectorAll('.mode-btn').forEach((btn) => {
           const active = btn.dataset.mode === state.selectedMode;
@@ -2332,7 +2402,7 @@
 
         const warnEl = document.getElementById('menu-warning');
         const startLabel = document.getElementById('btn-start-label');
-        const poolCount = DATA.objects.filter((o) => state.selectedCategories.includes(o.category)).length;
+        const poolCount = getSelectedObjectsPool().length;
 
         if (state.selectedMode === 'atlas') {
           warnEl.classList.add('hidden');
@@ -2420,7 +2490,7 @@
           document.getElementById('atlas-panel').classList.add('hidden');
         }
 
-        const objs = DATA.objects.filter((o) => state.selectedCategories.includes(o.category));
+        const objs = getSelectedObjectsPool();
         renderObjectsOnMap(objs, { interactive: true, defaultStatus: 'default' });
         renderAtlasPills();
         renderAtlasList();
@@ -2516,7 +2586,7 @@
         const obj = DATA.objects.find((o) => o.id === id);
         if (!obj) return;
 
-        document.getElementById('info-cat-badge').textContent = getCategoryName(obj.category);
+        document.getElementById('info-cat-badge').textContent = obj.category === 'streets' && obj.tier ? `${getCategoryName(obj.category)} • ${obj.tier} ур.` : getCategoryName(obj.category);
         document.getElementById('info-title').textContent = obj.name;
         document.getElementById('info-district').textContent = obj.district;
         document.getElementById('info-metro').textContent = obj.metro;
@@ -2556,7 +2626,7 @@
           const mIds = getMistakeObjectIds();
           pool = DATA.objects.filter((o) => mIds.includes(o.id));
         } else {
-          pool = DATA.objects.filter((o) => state.selectedCategories.includes(o.category));
+          pool = getSelectedObjectsPool();
         }
 
         const shuffled = shuffle(pool);
@@ -3343,6 +3413,20 @@
         const msgInput = document.getElementById('gh-commit-msg');
         if (nextInput) nextInput.value = nextVer;
         if (msgInput) msgInput.value = `Обновление до v${nextVer}`;
+      }
+
+      async function refreshLiveVersionBadge() {
+        try {
+          if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+          const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const d = await res.json();
+          if (d && d.version && String(d.version) !== String(currentAppVersion)) {
+            currentAppVersion = String(d.version);
+            syncVersionUI();
+      refreshLiveVersionBadge();
+          }
+        } catch (e) { /* ignore in inline/sandbox preview */ }
       }
 
       // =======================================================================
