@@ -175,7 +175,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.7</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.4</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -227,7 +227,7 @@
 
           <div id="layers-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[75dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 z-[600]">
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (10)</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (9)</span>
               <div class="flex items-center gap-1">
                 <button id="btn-layers-all" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 transition">Все</button>
                 <button id="btn-layers-none" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 transition">Скрыть</button>
@@ -275,17 +275,10 @@
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
                 <span class="flex items-center gap-2 font-medium">
-                  <span class="w-3.5 h-2.5 rounded bg-emerald-500/80"></span>
-                  Крупные парки (22)
+                  <span class="w-3.5 h-2.5 rounded bg-emerald-500/75"></span>
+                  Все парки Минска (76)
                 </span>
                 <input id="toggle-parks" type="checkbox" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
-              </label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer py-1 pl-5 pr-1.5 ml-2 border-l-2 border-emerald-400/50 rounded-r-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition text-[11px] text-slate-600 dark:text-slate-300">
-                <span class="flex items-center gap-2 font-medium">
-                  <span class="w-2.5 h-2 rounded bg-teal-400/80"></span>
-                  Маленькие парки и скверы (55)
-                </span>
-                <input id="toggle-small-parks" type="checkbox" class="w-3.5 h-3.5 accent-teal-500 rounded cursor-pointer" />
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
                 <span class="flex items-center gap-2 font-medium">
@@ -390,7 +383,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 57 объектов • <span id="menu-version-text">v0.7</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 57 объектов • <span id="menu-version-text">v0.4</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-open-stats" type="button" title="Статистика и достижения"
@@ -843,7 +836,7 @@
             Обновление GitHub из ZIP
           </h2>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.7</strong> → Автообновление при деплое
+            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.4</strong> → Автообновление при деплое
           </p>
         </div>
         <button id="btn-close-github" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70">
@@ -903,12 +896,12 @@
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label for="gh-next-ver" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Новая версия</label>
-            <input id="gh-next-ver" type="text" value="0.8" placeholder="0.8"
+            <input id="gh-next-ver" type="text" value="0.7" placeholder="0.7"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold" />
           </div>
           <div class="col-span-2">
             <label for="gh-commit-msg" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Сообщение коммита</label>
-            <input id="gh-commit-msg" type="text" value="Обновление до v0.8"
+            <input id="gh-commit-msg" type="text" value="Обновление до v0.7"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
@@ -1212,7 +1205,6 @@
           showMkad: savedPrefs.showMkad !== undefined ? savedPrefs.showMkad : true,
           showRailways: savedPrefs.showRailways !== undefined ? savedPrefs.showRailways : false,
           showParks: savedPrefs.showParks !== undefined ? savedPrefs.showParks : false,
-          showSmallParks: savedPrefs.showSmallParks !== undefined ? savedPrefs.showSmallParks : false,
           showLandmarks: savedPrefs.showLandmarks !== undefined ? savedPrefs.showLandmarks : false,
           showMalls: savedPrefs.showMalls !== undefined ? savedPrefs.showMalls : false,
           showExits: savedPrefs.showExits !== undefined ? savedPrefs.showExits : false,
@@ -1306,7 +1298,6 @@
         mkad: L.layerGroup(),
         railways: L.layerGroup(),
         parks: L.layerGroup(),
-        smallParks: L.layerGroup(),
         landmarks: L.layerGroup(),
         malls: L.layerGroup(),
         exits: L.layerGroup()
@@ -1394,52 +1385,10 @@
         if (el) el.classList.add('hidden');
       }
 
-      const livePhotoCache = new Map();
-      let activeOverlayPhotoSeq = 0;
-
-      async function fetchLiveOverlayPhoto(meta) {
-        const cacheKey = meta.title || '';
-        if (livePhotoCache.has(cacheKey)) return livePhotoCache.get(cacheKey);
-
-        const rawTitle = (meta.wikiQuery || meta.title || '')
-          .replace(/^(Станция метро|ТЦ|ТРЦ)\s*/i, '')
-          .replace(/[«»"]/g, '')
-          .trim();
-
-        const queries = [
-          rawTitle.includes('Минск') || rawTitle.includes('Minsk') ? rawTitle : `${rawTitle} Минск`,
-          rawTitle.includes('Minsk') ? rawTitle : `${rawTitle} Minsk`
-        ];
-
-        for (const q of queries) {
-          try {
-            const url = `https://commons.wikimedia.org/w/api.php?origin=*&action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=640&format=json`;
-            const res = await fetch(url);
-            if (!res.ok) continue;
-            const d = await res.json();
-            const pages = Object.values((d.query && d.query.pages) || {}).sort((a, b) => (a.index || 999) - (b.index || 999));
-            for (const p of pages) {
-              const t = (p.title || '').toLowerCase();
-              if (/\.(svg|pdf|ogv|webm)$|map|plan|logo|coat_of_arms|flag|scheme|схема|карта|герб/.test(t)) continue;
-              const ii = (p.imageinfo && p.imageinfo[0]) || {};
-              if (!['image/jpeg', 'image/png', 'image/webp'].includes(ii.mime || '')) continue;
-              if ((ii.width || 0) < 280) continue;
-              const photoUrl = ii.thumburl || ii.url || '';
-              if (photoUrl) {
-                livePhotoCache.set(cacheKey, photoUrl);
-                meta.photo = photoUrl;
-                return photoUrl;
-              }
-            }
-          } catch (e) { /* continue to next query */ }
-        }
-        livePhotoCache.set(cacheKey, '');
-        return '';
-      }
-
       function showOverlayInfoCard(meta) {
         const card = document.getElementById('overlay-info-card');
         if (!card || !meta) return;
+        // Hide Atlas object card so cards never overlap
         const atlasCard = document.getElementById('info-card');
         if (atlasCard) atlasCard.classList.add('hidden');
 
@@ -1455,53 +1404,27 @@
         document.getElementById('ov-addr').textContent = meta.addr || 'г. Минск';
         document.getElementById('ov-desc').textContent = meta.desc || '';
         document.getElementById('ov-fallback-emoji').textContent = meta.emoji || '📍';
-        document.getElementById('ov-fallback-sub').textContent = meta.photo ? 'Загрузка фото...' : 'Поиск фото...';
+        document.getElementById('ov-fallback-sub').textContent = meta.catLabel || 'Ориентир Минска';
 
-        const seq = ++activeOverlayPhotoSeq;
         const img = document.getElementById('ov-photo');
         const fallback = document.getElementById('ov-photo-fallback');
-        let triedLiveFallback = false;
-
-        const applyPhotoUrl = (url) => {
-          if (seq !== activeOverlayPhotoSeq) return;
-          if (!url) {
-            document.getElementById('ov-fallback-sub').textContent = meta.catLabel || 'Ориентир Минска';
-            img.classList.add('hidden');
-            fallback.classList.remove('hidden');
-            return;
-          }
-          img.onload = () => {
-            if (seq !== activeOverlayPhotoSeq) return;
-            img.classList.remove('hidden');
-            fallback.classList.add('hidden');
-          };
-          img.onerror = () => {
-            if (seq !== activeOverlayPhotoSeq) return;
-            if (!triedLiveFallback) {
-              triedLiveFallback = true;
-              fetchLiveOverlayPhoto(meta).then((liveUrl) => {
-                if (liveUrl && liveUrl !== url) applyPhotoUrl(liveUrl);
-                else applyPhotoUrl('');
-              });
-            } else {
-              applyPhotoUrl('');
-            }
-          };
-          img.src = url;
-          img.alt = meta.title || '';
-          if (img.complete && img.naturalWidth > 0) {
-            img.classList.remove('hidden');
-            fallback.classList.add('hidden');
-          }
+        img.onload = () => {
+          img.classList.remove('hidden');
+          fallback.classList.add('hidden');
         };
-
-        img.classList.add('hidden');
-        fallback.classList.remove('hidden');
+        img.onerror = () => {
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        };
         if (meta.photo) {
-          applyPhotoUrl(meta.photo);
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+          img.src = meta.photo;
+          img.alt = meta.title || '';
         } else {
-          triedLiveFallback = true;
-          fetchLiveOverlayPhoto(meta).then(applyPhotoUrl);
+          img.removeAttribute('src');
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
         }
 
         card.classList.remove('hidden');
@@ -1832,45 +1755,39 @@
           }).addTo(overlayGroups.railways);
         }
 
-        // Major Parks & separate Small Parks / Skvery sub-layer
+        // Major Parks
         if (DATA.overlays.parks) {
           DATA.overlays.parks.polygons.forEach((pk) => {
-            const isMajor = pk.isMajor !== false;
-            const targetGroupKey = isMajor ? 'parks' : 'smallParks';
-            const targetGroup = overlayGroups[targetGroupKey];
-
             L.polygon(geoCoordsToLatLngs(pk.geometry), {
               pane: 'overlaysPane',
-              color: isMajor ? '#16a34a' : '#0d9488',
+              color: '#16a34a',
               weight: 1,
-              fillColor: isMajor ? '#22c55e' : '#14b8a6',
-              fillOpacity: isMajor ? 0.28 : 0.24,
+              fillColor: '#22c55e',
+              fillOpacity: 0.28,
               interactive: false
-            }).addTo(targetGroup);
+            }).addTo(overlayGroups.parks);
 
             const center = getPolygonCenterLatLng(pk.geometry);
             const pIcon = L.divIcon({
               className: 'minsk-park-icon',
-              html: isMajor
-                ? '<div class="w-5 h-5 rounded-full bg-emerald-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[10px] leading-none">🌿</div>'
-                : '<div class="w-4 h-4 rounded-full bg-teal-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[9px] leading-none">🌱</div>',
-              iconSize: isMajor ? [20, 20] : [16, 16],
-              iconAnchor: isMajor ? [10, 10] : [8, 8]
+              html: '<div class="w-5 h-5 rounded-full bg-emerald-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[10px] leading-none">🌿</div>',
+              iconSize: [20, 20],
+              iconAnchor: [10, 10]
             });
             const pm = L.marker(center, { pane: 'highlightPane', icon: pIcon });
-            const parkMinZoom = isMajor ? 11.5 : 13;
-            const parkPrio = isMajor ? 82 : 42;
-            registerLabeledOverlayMarker(pm, pk.name, parkMinZoom, targetGroupKey, parkPrio, {
+            const area = pk.area_ha || 5;
+            const parkMinZoom = area >= 20 ? 11.5 : (area >= 8 ? 12.5 : 13.5);
+            const parkPrio = area >= 20 ? 82 : (area >= 8 ? 64 : 42);
+            registerLabeledOverlayMarker(pm, pk.name, parkMinZoom, 'parks', parkPrio, {
               title: pk.name,
-              catLabel: isMajor ? 'Крупный парк' : 'Сквер / Малый парк',
+              catLabel: 'Парк / Сквер',
               extra: pk.area_ha ? `${pk.area_ha} га` : '',
               addr: pk.addr || 'г. Минск',
               desc: pk.desc || 'Парковая зона Минска.',
               photo: pk.photo || '',
-              wikiQuery: pk.wikiQuery || '',
-              emoji: isMajor ? '🌿' : '🌱'
+              emoji: '🌿'
             });
-            pm.addTo(targetGroup);
+            pm.addTo(overlayGroups.parks);
           });
         }
 
@@ -1921,7 +1838,6 @@
               addr: ml.addr || 'г. Минск',
               desc: ml.desc || 'Торгово-развлекательный центр Минска.',
               photo: ml.photo || '',
-              wikiQuery: ml.wikiQuery || '',
               emoji: '🛍️'
             });
             m.addTo(overlayGroups.malls);
@@ -1949,7 +1865,6 @@
         ['mkad', 'showMkad', 'toggle-mkad'],
         ['railways', 'showRailways', 'toggle-railways'],
         ['parks', 'showParks', 'toggle-parks'],
-        ['smallParks', 'showSmallParks', 'toggle-small-parks'],
         ['landmarks', 'showLandmarks', 'toggle-landmarks'],
         ['malls', 'showMalls', 'toggle-malls'],
         ['exits', 'showExits', 'toggle-exits']
