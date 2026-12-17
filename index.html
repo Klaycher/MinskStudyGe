@@ -133,7 +133,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.3</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.4</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -183,11 +183,17 @@
             <span class="hidden md:inline text-xs font-semibold">Ориентиры</span>
           </button>
 
-          <div id="layers-popover" class="hidden absolute right-0 mt-2 w-64 glass-panel shadow-glass-lg rounded-2xl p-3.5 z-[600]">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Слои-ориентиры</div>
-            <div class="space-y-1.5">
+          <div id="layers-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[75dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 z-[600]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (10)</span>
+              <div class="flex items-center gap-1">
+                <button id="btn-layers-all" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 transition">Все</button>
+                <button id="btn-layers-none" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 transition">Скрыть</button>
+              </div>
+            </div>
+            <div class="space-y-1 text-xs">
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
-                <span class="flex items-center gap-2 text-xs font-medium">
+                <span class="flex items-center gap-2 font-medium">
                   <span class="flex -space-x-1">
                     <span class="w-2.5 h-2.5 rounded-full bg-blue-600 ring-1 ring-white dark:ring-slate-900"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-red-600 ring-1 ring-white dark:ring-slate-900"></span>
@@ -198,22 +204,71 @@
                 <input id="toggle-metro" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
-                <span class="flex items-center gap-2 text-xs font-medium">
+                <span class="flex items-center gap-2 font-medium">
                   <span class="w-3.5 h-1.5 rounded-full bg-sky-400"></span>
                   Река Свислочь
                 </span>
                 <input id="toggle-svislach" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
-                <span class="flex items-center gap-2 text-xs font-medium">
+                <span class="flex items-center gap-2 font-medium">
+                  <span class="w-3.5 h-2.5 rounded bg-sky-500/70"></span>
+                  Водоёмы и Слепянка
+                </span>
+                <input id="toggle-waterbodies" type="checkbox" checked class="w-4 h-4 accent-sky-600 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-2 font-medium">
                   <span class="w-3.5 h-1.5 rounded-full bg-amber-500"></span>
                   Контур МКАД
                 </span>
                 <input id="toggle-mkad" type="checkbox" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
               </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-2 font-medium">
+                  <span class="w-3.5 h-1.5 rounded-full bg-purple-500"></span>
+                  1-е и 2-е кольца
+                </span>
+                <input id="toggle-rings" type="checkbox" class="w-4 h-4 accent-purple-500 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-2 font-medium">
+                  <span class="w-3.5 h-1.5 rounded-full bg-slate-500"></span>
+                  Железная дорога
+                </span>
+                <input id="toggle-railways" type="checkbox" class="w-4 h-4 accent-slate-600 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-2 font-medium">
+                  <span class="w-3.5 h-2.5 rounded bg-emerald-500/75"></span>
+                  Крупные парки
+                </span>
+                <input id="toggle-parks" type="checkbox" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-2 font-medium">
+                  <span class="text-xs leading-none">🏛️</span>
+                  Площади и знаковые места
+                </span>
+                <input id="toggle-landmarks" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-2 font-medium">
+                  <span class="text-xs leading-none">🛍️</span>
+                  Крупные ТЦ
+                </span>
+                <input id="toggle-malls" type="checkbox" class="w-4 h-4 accent-pink-500 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-2 font-medium">
+                  <span class="text-xs leading-none">🧭</span>
+                  Вылетные трассы за МКАД
+                </span>
+                <input id="toggle-exits" type="checkbox" class="w-4 h-4 accent-amber-600 rounded cursor-pointer" />
+              </label>
             </div>
-            <div class="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-              Названия станций скрыты в викторине и видны в «Атласе».
+            <div class="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
+              Подписи станций, ТЦ и площадей скрыты во время викторины и видны в «Атласе».
             </div>
           </div>
         </div>
@@ -293,7 +348,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 57 объектов • <span id="menu-version-text">v0.3</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 57 объектов • <span id="menu-version-text">v0.4</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-open-stats" type="button" title="Статистика и достижения"
@@ -715,7 +770,7 @@
             Обновление GitHub из ZIP
           </h2>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.3</strong> → Автообновление при деплое
+            Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.4</strong> → Автообновление при деплое
           </p>
         </div>
         <button id="btn-close-github" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70">
@@ -745,7 +800,7 @@
           </div>
           <div>
             <label for="gh-next-ver" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Новая версия</label>
-            <input id="gh-next-ver" type="text" value="0.3" placeholder="0.3"
+            <input id="gh-next-ver" type="text" value="0.4" placeholder="0.4"
               class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold" />
           </div>
         </div>
@@ -761,7 +816,7 @@
 
         <div>
           <label for="gh-commit-msg" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Сообщение коммита</label>
-          <input id="gh-commit-msg" type="text" value="Обновление до v0.3"
+          <input id="gh-commit-msg" type="text" value="Обновление до v0.4"
             class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
@@ -1060,7 +1115,14 @@
           sound: savedPrefs.sound !== undefined ? savedPrefs.sound : true,
           showMetro: savedPrefs.showMetro !== undefined ? savedPrefs.showMetro : true,
           showSvislach: savedPrefs.showSvislach !== undefined ? savedPrefs.showSvislach : true,
+          showWaterbodies: savedPrefs.showWaterbodies !== undefined ? savedPrefs.showWaterbodies : true,
           showMkad: savedPrefs.showMkad !== undefined ? savedPrefs.showMkad : true,
+          showRings: savedPrefs.showRings !== undefined ? savedPrefs.showRings : false,
+          showRailways: savedPrefs.showRailways !== undefined ? savedPrefs.showRailways : false,
+          showParks: savedPrefs.showParks !== undefined ? savedPrefs.showParks : false,
+          showLandmarks: savedPrefs.showLandmarks !== undefined ? savedPrefs.showLandmarks : false,
+          showMalls: savedPrefs.showMalls !== undefined ? savedPrefs.showMalls : false,
+          showExits: savedPrefs.showExits !== undefined ? savedPrefs.showExits : false,
           guessInputMode: savedPrefs.guessInputMode || 'mc',
           ghOwner: savedPrefs.ghOwner || '',
           ghRepo: savedPrefs.ghRepo || 'minsk-studyge',
@@ -1145,7 +1207,14 @@
       const overlayGroups = {
         metro: L.layerGroup(),
         svislach: L.layerGroup(),
-        mkad: L.layerGroup()
+        waterbodies: L.layerGroup(),
+        mkad: L.layerGroup(),
+        rings: L.layerGroup(),
+        railways: L.layerGroup(),
+        parks: L.layerGroup(),
+        landmarks: L.layerGroup(),
+        malls: L.layerGroup(),
+        exits: L.layerGroup()
       };
 
       function geoCoordsToLatLngs(geom) {
@@ -1222,21 +1291,154 @@
             marker.addTo(overlayGroups.metro);
           });
         });
+
+        // Waterbodies & Slepyanka canal
+        if (DATA.overlays.waterbodies) {
+          DATA.overlays.waterbodies.polygons.forEach((wp) => {
+            L.polygon(geoCoordsToLatLngs(wp.geometry), {
+              pane: 'overlaysPane',
+              color: '#0284c7',
+              weight: 1,
+              fillColor: '#38bdf8',
+              fillOpacity: 0.42,
+              interactive: false
+            }).addTo(overlayGroups.waterbodies);
+          });
+          if (DATA.overlays.waterbodies.canals) {
+            L.polyline(geoCoordsToLatLngs(DATA.overlays.waterbodies.canals), {
+              pane: 'overlaysPane',
+              color: '#0ea5e9',
+              weight: 2.5,
+              opacity: 0.7,
+              interactive: false
+            }).addTo(overlayGroups.waterbodies);
+          }
+        }
+
+        // 1st & 2nd transport rings
+        if (DATA.overlays.rings) {
+          L.polyline(geoCoordsToLatLngs(DATA.overlays.rings.ring1.geometry), {
+            pane: 'overlaysPane',
+            color: DATA.overlays.rings.ring1.color,
+            weight: 2.5,
+            opacity: 0.65,
+            dashArray: '5 5',
+            interactive: false
+          }).addTo(overlayGroups.rings);
+          L.polyline(geoCoordsToLatLngs(DATA.overlays.rings.ring2.geometry), {
+            pane: 'overlaysPane',
+            color: DATA.overlays.rings.ring2.color,
+            weight: 2.5,
+            opacity: 0.55,
+            dashArray: '7 5',
+            interactive: false
+          }).addTo(overlayGroups.rings);
+        }
+
+        // Railways
+        if (DATA.overlays.railways) {
+          L.polyline(geoCoordsToLatLngs(DATA.overlays.railways.geometry), {
+            pane: 'overlaysPane',
+            color: '#475569',
+            weight: 2.2,
+            opacity: 0.72,
+            dashArray: '6 4',
+            interactive: false
+          }).addTo(overlayGroups.railways);
+        }
+
+        // Major Parks
+        if (DATA.overlays.parks) {
+          DATA.overlays.parks.polygons.forEach((pk) => {
+            L.polygon(geoCoordsToLatLngs(pk.geometry), {
+              pane: 'overlaysPane',
+              color: '#16a34a',
+              weight: 1,
+              fillColor: '#22c55e',
+              fillOpacity: 0.28,
+              interactive: false
+            }).addTo(overlayGroups.parks);
+          });
+        }
+
+        // Iconic Landmarks & Squares (icon markers, tooltip only in Atlas!)
+        const kindEmoji = {
+          train: '🚉',
+          landmark: '🏛️',
+          arena: '🏟️',
+          market: '🧺',
+          square: '⭐',
+          factory: '🏭'
+        };
+        if (DATA.overlays.landmarks) {
+          DATA.overlays.landmarks.items.forEach((lm) => {
+            const icon = L.divIcon({
+              className: 'minsk-poi-icon',
+              html: `<div class="w-6 h-6 rounded-full bg-white/95 dark:bg-slate-900/95 border border-indigo-400/70 shadow-sm flex items-center justify-center text-[12px] leading-none">${kindEmoji[lm.kind] || '📍'}</div>`,
+              iconSize: [24, 24],
+              iconAnchor: [12, 12]
+            });
+            const m = L.marker(lm.coords, { pane: 'highlightPane', icon });
+            m.bindTooltip(lm.name, { direction: 'top', offset: [0, -10], className: 'text-xs font-semibold' });
+            m.on('tooltipopen', () => {
+              if (state.screen !== 'atlas') m.closeTooltip();
+            });
+            m.addTo(overlayGroups.landmarks);
+          });
+        }
+
+        // Shopping Malls (ТЦ) — icon markers, tooltip only in Atlas!
+        if (DATA.overlays.malls) {
+          DATA.overlays.malls.items.forEach((ml) => {
+            const icon = L.divIcon({
+              className: 'minsk-mall-icon',
+              html: `<div class="w-6 h-6 rounded-lg bg-pink-500/95 text-white border border-white/80 shadow-sm flex items-center justify-center text-[11px] leading-none">🛍️</div>`,
+              iconSize: [24, 24],
+              iconAnchor: [12, 12]
+            });
+            const m = L.marker(ml.coords, { pane: 'highlightPane', icon });
+            m.bindTooltip(`ТЦ: ${ml.name}`, { direction: 'top', offset: [0, -10], className: 'text-xs font-semibold' });
+            m.on('tooltipopen', () => {
+              if (state.screen !== 'atlas') m.closeTooltip();
+            });
+            m.addTo(overlayGroups.malls);
+          });
+        }
+
+        // Exit Highway Directions outside MKAD
+        if (DATA.overlays.exits) {
+          DATA.overlays.exits.items.forEach((ex) => {
+            const icon = L.divIcon({
+              className: 'minsk-exit-badge',
+              html: `<div class="px-2 py-0.5 rounded-full bg-amber-500/90 text-white text-[10px] font-bold whitespace-nowrap shadow-sm border border-white/60">${ex.label}</div>`,
+              iconSize: [110, 20],
+              iconAnchor: [55, 10]
+            });
+            L.marker(ex.coords, { pane: 'overlaysPane', icon, interactive: false }).addTo(overlayGroups.exits);
+          });
+        }
       }
 
+      const OVERLAY_BINDINGS = [
+        ['metro', 'showMetro', 'toggle-metro'],
+        ['svislach', 'showSvislach', 'toggle-svislach'],
+        ['waterbodies', 'showWaterbodies', 'toggle-waterbodies'],
+        ['mkad', 'showMkad', 'toggle-mkad'],
+        ['rings', 'showRings', 'toggle-rings'],
+        ['railways', 'showRailways', 'toggle-railways'],
+        ['parks', 'showParks', 'toggle-parks'],
+        ['landmarks', 'showLandmarks', 'toggle-landmarks'],
+        ['malls', 'showMalls', 'toggle-malls'],
+        ['exits', 'showExits', 'toggle-exits']
+      ];
+
       function syncOverlays() {
-        if (state.prefs.showMetro) overlayGroups.metro.addTo(map);
-        else map.removeLayer(overlayGroups.metro);
-
-        if (state.prefs.showSvislach) overlayGroups.svislach.addTo(map);
-        else map.removeLayer(overlayGroups.svislach);
-
-        if (state.prefs.showMkad) overlayGroups.mkad.addTo(map);
-        else map.removeLayer(overlayGroups.mkad);
-
-        document.getElementById('toggle-metro').checked = state.prefs.showMetro;
-        document.getElementById('toggle-svislach').checked = state.prefs.showSvislach;
-        document.getElementById('toggle-mkad').checked = state.prefs.showMkad;
+        OVERLAY_BINDINGS.forEach(([groupKey, prefKey, inputId]) => {
+          if (state.prefs[prefKey]) overlayGroups[groupKey].addTo(map);
+          else map.removeLayer(overlayGroups[groupKey]);
+          const el = document.getElementById(inputId);
+          if (el) el.checked = Boolean(state.prefs[prefKey]);
+        });
       }
 
       // =======================================================================
@@ -2306,18 +2508,24 @@
         }
       });
 
-      document.getElementById('toggle-metro').addEventListener('change', (e) => {
-        state.prefs.showMetro = e.target.checked;
+      OVERLAY_BINDINGS.forEach(([, prefKey, inputId]) => {
+        const el = document.getElementById(inputId);
+        if (!el) return;
+        el.addEventListener('change', (e) => {
+          state.prefs[prefKey] = e.target.checked;
+          savePrefs();
+          syncOverlays();
+        });
+      });
+      document.getElementById('btn-layers-all').addEventListener('click', () => {
+        playTone('click');
+        OVERLAY_BINDINGS.forEach(([, prefKey]) => { state.prefs[prefKey] = true; });
         savePrefs();
         syncOverlays();
       });
-      document.getElementById('toggle-svislach').addEventListener('change', (e) => {
-        state.prefs.showSvislach = e.target.checked;
-        savePrefs();
-        syncOverlays();
-      });
-      document.getElementById('toggle-mkad').addEventListener('change', (e) => {
-        state.prefs.showMkad = e.target.checked;
+      document.getElementById('btn-layers-none').addEventListener('click', () => {
+        playTone('click');
+        OVERLAY_BINDINGS.forEach(([, prefKey]) => { state.prefs[prefKey] = false; });
         savePrefs();
         syncOverlays();
       });
