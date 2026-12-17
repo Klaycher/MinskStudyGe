@@ -222,7 +222,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.21</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.22</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -355,7 +355,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[530]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.21</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.22</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -375,6 +375,23 @@
                 <span>🌙</span>
                 <span>Ночная</span>
               </button>
+            </div>
+
+            <!-- Region Color Mode Selector -->
+            <div class="pt-1 border-t border-slate-200/70 dark:border-white/10 space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Цвет районов и микрорайонов</div>
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-zinc-900/90 border border-slate-200/70 dark:border-white/10">
+                <button type="button" data-mapcolor="multi"
+                  class="mapcolor-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                  <span>🎨</span>
+                  <span>Разные</span>
+                </button>
+                <button type="button" data-mapcolor="single"
+                  class="mapcolor-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                  <span>🟣</span>
+                  <span>Один цвет</span>
+                </button>
+              </div>
             </div>
 
             <!-- Quick Toggles & Actions -->
@@ -598,6 +615,14 @@
                   <button type="button" data-qcount="10" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">10</button>
                   <button type="button" data-qcount="20" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">20</button>
                   <button type="button" data-qcount="all" class="qcount-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Все</button>
+                </div>
+              </div>
+
+              <div id="mapmode-row" class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">На карте:</span>
+                <div class="inline-flex rounded-xl bg-white/90 dark:bg-zinc-900/80 p-0.5 border border-slate-200/80 dark:border-white/10">
+                  <button type="button" data-mapmode="studyge" class="mapmode-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Только цели</button>
+                  <button type="button" data-mapmode="all" class="mapmode-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Все объекты</button>
                 </div>
               </div>
 
@@ -1020,12 +1045,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.21"></script>
+  <script src="./minsk-data.js?v=0.22"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.21';
+      const APP_VERSION = '0.22';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1438,13 +1463,16 @@
           showLandmarks: savedPrefs.showLandmarks !== undefined ? savedPrefs.showLandmarks : false,
           showMalls: savedPrefs.showMalls !== undefined ? savedPrefs.showMalls : false,
           showExits: savedPrefs.showExits !== undefined ? savedPrefs.showExits : false,
-          guessInputMode: savedPrefs.guessInputMode || 'mc'
+          guessInputMode: savedPrefs.guessInputMode || 'mc',
+          multicolorMap: true
         },
         selectedCategories: ['districts'],
         selectedStreetTiers: [1, 2, 3],
         selectedMode: 'find',
         mistakesSubMode: 'find',
         questionCount: '10',
+        studyGeMode: true,
+        sessionColorMap: new Map(),
         useLives: true,
         useTimer: true,
         menuCollapsed: false,
@@ -2202,10 +2230,34 @@
         return '#f59e0b';
       }
 
+      const REGION_COLOR_PALETTE = [
+        '#6366f1', '#0ea5e9', '#f59e0b', '#ec4899',
+        '#14b8a6', '#8b5cf6', '#f97316', '#06b6d4',
+        '#84cc16', '#d946ef', '#3b82f6', '#eab308',
+        '#a855f7', '#22c55e', '#fb7185', '#2dd4bf'
+      ];
+
+      function assignRandomRegionColors(objects = DATA.objects) {
+        const districts = objects.filter((o) => o.category === 'districts');
+        const micros = objects.filter((o) => o.category === 'microdistricts');
+        const palD = shuffle(REGION_COLOR_PALETTE);
+        const palM = shuffle(REGION_COLOR_PALETTE);
+        districts.forEach((o, i) => {
+          state.sessionColorMap.set(o.id, palD[i % palD.length]);
+        });
+        micros.forEach((o, i) => {
+          state.sessionColorMap.set(o.id, palM[i % palM.length]);
+        });
+      }
+
       function getObjectStyle(obj, status = 'default') {
         const dark = state.prefs.theme === 'dark';
         const isLine = obj.geometry.type === 'LineString' || obj.geometry.type === 'MultiLineString';
         const base = getCategoryBaseColor(obj.category);
+        const isRegion = obj.category === 'districts' || obj.category === 'microdistricts';
+        const regionColor = (isRegion && state.prefs.multicolorMap)
+          ? (state.sessionColorMap.get(obj.id) || base)
+          : base;
 
         if (status === 'correct') {
           return isLine
@@ -2225,7 +2277,7 @@
         if (status === 'hover') {
           return isLine
             ? { color: dark ? '#fde047' : '#d97706', weight: 7, opacity: 0.98 }
-            : { color: base, weight: 3, fillColor: base, fillOpacity: dark ? 0.36 : 0.32, opacity: 1 };
+            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.42 : 0.36, opacity: 1 };
         }
         if (status === 'muted') {
           return isLine
@@ -2255,6 +2307,15 @@
         if (isLine) {
           return { color: getStreetColor(obj.id, dark), weight: 4, opacity: 0.88, lineCap: 'butt', lineJoin: 'round' };
         }
+        if (isRegion && state.prefs.multicolorMap) {
+          return {
+            color: regionColor,
+            weight: obj.category === 'districts' ? 2.1 : 1.85,
+            fillColor: regionColor,
+            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.34 : 0.28),
+            opacity: dark ? 0.88 : 0.85
+          };
+        }
         return {
           color: base,
           weight: obj.category === 'districts' ? 2 : 1.75,
@@ -2268,6 +2329,24 @@
         activeObjectsGroup.clearLayers();
         layerRegistry.clear();
         streetLabelAnchors.length = 0;
+      }
+
+      function removeObjectFromMap(id) {
+        const entry = layerRegistry.get(id);
+        if (!entry) return;
+        if (entry.visualLayer) activeObjectsGroup.removeLayer(entry.visualLayer);
+        if (entry.casingLayer) activeObjectsGroup.removeLayer(entry.casingLayer);
+        if (entry.hitLayer) activeObjectsGroup.removeLayer(entry.hitLayer);
+        if (entry.endMarkers && entry.endMarkers.length) {
+          entry.endMarkers.forEach((m) => activeObjectsGroup.removeLayer(m));
+        }
+        layerRegistry.delete(id);
+        for (let i = streetLabelAnchors.length - 1; i >= 0; i--) {
+          if (streetLabelAnchors[i].obj && streetLabelAnchors[i].obj.id === id) {
+            activeObjectsGroup.removeLayer(streetLabelAnchors[i].marker);
+            streetLabelAnchors.splice(i, 1);
+          }
+        }
       }
 
       function renderObjectsOnMap(objects, { interactive = true, defaultStatus = 'default' } = {}) {
@@ -2664,6 +2743,18 @@
           }`;
         });
 
+        const mapmodeRow = document.getElementById('mapmode-row');
+        if (mapmodeRow) {
+          const isGuessSelected = state.selectedMode === 'guess' || (state.selectedMode === 'mistakes' && state.mistakesSubMode === 'guess');
+          mapmodeRow.classList.toggle('hidden', isGuessSelected);
+        }
+        document.querySelectorAll('.mapmode-btn').forEach((btn) => {
+          const active = (btn.dataset.mapmode === 'studyge') === state.studyGeMode;
+          btn.className = `mapmode-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition ${
+            active ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+          }`;
+        });
+
         document.querySelectorAll('.msub-btn').forEach((btn) => {
           const active = btn.dataset.msub === state.mistakesSubMode;
           btn.className = `msub-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition ${
@@ -3021,10 +3112,13 @@
         document.getElementById('btn-atlas-heatmap-top').classList.remove('flex');
         document.getElementById('guess-dock').classList.toggle('hidden', playMode !== 'guess');
 
-        const mapPool = isMistakesRun
-          ? DATA.objects.filter((o) => new Set(pool.map((x) => x.category)).has(o.category))
-          : pool;
+        const mapPool = (playMode === 'find' && state.studyGeMode)
+          ? [...state.queue]
+          : (isMistakesRun
+            ? DATA.objects.filter((o) => new Set(pool.map((x) => x.category)).has(o.category))
+            : pool);
 
+        assignRandomRegionColors(DATA.objects);
         renderObjectsOnMap(mapPool, {
           interactive: playMode === 'find',
           defaultStatus: playMode === 'guess' ? 'muted' : 'default'
@@ -3308,6 +3402,7 @@
           spawnFloatingBadge(current.id, `+${earnedXp} XP${comboTag}`, hadPriorMiss ? 'warm' : 'good');
           showToast(`${praise} ${current.name}`, 'success');
           state.autoNextHandle = setTimeout(() => {
+            if (state.studyGeMode) removeObjectFromMap(current.id);
             state.currentIndex += 1;
             loadCurrentQuestion();
           }, 950);
@@ -3716,6 +3811,28 @@
         });
       });
 
+      function syncMapColorUI() {
+        document.querySelectorAll('.mapcolor-choice-btn').forEach((btn) => {
+          const active = (btn.dataset.mapcolor === 'multi') === state.prefs.multicolorMap;
+          btn.className = `mapcolor-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
+          }`;
+        });
+      }
+
+      document.querySelectorAll('.mapcolor-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          state.prefs.multicolorMap = btn.dataset.mapcolor === 'multi';
+          state.progress.multicolorMap = state.prefs.multicolorMap;
+          saveProgress();
+          syncMapColorUI();
+          refreshActiveLayerStyles();
+        });
+      });
+
       // Update sound pill inside Settings when sound toggles
       function syncSoundUI() {
         const icon = document.getElementById('icon-sound');
@@ -3735,9 +3852,10 @@
         const el = document.getElementById('round-opts-summary');
         if (!el) return;
         const qTxt = state.questionCount === 'all' ? 'Все' : `${state.questionCount} вопр.`;
+        const mTxt = state.studyGeMode ? '' : ' • Все на карте';
         const lTxt = state.useLives ? ' • 3 ❤️' : '';
         const tTxt = state.useTimer ? ' • ⏱' : '';
-        el.textContent = `${qTxt}${lTxt}${tTxt}`;
+        el.textContent = `${qTxt}${mTxt}${lTxt}${tTxt}`;
       }
       const btnRoundOpts = document.getElementById('btn-toggle-round-opts');
       const roundOptsBody = document.getElementById('round-opts-body');
@@ -3997,11 +4115,20 @@
           renderMenu();
         });
       });
+      document.querySelectorAll('.mapmode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          state.studyGeMode = btn.dataset.mapmode === 'studyge';
+          renderMenu();
+        });
+      });
       document.getElementById('opt-lives').addEventListener('change', (e) => {
         state.useLives = e.target.checked;
+        updateRoundOptsSummary();
       });
       document.getElementById('opt-timer').addEventListener('change', (e) => {
         state.useTimer = e.target.checked;
+        updateRoundOptsSummary();
       });
       document.getElementById('btn-start-game').addEventListener('click', startSelectedMode);
 
@@ -4056,6 +4183,10 @@
       document.getElementById('btn-reveal').addEventListener('click', revealCurrentFindAnswer);
       document.getElementById('btn-next-after-miss').addEventListener('click', () => {
         playTone('click');
+        const cur = state.queue[state.currentIndex];
+        if (state.activePlayMode === 'find' && state.studyGeMode && cur) {
+          removeObjectFromMap(cur.id);
+        }
         state.currentIndex += 1;
         loadCurrentQuestion();
       });
@@ -4414,7 +4545,10 @@
       syncVersionUI();
       setupPWA();
       buildOverlays();
+      state.prefs.multicolorMap = state.progress.multicolorMap !== undefined ? Boolean(state.progress.multicolorMap) : true;
+      assignRandomRegionColors(DATA.objects);
       applyTheme(state.progress.uiTheme || state.prefs.theme || 'light');
+      syncMapColorUI();
       syncOverlays();
       syncSoundUI();
       lucide.createIcons();
