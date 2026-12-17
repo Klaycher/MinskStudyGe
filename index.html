@@ -177,7 +177,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.13</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.14</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -205,11 +205,11 @@
           </div>
         </div>
 
-        <!-- GitHub ZIP Deploy Button -->
-        <button id="btn-github-deploy" type="button" title="Обновить репозиторий на GitHub из ZIP"
+        <!-- Check App Update Button -->
+        <button id="btn-check-update" type="button" title="Проверить обновление приложения"
           class="glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 flex items-center gap-1.5">
-          <i data-lucide="upload-cloud" class="w-4 h-4 text-emerald-500"></i>
-          <span class="hidden lg:inline text-xs font-semibold">GitHub</span>
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-500"></i>
+          <span class="hidden lg:inline text-xs font-semibold">Обновить</span>
         </button>
 
         <!-- Install as Web App (PWA) Button -->
@@ -392,7 +392,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">География Минска</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.13</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Карта без подписей • 84 объекта • <span id="menu-version-text">v0.14</span></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-open-stats" type="button" title="Статистика и достижения"
@@ -838,140 +838,15 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- GITHUB ZIP DEPLOY MODAL (AUTO UNZIP + VERSION BUMP + GITHUB API)      -->
-  <!-- ===================================================================== -->
-  <div id="github-modal" class="hidden fixed inset-0 z-[665] flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 dark:bg-slate-950/75 backdrop-blur-sm">
-    <div class="glass-panel shadow-glass-lg rounded-3xl w-full max-w-lg p-5 sm:p-6 max-h-[90dvh] overflow-y-auto thin-scroll">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-            <i data-lucide="upload-cloud" class="w-5 h-5 text-emerald-500"></i>
-            Обновление GitHub из ZIP
-          </h2>
-          <div class="flex flex-wrap items-center gap-2 mt-1">
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">
-              Текущая версия: <strong id="gh-current-ver" class="text-indigo-600 dark:text-indigo-400">v0.13</strong>
-            </p>
-            <button id="btn-check-update" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
-              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-              Проверить обновление
-            </button>
-          </div>
-        </div>
-        <button id="btn-close-github" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="space-y-3 text-xs">
-        <!-- Force-Open Toggle for API Token, Repository & Branch Settings (ALL hidden by default & on success) -->
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <button id="btn-gh-toggle-repo" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-semibold transition">
-            <i data-lucide="settings-2" class="w-3.5 h-3.5 text-indigo-500"></i>
-            <span>Настройки API и репозитория</span>
-          </button>
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span id="gh-token-status" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0"></span>
-            <span id="gh-repo-summary" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></span>
-          </div>
-        </div>
-
-        <!-- Hidden-by-default GitHub Credentials Block (API Token + Owner + Repo + Branch) -->
-        <div id="gh-repo-settings" class="hidden space-y-2.5 p-3 rounded-2xl bg-slate-100/75 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
-          <div>
-            <label for="gh-token" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">
-              GitHub API Token (PAT: Contents Write)
-            </label>
-            <div class="flex items-center gap-1.5">
-              <input id="gh-token" type="password" autocomplete="off" placeholder="ghp_... или github_pat_..."
-                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <button id="btn-gh-verify-token" type="button" title="Проверить и сохранить API-токен"
-                class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shrink-0 transition active:scale-95">
-                Проверить
-              </button>
-            </div>
-            <p class="text-[10px] text-slate-400 mt-1">Сохраняется локально (localStorage). После успешной проверки блок автоматически скроется.</p>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label for="gh-owner" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Логин / Owner</label>
-              <input id="gh-owner" type="text" placeholder="username"
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label for="gh-repo" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Репозиторий</label>
-              <input id="gh-repo" type="text" placeholder="minsk-studyge"
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-          <div>
-            <label for="gh-branch" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Ветка</label>
-            <input id="gh-branch" type="text" value="main" placeholder="main"
-              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label for="gh-next-ver" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Новая версия</label>
-            <input id="gh-next-ver" type="text" value="0.14" placeholder="0.14"
-              class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold" />
-          </div>
-          <div class="col-span-2">
-            <label for="gh-commit-msg" class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Сообщение коммита</label>
-            <input id="gh-commit-msg" type="text" value="Обновление до v0.14"
-              class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-
-        <!-- ZIP File Dropzone -->
-        <div>
-          <label id="gh-dropzone" for="gh-zip-input"
-            class="block p-4 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-indigo-500 dark:hover:border-indigo-400 bg-slate-50/80 dark:bg-slate-800/50 text-center cursor-pointer transition">
-            <i data-lucide="file-archive" class="w-6 h-6 text-indigo-500 mx-auto mb-1"></i>
-            <div id="gh-zip-label" class="font-bold text-slate-700 dark:text-slate-200">Выберите или перетащите .zip архив</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">Архив разархивируется в браузере, версия обновится автоматически</div>
-            <input id="gh-zip-input" type="file" accept=".zip,application/zip" class="hidden" />
-          </label>
-        </div>
-
-        <!-- Extracted Files Preview -->
-        <div id="gh-files-preview" class="hidden p-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 max-h-28 overflow-y-auto thin-scroll space-y-1 text-[11px]"></div>
-
-        <!-- Progress Bar & Status Log -->
-        <div id="gh-progress-wrap" class="hidden space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] font-semibold">
-            <span id="gh-status-text" class="truncate">Подготовка...</span>
-            <span id="gh-progress-pct" class="tabular-nums">0%</span>
-          </div>
-          <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-            <div id="gh-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all" style="width:0%"></div>
-          </div>
-        </div>
-
-        <div id="gh-result-box" class="hidden p-3 rounded-2xl text-xs leading-snug"></div>
-
-        <button id="btn-gh-upload" type="button"
-          class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 disabled:opacity-50 text-white text-sm font-bold shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
-          <i data-lucide="rocket" class="w-4 h-4"></i>
-          <span id="btn-gh-upload-label">Разархивировать и загрузить в GitHub</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="./minsk-data.js?v=0.13"></script>
+  <script src="./minsk-data.js?v=0.14"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.13';
+      const APP_VERSION = '0.14';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1128,14 +1003,8 @@
 
       function savePrefs() {
         try {
-          // Persist ONLY GitHub credentials locally; do not store site/map state offline
-          const ghOnly = {
-            ghOwner: state.prefs.ghOwner || '',
-            ghRepo: state.prefs.ghRepo || 'minsk-studyge',
-            ghBranch: state.prefs.ghBranch || 'main',
-            ghToken: state.prefs.ghToken || ''
-          };
-          localStorage.setItem(PREFS_KEY, JSON.stringify(ghOnly));
+          // Do not store site/map state or credentials offline — only game results are saved
+          localStorage.removeItem(PREFS_KEY);
         } catch (e) { /* sandbox fallback */ }
       }
 
@@ -1242,11 +1111,7 @@
           showLandmarks: savedPrefs.showLandmarks !== undefined ? savedPrefs.showLandmarks : false,
           showMalls: savedPrefs.showMalls !== undefined ? savedPrefs.showMalls : false,
           showExits: savedPrefs.showExits !== undefined ? savedPrefs.showExits : false,
-          guessInputMode: savedPrefs.guessInputMode || 'mc',
-          ghOwner: savedPrefs.ghOwner || '',
-          ghRepo: savedPrefs.ghRepo || 'minsk-studyge',
-          ghBranch: savedPrefs.ghBranch || 'main',
-          ghToken: savedPrefs.ghToken || ''
+          guessInputMode: savedPrefs.guessInputMode || 'mc'
         },
         selectedCategories: ['districts'],
         selectedStreetTiers: [1, 2, 3],
@@ -3410,15 +3275,8 @@
         const label = `v${currentAppVersion}`;
         const b1 = document.getElementById('brand-version-badge');
         const b2 = document.getElementById('menu-version-text');
-        const b3 = document.getElementById('gh-current-ver');
         if (b1) b1.textContent = label;
         if (b2) b2.textContent = label;
-        if (b3) b3.textContent = label;
-        const nextVer = bumpVersion(currentAppVersion);
-        const nextInput = document.getElementById('gh-next-ver');
-        const msgInput = document.getElementById('gh-commit-msg');
-        if (nextInput) nextInput.value = nextVer;
-        if (msgInput) msgInput.value = `Обновление до v${nextVer}`;
       }
 
       function compareVersions(a, b) {
@@ -3611,460 +3469,9 @@
       });
 
       // =======================================================================
-      // GITHUB ZIP UPDATER (JSZIP + GITHUB GIT DATA API ATOMIC COMMIT)
-      // =======================================================================
-      let stagedZipFiles = [];
-
-      function uint8ToBase64(bytes) {
-        let binary = '';
-        const chunk = 0x8000;
-        for (let i = 0; i < bytes.length; i += chunk) {
-          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-        }
-        return btoa(binary);
-      }
-
-      function utf8ToBase64(str) {
-        const bytes = new TextEncoder().encode(str);
-        return uint8ToBase64(bytes);
-      }
-
-      function isTextFilePath(p) {
-        return /\.(html|htm|js|mjs|json|webmanifest|css|svg|md|txt|py|yml|yaml|xml)$/i.test(p);
-      }
-
-      function patchFileContentVersion(filePath, text, nextVer) {
-        if (/index\.html$/i.test(filePath)) {
-          let updated = text.replace(/const\s+APP_VERSION\s*=\s*['"][^'"]+['"]/g, `const APP_VERSION = '${nextVer}'`);
-          updated = updated.replace(/(id="brand-version-badge"[^>]*>)v[^<]+(<\/span>)/g, `$1v${nextVer}$2`);
-          updated = updated.replace(/(id="menu-version-text"[^>]*>)v[^<]+(<\/span>)/g, `$1v${nextVer}$2`);
-          updated = updated.replace(/(id="gh-current-ver"[^>]*>)v[^<]+(<\/strong>)/g, `$1v${nextVer}$2`);
-          updated = updated.replace(/\.\/minsk-data\.js\?v=[0-9.]+/g, `./minsk-data.js?v=${nextVer}`);
-          return updated;
-        }
-        if (/version\.json$/i.test(filePath)) {
-          try {
-            const obj = JSON.parse(text);
-            obj.version = nextVer;
-            return JSON.stringify(obj, null, 2) + '\n';
-          } catch (e) {
-            return text;
-          }
-        }
-        if (/sw\.js$/i.test(filePath)) {
-          return text.replace(/const\s+CACHE_NAME\s*=\s*['"][^'"]+['"]/g, `const CACHE_NAME = 'minskge-v${nextVer}'`);
-        }
-        if (/README\.md$/i.test(filePath)) {
-          return text.replace(/# MinskGe \(v[^)]+\)/g, `# MinskGe (v${nextVer})`);
-        }
-        return text;
-      }
-
-      async function inspectSelectedZip(file) {
-        const previewEl = document.getElementById('gh-files-preview');
-        const labelEl = document.getElementById('gh-zip-label');
-        const resultEl = document.getElementById('gh-result-box');
-        resultEl.classList.add('hidden');
-        stagedZipFiles = [];
-
-        if (!window.JSZip) {
-          showToast('Библиотека JSZip не загружена', 'error');
-          return;
-        }
-
-        try {
-          labelEl.textContent = `Распаковка ${file.name}...`;
-          const zip = await window.JSZip.loadAsync(file);
-          const rawEntries = [];
-          zip.forEach((relPath, entry) => {
-            if (!entry.dir && !relPath.startsWith('__MACOSX/') && !relPath.endsWith('.DS_Store')) {
-              rawEntries.push({ relPath, entry });
-            }
-          });
-
-          if (!rawEntries.length) {
-            labelEl.textContent = 'Архив пуст';
-            previewEl.classList.add('hidden');
-            return;
-          }
-
-          const firstSegments = new Set(rawEntries.map((r) => (r.relPath.includes('/') ? r.relPath.split('/')[0] : '')));
-          const stripPrefix = firstSegments.size === 1 && !firstSegments.has('') ? `${Array.from(firstSegments)[0]}/` : '';
-
-          for (const item of rawEntries) {
-            const cleanPath = stripPrefix && item.relPath.startsWith(stripPrefix)
-              ? item.relPath.slice(stripPrefix.length)
-              : item.relPath;
-            if (!cleanPath) continue;
-            const isText = isTextFilePath(cleanPath);
-            if (isText) {
-              const textContent = await item.entry.async('string');
-              stagedZipFiles.push({
-                path: cleanPath,
-                isText: true,
-                textContent,
-                size: new TextEncoder().encode(textContent).length
-              });
-            } else {
-              const bytes = await item.entry.async('uint8array');
-              stagedZipFiles.push({
-                path: cleanPath,
-                isText: false,
-                base64: uint8ToBase64(bytes),
-                size: bytes.length
-              });
-            }
-          }
-
-          labelEl.textContent = `${file.name} (${stagedZipFiles.length} файлов)`;
-          previewEl.innerHTML = stagedZipFiles
-            .map((f) => `<div class="flex items-center justify-between gap-2"><span class="truncate font-mono">${f.path}</span><span class="text-slate-400 shrink-0">${(f.size / 1024).toFixed(1)} КБ</span></div>`)
-            .join('');
-          previewEl.classList.remove('hidden');
-        } catch (err) {
-          labelEl.textContent = 'Ошибка чтения ZIP-архива';
-          previewEl.classList.add('hidden');
-          showToast('Не удалось распаковать архив', 'error');
-        }
-      }
-
-      async function ghApiFetch(url, token, options = {}) {
-        const res = await fetch(url, {
-          method: options.method || 'GET',
-          headers: Object.assign({
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          }, options.headers || {}),
-          body: options.body ? JSON.stringify(options.body) : undefined
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const msg = data.message || `HTTP ${res.status}`;
-          throw new Error(msg);
-        }
-        return data;
-      }
-
-      function updateGhRepoSummary() {
-        const owner = (document.getElementById('gh-owner').value || state.prefs.ghOwner || '').trim();
-        const repo = (document.getElementById('gh-repo').value || state.prefs.ghRepo || '').trim();
-        const branch = (document.getElementById('gh-branch').value || state.prefs.ghBranch || 'main').trim();
-        const el = document.getElementById('gh-repo-summary');
-        if (!el) return;
-        if (owner && repo) {
-          el.textContent = `${owner}/${repo} · ${branch}`;
-        } else {
-          el.textContent = 'Репозиторий не указан';
-        }
-      }
-
-      function setGhRepoSettingsVisible(visible) {
-        const box = document.getElementById('gh-repo-settings');
-        if (!box) return;
-        box.classList.toggle('hidden', !visible);
-      }
-
-      function setGhTokenStatus(ok, text) {
-        const badge = document.getElementById('gh-token-status');
-        if (!badge) return;
-        if (!text) {
-          badge.classList.add('hidden');
-          return;
-        }
-        badge.textContent = text;
-        badge.className = ok
-          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
-          : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
-      }
-
-      async function verifyAndSaveGitHubToken() {
-        const tokenInput = document.getElementById('gh-token');
-        const token = tokenInput.value.trim();
-        const verifyBtn = document.getElementById('btn-gh-verify-token');
-        const resultEl = document.getElementById('gh-result-box');
-
-        if (!token) {
-          state.prefs.ghToken = '';
-          savePrefs();
-          setGhTokenStatus(false, 'Токен пуст');
-          setGhRepoSettingsVisible(true);
-          return;
-        }
-
-        verifyBtn.disabled = true;
-        verifyBtn.textContent = '...';
-        try {
-          const user = await ghApiFetch('https://api.github.com/user', token);
-          state.prefs.ghToken = token;
-          if (!document.getElementById('gh-owner').value.trim() && user && user.login) {
-            document.getElementById('gh-owner').value = user.login;
-            state.prefs.ghOwner = user.login;
-          }
-          if (!document.getElementById('gh-repo').value.trim()) {
-            document.getElementById('gh-repo').value = state.prefs.ghRepo || 'minsk-studyge';
-          }
-          if (!document.getElementById('gh-branch').value.trim()) {
-            document.getElementById('gh-branch').value = state.prefs.ghBranch || 'main';
-          }
-          state.prefs.ghRepo = document.getElementById('gh-repo').value.trim();
-          state.prefs.ghBranch = document.getElementById('gh-branch').value.trim() || 'main';
-          savePrefs();
-          updateGhRepoSummary();
-          setGhTokenStatus(true, `API ок (@${user.login})`);
-          // Hide repository & branch inputs automatically on successful API validation
-          setGhRepoSettingsVisible(false);
-          resultEl.classList.add('hidden');
-          playTone('correct');
-        } catch (err) {
-          setGhTokenStatus(false, 'Ошибка API');
-          // Reveal repository & branch inputs on error
-          setGhRepoSettingsVisible(true);
-          resultEl.className = 'p-3 rounded-2xl text-xs bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800';
-          resultEl.textContent = `Не удалось проверить GitHub Token: ${err.message}. Проверьте токен и настройки репозитория.`;
-          resultEl.classList.remove('hidden');
-          playTone('wrong');
-        } finally {
-          verifyBtn.disabled = false;
-          verifyBtn.textContent = 'Проверить';
-        }
-      }
-
-      async function runGitHubZipDeploy() {
-        const owner = document.getElementById('gh-owner').value.trim();
-        const repo = document.getElementById('gh-repo').value.trim();
-        const branch = document.getElementById('gh-branch').value.trim() || 'main';
-        const token = document.getElementById('gh-token').value.trim();
-        const nextVer = document.getElementById('gh-next-ver').value.trim() || bumpVersion(currentAppVersion);
-        const commitMsg = document.getElementById('gh-commit-msg').value.trim() || `Обновление до v${nextVer}`;
-
-        const resultEl = document.getElementById('gh-result-box');
-        const progWrap = document.getElementById('gh-progress-wrap');
-        const progBar = document.getElementById('gh-progress-bar');
-        const progPct = document.getElementById('gh-progress-pct');
-        const statusText = document.getElementById('gh-status-text');
-        const uploadBtn = document.getElementById('btn-gh-upload');
-
-        function setProgress(pct, msg) {
-          progWrap.classList.remove('hidden');
-          progBar.style.width = `${pct}%`;
-          progPct.textContent = `${pct}%`;
-          statusText.textContent = msg;
-        }
-
-        if (!owner || !repo || !token) {
-          setGhRepoSettingsVisible(true);
-          resultEl.className = 'p-3 rounded-2xl text-xs bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800';
-          resultEl.textContent = 'Заполните GitHub Token, Логин и Репозиторий.';
-          resultEl.classList.remove('hidden');
-          return;
-        }
-        if (!stagedZipFiles.length) {
-          resultEl.className = 'p-3 rounded-2xl text-xs bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800';
-          resultEl.textContent = 'Сначала выберите .zip архив с файлами проекта.';
-          resultEl.classList.remove('hidden');
-          return;
-        }
-
-        state.prefs.ghOwner = owner;
-        state.prefs.ghRepo = repo;
-        state.prefs.ghBranch = branch;
-        state.prefs.ghToken = token;
-        savePrefs();
-        updateGhRepoSummary();
-
-        uploadBtn.disabled = true;
-        resultEl.classList.add('hidden');
-
-        try {
-          const baseApi = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
-          setProgress(10, `Проверка ветки ${branch}...`);
-          const refData = await ghApiFetch(`${baseApi}/git/ref/heads/${encodeURIComponent(branch)}`, token);
-          const parentCommitSha = refData.object.sha;
-
-          setProgress(20, 'Чтение последнего коммита...');
-          const commitData = await ghApiFetch(`${baseApi}/git/commits/${parentCommitSha}`, token);
-          const baseTreeSha = commitData.tree.sha;
-
-          const filesToUpload = stagedZipFiles.map((f) => Object.assign({}, f));
-          if (!filesToUpload.some((f) => /^version\.json$/i.test(f.path))) {
-            filesToUpload.push({
-              path: 'version.json',
-              isText: true,
-              textContent: JSON.stringify({ name: 'MinskGe', version: nextVer }, null, 2) + '\n',
-              size: 48
-            });
-          }
-
-          const treeItems = [];
-          for (let i = 0; i < filesToUpload.length; i++) {
-            const f = filesToUpload[i];
-            const pct = 25 + Math.round(((i + 1) / filesToUpload.length) * 55);
-            setProgress(pct, `Загрузка (${i + 1}/${filesToUpload.length}): ${f.path}`);
-
-            const contentBase64 = f.isText
-              ? utf8ToBase64(patchFileContentVersion(f.path, f.textContent, nextVer))
-              : f.base64;
-
-            const blobRes = await ghApiFetch(`${baseApi}/git/blobs`, token, {
-              method: 'POST',
-              body: { content: contentBase64, encoding: 'base64' }
-            });
-            treeItems.push({
-              path: f.path,
-              mode: '100644',
-              type: 'blob',
-              sha: blobRes.sha
-            });
-          }
-
-          setProgress(86, 'Сборка дерева файлов...');
-          const newTree = await ghApiFetch(`${baseApi}/git/trees`, token, {
-            method: 'POST',
-            body: { base_tree: baseTreeSha, tree: treeItems }
-          });
-
-          setProgress(93, `Создание коммита (v${nextVer})...`);
-          const newCommit = await ghApiFetch(`${baseApi}/git/commits`, token, {
-            method: 'POST',
-            body: {
-              message: commitMsg,
-              tree: newTree.sha,
-              parents: [parentCommitSha]
-            }
-          });
-
-          setProgress(98, `Обновление ветки ${branch}...`);
-          await ghApiFetch(`${baseApi}/git/refs/heads/${encodeURIComponent(branch)}`, token, {
-            method: 'PATCH',
-            body: { sha: newCommit.sha }
-          });
-
-          setProgress(100, `Готово! Версия v${nextVer} опубликована.`);
-          currentAppVersion = nextVer;
-          syncVersionUI();
-          setGhTokenStatus(true, 'API сохранён');
-          // Hide repo & branch settings on successful deploy
-          setGhRepoSettingsVisible(false);
-          playTone('win');
-
-          const commitUrl = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commit/${newCommit.sha}`;
-          resultEl.className = 'p-3 rounded-2xl text-xs bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 space-y-2';
-          resultEl.innerHTML = `<div><strong>Коммит v${nextVer} отправлен!</strong> Файлов: ${treeItems.length}. <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold">Открыть в GitHub →</a></div><div id="gh-deploy-poll-status" class="text-[11px] opacity-90">⏳ Ожидаем сборку GitHub Pages (обычно 30–60 сек)...</div>`;
-          resultEl.classList.remove('hidden');
-
-          // Poll version.json every 5s until GitHub Pages actually serves nextVer, then offer instant cache-busted reload
-          if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-            let pollAttempts = 0;
-            const pollTimer = setInterval(async () => {
-              pollAttempts++;
-              const pollEl = document.getElementById('gh-deploy-poll-status');
-              try {
-                const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (r.ok) {
-                  const vd = await r.json();
-                  if (vd && vd.version && compareVersions(vd.version, nextVer) >= 0) {
-                    clearInterval(pollTimer);
-                    if (pollEl) {
-                      pollEl.innerHTML = `<button type="button" id="btn-apply-live-update" class="mt-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">✓ GitHub Pages обновлён — открыть v${vd.version} сейчас</button>`;
-                      const applyBtn = document.getElementById('btn-apply-live-update');
-                      if (applyBtn) applyBtn.addEventListener('click', () => forceReloadToVersion(vd.version));
-                    }
-                    return;
-                  }
-                }
-              } catch (e) { /* keep polling */ }
-              if (pollAttempts >= 24) {
-                clearInterval(pollTimer);
-                if (pollEl) {
-                  pollEl.innerHTML = `Сборка ещё идёт. <button type="button" id="btn-apply-live-update" class="underline font-bold">Попробовать открыть v${nextVer}</button>`;
-                  const applyBtn = document.getElementById('btn-apply-live-update');
-                  if (applyBtn) applyBtn.addEventListener('click', () => forceReloadToVersion(nextVer));
-                }
-              }
-            }, 5000);
-          }
-        } catch (err) {
-          setProgress(0, 'Ошибка загрузки');
-          // Automatically reveal repository & branch fields on error
-          setGhRepoSettingsVisible(true);
-          resultEl.className = 'p-3 rounded-2xl text-xs bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800';
-          resultEl.textContent = `Ошибка GitHub API: ${err.message}. Проверьте логин, имя репозитория, ветку и права токена (Contents: Read & Write).`;
-          resultEl.classList.remove('hidden');
-          playTone('wrong');
-        } finally {
-          uploadBtn.disabled = false;
-        }
-      }
-
-      document.getElementById('btn-github-deploy').addEventListener('click', () => {
-        playTone('click');
-        document.getElementById('gh-owner').value = state.prefs.ghOwner || '';
-        document.getElementById('gh-repo').value = state.prefs.ghRepo || 'minsk-studyge';
-        document.getElementById('gh-branch').value = state.prefs.ghBranch || 'main';
-        document.getElementById('gh-token').value = state.prefs.ghToken || '';
-        updateGhRepoSummary();
-        // Hidden by default every time modal opens
-        setGhRepoSettingsVisible(false);
-        setGhTokenStatus(Boolean(state.prefs.ghToken), state.prefs.ghToken ? 'API сохранён' : '');
-        syncVersionUI();
-        document.getElementById('gh-result-box').classList.add('hidden');
-        document.getElementById('gh-progress-wrap').classList.add('hidden');
-        document.getElementById('github-modal').classList.remove('hidden');
-        lucide.createIcons();
-      });
-      document.getElementById('btn-close-github').addEventListener('click', () => {
-        document.getElementById('github-modal').classList.add('hidden');
-      });
-      document.getElementById('btn-gh-toggle-repo').addEventListener('click', () => {
-        playTone('click');
-        const box = document.getElementById('gh-repo-settings');
-        box.classList.toggle('hidden');
-      });
-      document.getElementById('btn-gh-verify-token').addEventListener('click', verifyAndSaveGitHubToken);
-      document.getElementById('gh-token').addEventListener('change', () => {
-        const val = document.getElementById('gh-token').value.trim();
-        state.prefs.ghToken = val;
-        savePrefs();
-        if (val) verifyAndSaveGitHubToken();
-        else setGhTokenStatus(false, '');
-      });
-      ['gh-owner', 'gh-repo', 'gh-branch'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', () => {
-          state.prefs.ghOwner = document.getElementById('gh-owner').value.trim();
-          state.prefs.ghRepo = document.getElementById('gh-repo').value.trim();
-          state.prefs.ghBranch = document.getElementById('gh-branch').value.trim() || 'main';
-          savePrefs();
-          updateGhRepoSummary();
-        });
-      });
-      document.getElementById('gh-next-ver').addEventListener('input', (e) => {
-        const v = e.target.value.trim();
-        if (v) document.getElementById('gh-commit-msg').value = `Обновление до v${v}`;
-      });
-      document.getElementById('gh-zip-input').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (file) inspectSelectedZip(file);
-      });
-      const dropzone = document.getElementById('gh-dropzone');
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('border-indigo-500');
-      });
-      dropzone.addEventListener('dragleave', () => {
-        dropzone.classList.remove('border-indigo-500');
-      });
-      dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('border-indigo-500');
-        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file) inspectSelectedZip(file);
-      });
-      document.getElementById('btn-gh-upload').addEventListener('click', runGitHubZipDeploy);
-
-      // =======================================================================
       // INIT
       // =======================================================================
+      try { localStorage.removeItem(PREFS_KEY); } catch (e) {}
       syncVersionUI();
       setupPWA();
       buildOverlays();
