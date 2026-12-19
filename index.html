@@ -115,7 +115,7 @@
       80% { transform: translateX(4px); }
     }
     .animate-shake {
-      animation: shake 0.37s ease-in-out;
+      animation: shake 0.39s ease-in-out;
     }
     @keyframes uiPopIn {
       0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); }
@@ -167,11 +167,11 @@
     }
     .animate-heart-break {
       display: inline-block;
-      animation: heartBreak 0.37s ease-out;
+      animation: heartBreak 0.39s ease-out;
     }
     .animate-streak-bump {
       display: inline-block;
-      animation: streakBump 0.37s cubic-bezier(0.2, 0.85, 0.3, 1);
+      animation: streakBump 0.39s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
     .overlay-auto-label {
       background: rgba(255, 255, 255, 0.94) !important;
@@ -249,7 +249,7 @@
       position: fixed;
       z-index: 640;
       pointer-events: none;
-      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.37, 1) forwards;
+      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.39, 1) forwards;
       white-space: nowrap;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
@@ -260,7 +260,7 @@
     }
     .star-pop {
       display: inline-block;
-      animation: starPopIn 0.55s cubic-bezier(0.37, 1.56, 0.64, 1) both;
+      animation: starPopIn 0.55s cubic-bezier(0.39, 1.56, 0.64, 1) both;
     }
     @keyframes confettiFall {
       0%   { opacity: 1; transform: translate3d(0, -10px, 0) rotate(0deg); }
@@ -298,7 +298,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.37</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.39</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -438,7 +438,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.37</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.39</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -567,6 +567,11 @@
         <button type="button" data-atlas-tier="1" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">1 ур. · Главные</button>
         <button type="button" data-atlas-tier="2" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">2 ур. · Важные</button>
         <button type="button" data-atlas-tier="3" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">3 ур. · Районные</button>
+      </div>
+      <div id="atlas-micro-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-1 inline-flex items-center gap-1">
+        <button type="button" data-atlas-micro-tier="1" class="atlas-micro-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">1 ур. · Главные</button>
+        <button type="button" data-atlas-micro-tier="2" class="atlas-micro-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">2 ур. · Важные</button>
+        <button type="button" data-atlas-micro-tier="3" class="atlas-micro-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">3 ур. · Районные</button>
       </div>
     </div>
 
@@ -719,6 +724,11 @@
           <div>
             <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 px-0.5">Наборы (можно сочетать)</div>
             <div id="category-selector" class="grid grid-cols-3 gap-1.5"></div>
+            <!-- Microdistrict Importance Tiers (shown when 'Микрорайоны' is selected) -->
+            <div id="micro-tier-wrap" class="hidden mt-2 p-2 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1.5">Уровень микрорайонов</div>
+              <div id="micro-tier-selector" class="grid grid-cols-3 gap-1"></div>
+            </div>
             <!-- Street Importance Tiers (shown when 'Улицы' is selected) -->
             <div id="street-tier-wrap" class="hidden mt-2 p-2 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40">
               <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1.5">Уровень улиц</div>
@@ -1204,12 +1214,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.37"></script>
+  <script src="./minsk-data.js?v=0.39"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.37';
+      const APP_VERSION = '0.39';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1612,7 +1622,7 @@
             g.gain.setValueAtTime(0.1, now + i * 0.08);
             g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
             o.start(now + i * 0.08);
-            o.stop(now + i * 0.08 + 0.37);
+            o.stop(now + i * 0.08 + 0.39);
           });
           return;
         } else {
@@ -1651,6 +1661,7 @@
           haptics: true
         },
         selectedCategories: ['districts'],
+        selectedMicroTiers: [1, 2, 3],
         selectedStreetTiers: [1, 2, 3],
         selectedMode: 'find',
         mistakesSubMode: 'find',
@@ -2632,12 +2643,12 @@
         if (status === 'hover') {
           return isLine
             ? { color: dark ? '#fde047' : '#d97706', weight: 7, opacity: 0.98 }
-            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.42 : 0.37, opacity: 1 };
+            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.42 : 0.39, opacity: 1 };
         }
         if (status === 'muted') {
           return isLine
             ? { color: dark ? '#475569' : '#94a3b8', weight: 3, opacity: 0.3 }
-            : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.37 };
+            : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.39 };
         }
         if (state.screen === 'atlas' && state.atlasHeatmap) {
           const srs = getItemSrsInfo(state.progress, obj.id);
@@ -2655,7 +2666,7 @@
             color: hmColor,
             weight: obj.category === 'districts' ? 2.2 : 1.9,
             fillColor: hmColor,
-            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.37 : 0.37),
+            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.39 : 0.39),
             opacity: srs.level === 'new' ? 0.6 : 0.92
           };
         }
@@ -2667,7 +2678,7 @@
             color: regionColor,
             weight: obj.category === 'districts' ? 2.1 : 1.85,
             fillColor: regionColor,
-            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.37 : 0.28),
+            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.39 : 0.28),
             opacity: dark ? 0.88 : 0.85
           };
         }
@@ -3033,6 +3044,7 @@
       function getSelectedObjectsPool() {
         return DATA.objects.filter((o) => {
           if (!state.selectedCategories.includes(o.category)) return false;
+          if (o.category === 'microdistricts' && o.tier && !state.selectedMicroTiers.includes(o.tier)) return false;
           if (o.category === 'streets' && o.tier && !state.selectedStreetTiers.includes(o.tier)) return false;
           return true;
         });
@@ -3098,6 +3110,43 @@
           });
           catWrap.appendChild(btn);
         });
+
+        // Microdistrict Importance Levels selector (visible whenever 'microdistricts' is active)
+        const microTierWrap = document.getElementById('micro-tier-wrap');
+        const microTierSel = document.getElementById('micro-tier-selector');
+        const hasMicros = state.selectedCategories.includes('microdistricts');
+        if (microTierWrap && microTierSel) {
+          microTierWrap.classList.toggle('hidden', !hasMicros);
+          if (hasMicros) {
+            microTierSel.innerHTML = '';
+            STREET_TIER_META.forEach((tm) => {
+              const active = state.selectedMicroTiers.includes(tm.tier);
+              const cnt = DATA.objects.filter((o) => o.category === 'microdistricts' && o.tier === tm.tier).length;
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = `px-2 py-1.5 rounded-xl border text-center transition ${
+                active
+                  ? 'border-emerald-500 bg-emerald-500 text-white shadow-sm'
+                  : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-emerald-400'
+              }`;
+              b.innerHTML = `<div class="text-[10px] font-extrabold leading-tight">${tm.short} ${tm.name}</div><div class="text-[9px] opacity-80 mt-0.5">${cnt} мкр.</div>`;
+              b.addEventListener('click', () => {
+                playTone('click');
+                if (active) {
+                  if (state.selectedMicroTiers.length > 1) {
+                    state.selectedMicroTiers = state.selectedMicroTiers.filter((t) => t !== tm.tier);
+                  }
+                } else {
+                  state.selectedMicroTiers.push(tm.tier);
+                  state.selectedMicroTiers.sort();
+                }
+                renderMenu();
+                renderMenuPreviewOnMap();
+              });
+              microTierSel.appendChild(b);
+            });
+          }
+        }
 
         // Street Importance Levels selector (visible whenever 'streets' is active)
         const tierWrap = document.getElementById('street-tier-wrap');
@@ -3220,7 +3269,7 @@
             menuCardEl.style.transform = 'translate3d(0, 100%, 0)';
             menuScreenEl.classList.remove('hidden');
             void menuCardEl.offsetHeight;
-            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.37, 1)';
+            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.39, 1)';
             menuCardEl.style.transform = 'translate3d(0, 0, 0)';
             setTimeout(() => {
               if (tok !== _menuSheetAnimToken) return;
@@ -3375,6 +3424,7 @@
         const q = state.atlasQuery.trim().toLowerCase();
         return DATA.objects.filter((o) => {
           if (!state.selectedCategories.includes(o.category)) return false;
+          if (o.category === 'microdistricts' && o.tier && !state.selectedMicroTiers.includes(o.tier)) return false;
           if (o.category === 'streets' && o.tier && !state.selectedStreetTiers.includes(o.tier)) return false;
           if (state.atlasFilterCat !== 'all' && o.category !== state.atlasFilterCat) return false;
           if (q && !o.name.toLowerCase().includes(q) && !o.district.toLowerCase().includes(q) && !o.metro.toLowerCase().includes(q)) {
@@ -3392,9 +3442,13 @@
       function setAtlasMode(mode) {
         if (mode === 'all') {
           state.selectedCategories = ['districts', 'microdistricts', 'streets'];
+          state.selectedMicroTiers = [1, 2, 3];
           state.selectedStreetTiers = [1, 2, 3];
         } else {
           state.selectedCategories = [mode];
+          if (mode === 'microdistricts' && (!state.selectedMicroTiers || !state.selectedMicroTiers.length)) {
+            state.selectedMicroTiers = [1, 2, 3];
+          }
           if (mode === 'streets' && (!state.selectedStreetTiers || !state.selectedStreetTiers.length)) {
             state.selectedStreetTiers = [1, 2, 3];
           }
@@ -3422,6 +3476,29 @@
         } else {
           state.selectedStreetTiers.push(tier);
           state.selectedStreetTiers.sort();
+        }
+        state.atlasSelectedId = null;
+        document.getElementById('info-card').classList.add('hidden');
+        syncMenuPeekBar();
+        const objs = getSelectedObjectsPool();
+        renderObjectsOnMap(objs, { interactive: true, defaultStatus: 'default' });
+        renderAtlasPills();
+        renderAtlasList();
+        updateAtlasHeatmapUI();
+        scheduleOverlayLabelsUpdate();
+      }
+
+      function toggleAtlasMicroTier(tier) {
+        const idx = state.selectedMicroTiers.indexOf(tier);
+        if (idx >= 0) {
+          if (state.selectedMicroTiers.length === 1) {
+            showToast('Должен остаться хотя бы 1 уровень микрорайонов', 'info');
+            return;
+          }
+          state.selectedMicroTiers.splice(idx, 1);
+        } else {
+          state.selectedMicroTiers.push(tier);
+          state.selectedMicroTiers.sort();
         }
         state.atlasSelectedId = null;
         document.getElementById('info-card').classList.add('hidden');
@@ -3470,12 +3547,13 @@
           wrap.appendChild(btn);
         });
 
-        // Sync Street Tiers bar (floating top bar + drawer) when Streets mode is active
-        const showTiers = curMode === 'streets';
-        const floatingTiers = document.getElementById('atlas-street-tiers-bar');
-        if (floatingTiers) {
-          floatingTiers.classList.toggle('hidden', !showTiers);
-          floatingTiers.querySelectorAll('.atlas-tier-btn').forEach((btn) => {
+        // Sync Street & Microdistrict Tiers bars (floating top bar + drawer)
+        const showStreetTiers = curMode === 'streets';
+        const showMicroTiers = curMode === 'microdistricts';
+        const floatingStreetTiers = document.getElementById('atlas-street-tiers-bar');
+        if (floatingStreetTiers) {
+          floatingStreetTiers.classList.toggle('hidden', !showStreetTiers);
+          floatingStreetTiers.querySelectorAll('.atlas-tier-btn').forEach((btn) => {
             const t = Number(btn.dataset.atlasTier);
             const active = state.selectedStreetTiers.includes(t);
             btn.className = `atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition ${
@@ -3485,25 +3563,42 @@
             }`;
           });
         }
+        const floatingMicroTiers = document.getElementById('atlas-micro-tiers-bar');
+        if (floatingMicroTiers) {
+          floatingMicroTiers.classList.toggle('hidden', !showMicroTiers);
+          floatingMicroTiers.querySelectorAll('.atlas-micro-tier-btn').forEach((btn) => {
+            const t = Number(btn.dataset.atlasMicroTier);
+            const active = state.selectedMicroTiers.includes(t);
+            btn.className = `atlas-micro-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition ${
+              active
+                ? 'bg-emerald-500 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
+            }`;
+          });
+        }
         const drawerTiers = document.getElementById('atlas-drawer-tiers');
         if (drawerTiers) {
-          drawerTiers.classList.toggle('hidden', !showTiers);
-          if (showTiers) {
+          const showAnyTiers = showStreetTiers || showMicroTiers;
+          drawerTiers.classList.toggle('hidden', !showAnyTiers);
+          if (showAnyTiers) {
             drawerTiers.innerHTML = '';
+            const activeList = showMicroTiers ? state.selectedMicroTiers : state.selectedStreetTiers;
+            const activeColor = showMicroTiers ? 'bg-emerald-500 text-white shadow-sm' : 'bg-amber-500 text-white shadow-sm';
             STREET_TIER_META.forEach((m) => {
-              const active = state.selectedStreetTiers.includes(m.tier);
+              const active = activeList.includes(m.tier);
               const b = document.createElement('button');
               b.type = 'button';
               b.className = `flex-1 px-2 py-1 rounded-lg text-[10px] font-bold transition ${
                 active
-                  ? 'bg-amber-500 text-white shadow-sm'
+                  ? activeColor
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
               }`;
               b.textContent = m.short;
               b.title = `${m.short} — ${m.name}`;
               b.addEventListener('click', () => {
                 playTone('click');
-                toggleAtlasStreetTier(m.tier);
+                if (showMicroTiers) toggleAtlasMicroTier(m.tier);
+                else toggleAtlasStreetTier(m.tier);
               });
               drawerTiers.appendChild(b);
             });
@@ -3937,7 +4032,7 @@
           piece.style.setProperty('--cx', `${(Math.random() - 0.5) * 220}px`);
           piece.style.setProperty('--cr', `${360 + Math.random() * 540}deg`);
           piece.style.setProperty('--cd', `${1.6 + Math.random() * 1.1}s`);
-          piece.style.animationDelay = `${Math.random() * 0.37}s`;
+          piece.style.animationDelay = `${Math.random() * 0.39}s`;
           document.body.appendChild(piece);
           setTimeout(() => piece.remove(), 3100);
         }
@@ -4427,6 +4522,13 @@
         });
       });
 
+      document.querySelectorAll('.atlas-micro-tier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          toggleAtlasMicroTier(Number(btn.dataset.atlasMicroTier));
+        });
+      });
+
       let _loweringMenuToAtlas = false;
       function lowerMenuToAtlas(animateOut = false) {
         if (state.screen !== 'menu' || _loweringMenuToAtlas) return;
@@ -4453,7 +4555,7 @@
           const peekH = peekBar ? (peekBar.getBoundingClientRect().height || 48) : 48;
           const targetY = Math.max(40, cardH - peekH);
           card.style.willChange = 'transform';
-          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.37, 1)';
+          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.39, 1)';
           card.style.transform = `translate3d(0, ${targetY}px, 0)`;
           setTimeout(finish, 245);
         } else {
@@ -4599,8 +4701,8 @@
 
         function snapBack() {
           target.style.transition = keepOpaque
-            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.37, 1)'
-            : 'transform 0.22s cubic-bezier(0.22, 1, 0.37, 1), opacity 0.2s ease-out';
+            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.39, 1)'
+            : 'transform 0.22s cubic-bezier(0.22, 1, 0.39, 1), opacity 0.2s ease-out';
           target.style.transform = 'translate3d(0, 0, 0)';
           if (!keepOpaque) target.style.opacity = '';
           setTimeout(() => {
@@ -4667,8 +4769,8 @@
           const velocity = deltaY / elapsed;
           if (deltaY >= 55 || (velocity >= 0.45 && deltaY >= 24)) {
             target.style.transition = keepOpaque
-              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.37, 1)'
-              : 'transform 0.2s cubic-bezier(0.22, 1, 0.37, 1), opacity 0.18s ease-out';
+              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.39, 1)'
+              : 'transform 0.2s cubic-bezier(0.22, 1, 0.39, 1), opacity 0.18s ease-out';
             if (peekBarEl) {
               const cardH = target.getBoundingClientRect().height || 360;
               const peekH = peekBarEl.getBoundingClientRect().height || 48;
@@ -4735,10 +4837,11 @@
         },
         {
           id: 'step_micro',
-          title: '3. Микрорайоны',
+          title: '3. Главные микрорайоны',
           cats: ['microdistricts'],
           tiers: [1, 2, 3],
-          done: (p) => DATA.objects.filter((o) => o.category === 'microdistricts').filter((o) => isMastered(p, o.id)).length >= 16
+          microTiers: [1],
+          done: (p) => DATA.objects.filter((o) => o.category === 'microdistricts' && o.tier === 1).filter((o) => isMastered(p, o.id)).length >= 10
         },
         {
           id: 'step_all_streets',
@@ -4765,7 +4868,11 @@
         BEGINNER_STEPS.forEach((st, idx) => {
           const isDone = st.done(state.progress);
           const isNext = idx === firstPendingIdx;
-          const stepObjs = DATA.objects.filter((o) => st.cats.includes(o.category) && (o.category !== 'streets' || !o.tier || st.tiers.includes(o.tier)));
+          const stepObjs = DATA.objects.filter((o) =>
+            st.cats.includes(o.category)
+            && (o.category !== 'streets' || !o.tier || st.tiers.includes(o.tier))
+            && (o.category !== 'microdistricts' || !o.tier || (st.microTiers || [1, 2, 3]).includes(o.tier))
+          );
           const stepMastered = stepObjs.filter((o) => isMastered(state.progress, o.id)).length;
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -4792,6 +4899,7 @@
             playTone('click');
             state.selectedCategories = [...st.cats];
             state.selectedStreetTiers = [...st.tiers];
+            state.selectedMicroTiers = [...(st.microTiers || [1, 2, 3])];
             state.selectedMode = 'find';
             renderMenu();
             startGameSession('find', false);
@@ -5458,7 +5566,7 @@
 
         function finishPullCancel() {
           const sid = dragSessionId;
-          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.37, 1)';
+          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.39, 1)';
           menuCard.style.transform = `translate3d(0, ${startOffset}px, 0)`;
           setTimeout(() => {
             if (sid !== dragSessionId) return;
@@ -5479,7 +5587,7 @@
           peekBar.style.opacity = '';
           requestAnimationFrame(() => {
             if (sid !== dragSessionId || tok !== _menuSheetAnimToken) return;
-            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.37, 1)';
+            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.39, 1)';
             menuCard.style.transform = 'translate3d(0, 0, 0)';
           });
           setTimeout(() => {
@@ -5535,7 +5643,7 @@
           const pulled = Math.abs(deltaY);
           const velocity = pulled / elapsed;
           const openThreshold = Math.min(80, startOffset * 0.25);
-          if (pulled >= openThreshold || (velocity >= 0.37 && pulled >= 22)) {
+          if (pulled >= openThreshold || (velocity >= 0.39 && pulled >= 22)) {
             finishPullOpen();
           } else {
             finishPullCancel();
