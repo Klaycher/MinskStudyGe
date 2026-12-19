@@ -70,11 +70,10 @@
     .leaflet-control-attribution {
       font-size: 9px !important;
       opacity: 0.6;
-      background: rgba(255,255,255,0.6) !important;
-      backdrop-filter: blur(4px);
+      background: rgba(255,255,255,0.75) !important;
     }
     .dark .leaflet-control-attribution {
-      background: rgba(15,23,42,0.65) !important;
+      background: rgba(15,23,42,0.78) !important;
       color: #94a3b8 !important;
     }
     .dark .leaflet-control-attribution a {
@@ -82,16 +81,31 @@
     }
     .leaflet-container {
       font-family: 'Inter', system-ui, sans-serif !important;
+      contain: layout style;
     }
     .glass-panel {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(148, 163, 184, 0.28);
     }
     .dark .glass-panel {
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(71, 85, 105, 0.45);
+    }
+    body.map-moving .glass-panel {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    @media (max-width: 767px) {
+      .glass-panel {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(255, 255, 255, 0.95);
+      }
+      .dark .glass-panel {
+        background: rgba(24, 24, 27, 0.95);
+      }
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -102,6 +116,60 @@
     }
     .animate-shake {
       animation: shake 0.36s ease-in-out;
+    }
+    @keyframes uiPopIn {
+      0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes sheetRise {
+      0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes questionSlideIn {
+      0% { opacity: 0; transform: translate3d(0, 7px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes correctFlash {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); border-color: rgba(16, 185, 129, 0.85); }
+      100% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+    @keyframes heartBreak {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.38); }
+      70% { transform: scale(0.78); }
+      100% { transform: scale(1); }
+    }
+    @keyframes streakBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    #layers-popover:not(.hidden),
+    #settings-popover:not(.hidden),
+    #atlas-mode-bar:not(.hidden) > div,
+    #summary-modal:not(.hidden) > div,
+    #stats-modal:not(.hidden) > div {
+      animation: uiPopIn 0.18s cubic-bezier(0.2, 0.85, 0.3, 1) both;
+    }
+    #menu-screen:not(.hidden) #menu-card,
+    #info-card:not(.hidden),
+    #overlay-info-card:not(.hidden),
+    #guess-dock:not(.hidden) > div {
+      animation: sheetRise 0.2s cubic-bezier(0.2, 0.85, 0.3, 1) backwards;
+    }
+    .animate-question-in {
+      animation: questionSlideIn 0.2s cubic-bezier(0.2, 0.85, 0.3, 1) both;
+    }
+    .animate-correct-flash {
+      animation: correctFlash 0.45s ease-out;
+    }
+    .animate-heart-break {
+      display: inline-block;
+      animation: heartBreak 0.36s ease-out;
+    }
+    .animate-streak-bump {
+      display: inline-block;
+      animation: streakBump 0.32s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
     .overlay-auto-label {
       background: rgba(255, 255, 255, 0.94) !important;
@@ -216,13 +284,19 @@
   <!-- ===================================================================== -->
   <header id="top-bar" class="fixed top-0 left-0 right-0 z-[500] pointer-events-none px-2.5 sm:px-3 safe-top flex flex-col gap-2">
     <div class="flex items-center justify-between gap-2">
-      <!-- Left: Brand / Home + Context Toggle -->
+      <!-- Left: Back to Menu (in all modes) + Brand / Home + Atlas Toggles -->
       <div class="pointer-events-auto flex items-center gap-1.5 min-w-0">
+        <button id="btn-back-menu" type="button" title="Вернуться в главное меню"
+          class="hidden glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-2 text-xs font-bold items-center gap-1.5 hover:bg-white dark:hover:bg-zinc-800 transition active:scale-95 shrink-0 text-slate-800 dark:text-slate-100">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-indigo-500"></i>
+          <span>Меню</span>
+        </button>
+
         <button id="btn-home" type="button" title="Главное меню"
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.22</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.32</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -332,6 +406,13 @@
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
                 <span class="flex items-center gap-2 font-medium">
+                  <span class="text-xs leading-none">🏥</span>
+                  Больницы и поликлиники (95)
+                </span>
+                <input id="toggle-hospitals" type="checkbox" class="w-4 h-4 accent-red-500 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
+                <span class="flex items-center gap-2 font-medium">
                   <span class="text-xs leading-none">🧭</span>
                   Вылетные трассы за МКАД
                 </span>
@@ -355,7 +436,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[530]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.22</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.32</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -405,6 +486,15 @@
                 <span id="sound-status-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">ВКЛ</span>
               </button>
 
+              <button id="btn-haptics" type="button"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="vibrate" class="w-4 h-4 text-violet-500"></i>
+                  <span>Виброотклик</span>
+                </span>
+                <span id="haptics-status-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">ВКЛ</span>
+              </button>
+
               <button id="btn-open-onboarding" type="button"
                 class="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
                 <i data-lucide="compass" class="w-4 h-4 text-sky-500"></i>
@@ -428,9 +518,24 @@
       </div>
     </div>
 
+    <!-- Atlas Live Mode Switcher (switch Districts / Microdistricts / Streets / All + Street Tiers right inside Atlas) -->
+    <div id="atlas-mode-bar" class="hidden pointer-events-none self-center flex flex-col items-center gap-1.5">
+      <div class="pointer-events-auto glass-panel shadow-glass rounded-2xl p-1 inline-flex items-center gap-1">
+        <button type="button" data-atlas-mode="districts" class="atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition">Районы</button>
+        <button type="button" data-atlas-mode="microdistricts" class="atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition">Микрорайоны</button>
+        <button type="button" data-atlas-mode="streets" class="atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition">Улицы</button>
+        <button type="button" data-atlas-mode="all" class="atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition">Все</button>
+      </div>
+      <div id="atlas-street-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-1 inline-flex items-center gap-1">
+        <button type="button" data-atlas-tier="1" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">1 ур. · Главные</button>
+        <button type="button" data-atlas-tier="2" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">2 ур. · Важные</button>
+        <button type="button" data-atlas-tier="3" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">3 ур. · Районные</button>
+      </div>
+    </div>
+
     <!-- Unified Compact Gameplay HUD (Status + Question in one sleek bar) -->
     <div id="hud-center" class="hidden pointer-events-auto w-full max-w-md mx-auto">
-      <div id="prompt-card" class="glass-panel shadow-glass rounded-2xl px-3.5 py-2 transition">
+      <div id="prompt-card" class="relative overflow-hidden glass-panel shadow-glass rounded-2xl px-3.5 py-2 pb-2.5 transition">
         <div class="flex items-center justify-between gap-2 pb-1.5 mb-1 border-b border-slate-200/60 dark:border-white/10">
           <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 min-w-0">
             <span id="hud-progress" class="tabular-nums font-bold text-slate-700 dark:text-slate-200">1 / 10</span>
@@ -468,6 +573,9 @@
           </div>
         </div>
         <p id="hud-hint-text" class="hidden mt-1.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 bg-slate-100/85 dark:bg-zinc-800/85 rounded-xl px-2.5 py-1.5 leading-snug text-left"></p>
+        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-slate-200/70 dark:bg-white/10">
+          <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300 ease-out" style="width: 0%"></div>
+        </div>
       </div>
     </div>
   </header>
@@ -492,11 +600,11 @@
   <!-- NON-BLOCKING START PANEL (LEFT RAIL ON DESKTOP, BOTTOM SHEET MOBILE)  -->
   <!-- ===================================================================== -->
   <section id="menu-screen" class="fixed inset-x-0 bottom-0 md:inset-x-auto md:left-3 md:top-16 md:bottom-auto md:w-[348px] z-[520] pointer-events-none flex flex-col justify-end md:justify-start">
-    <div id="menu-card" class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl md:rounded-3xl w-full flex flex-col overflow-hidden transition-all duration-300 max-h-[66dvh] md:max-h-[calc(100dvh-5.25rem)]">
+    <div id="menu-card" class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl md:rounded-3xl w-full flex flex-col overflow-hidden transition-all duration-300 max-h-[66dvh] md:max-h-[calc(100dvh-5.25rem)]" style="overscroll-behavior-y: contain;">
       <!-- Slim Unified Profile Strip + Tabs (Zero duplicate headers!) -->
       <div id="menu-header-bar" class="px-3.5 pt-2 pb-2.5 border-b border-slate-200/60 dark:border-white/10 shrink-0 space-y-2">
         <!-- Mobile Drag Pill -->
-        <button id="btn-toggle-menu-sheet" type="button" aria-label="Свернуть или развернуть меню"
+        <button id="btn-toggle-menu-sheet" type="button" aria-label="Опустить шторку меню и открыть Атлас"
           class="w-full flex flex-col items-center pb-0.5 md:hidden">
           <span class="w-10 h-1 rounded-full bg-slate-300 dark:bg-zinc-600"></span>
         </button>
@@ -521,7 +629,7 @@
             </div>
           </button>
 
-          <button id="btn-collapse-menu" type="button" title="Свернуть панель, чтобы рассмотреть карту"
+          <button id="btn-collapse-menu" type="button" title="Опустить шторку и открыть Атлас"
             class="p-2 rounded-xl bg-slate-100/85 dark:bg-zinc-900/75 hover:bg-slate-200/80 dark:hover:bg-zinc-800 border border-slate-200/70 dark:border-white/10 transition shrink-0">
             <i id="icon-collapse-menu" data-lucide="chevron-down" class="w-4 h-4 text-slate-500 dark:text-slate-300"></i>
           </button>
@@ -667,6 +775,19 @@
   <!-- ===================================================================== -->
   <!-- ATLAS COLLAPSIBLE DRAWER (LEFT ON DESKTOP, BOTTOM SHEET ON MOBILE)    -->
   <!-- ===================================================================== -->
+  <!-- Persistent Collapsed Menu Sheet Handle (Swipe UP or tap to restore Main Menu from Atlas) -->
+  <div id="menu-peek-bar" class="hidden fixed inset-x-0 bottom-0 md:inset-x-auto md:left-3 md:w-[348px] z-[510] pointer-events-none flex justify-center">
+    <button id="btn-menu-peek" type="button" aria-label="Потяните вверх, чтобы вернуть главное меню"
+      class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl w-full max-w-[360px] md:max-w-none px-4 pt-2 pb-2.5 border-b-0 flex flex-col items-center gap-1 cursor-pointer select-none transition"
+      style="touch-action: none; overscroll-behavior-y: contain;">
+      <span class="w-10 h-1 rounded-full bg-slate-300 dark:bg-zinc-600"></span>
+      <span class="flex items-center gap-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+        <i data-lucide="chevron-up" class="w-3.5 h-3.5 text-indigo-500"></i>
+        <span>Главное меню</span>
+      </span>
+    </button>
+  </div>
+
   <aside id="atlas-panel" class="hidden fixed inset-x-0 bottom-0 sm:inset-x-auto sm:top-16 sm:left-3 sm:bottom-4 z-[490] sm:w-64 max-h-[58dvh] sm:max-h-none glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden transition">
     <div class="p-3 border-b border-slate-200/70 dark:border-slate-700/70 space-y-2 shrink-0">
       <div class="flex items-center justify-between">
@@ -681,6 +802,7 @@
           class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       </div>
       <div id="atlas-cat-pills" class="flex gap-1 overflow-x-auto thin-scroll pb-0.5"></div>
+      <div id="atlas-drawer-tiers" class="hidden flex gap-1 pt-0.5"></div>
       <div class="pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
         <button id="btn-atlas-heatmap" type="button"
           class="w-full px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center justify-between gap-2 bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition">
@@ -1045,12 +1167,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.22"></script>
+  <script src="./minsk-data.js?v=0.32"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.22';
+      const APP_VERSION = '0.32';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1462,9 +1584,11 @@
           showSmallParks: savedPrefs.showSmallParks !== undefined ? savedPrefs.showSmallParks : false,
           showLandmarks: savedPrefs.showLandmarks !== undefined ? savedPrefs.showLandmarks : false,
           showMalls: savedPrefs.showMalls !== undefined ? savedPrefs.showMalls : false,
+          showHospitals: savedPrefs.showHospitals !== undefined ? savedPrefs.showHospitals : false,
           showExits: savedPrefs.showExits !== undefined ? savedPrefs.showExits : false,
           guessInputMode: savedPrefs.guessInputMode || 'mc',
-          multicolorMap: true
+          multicolorMap: true,
+          haptics: true
         },
         selectedCategories: ['districts'],
         selectedStreetTiers: [1, 2, 3],
@@ -1513,12 +1637,14 @@
       // Pre-render vector layers far beyond the viewport (250% buffer in all directions)
       // so streets, districts, metro & rivers NEVER clip while dragging on mobile or desktop!
       if (L.SVG && L.SVG.prototype && L.SVG.prototype.options) {
-        L.SVG.prototype.options.padding = 2.5;
+        L.SVG.prototype.options.padding = 0.65;
       }
       if (L.Canvas && L.Canvas.prototype && L.Canvas.prototype.options) {
-        L.Canvas.prototype.options.padding = 2.5;
+        L.Canvas.prototype.options.padding = 0.65;
+        L.Canvas.prototype.options.tolerance = 6;
       }
 
+      const sharedCanvas = L.canvas({ padding: 0.65, tolerance: 8 });
       const map = L.map('map', {
         center: DATA.meta.center,
         zoom: DATA.meta.defaultZoom,
@@ -1527,15 +1653,20 @@
         maxBounds: DATA.meta.bounds,
         maxBoundsViscosity: 0.9,
         zoomControl: false,
-        preferCanvas: false
+        preferCanvas: true,
+        renderer: sharedCanvas
+      });
+      if (map.attributionControl) {
+        map.attributionControl.setPrefix(false);
+      }
+
+      map.on('movestart zoomstart', () => document.body.classList.add('map-moving'));
+      map.on('moveend zoomend', () => {
+        document.body.classList.remove('map-moving');
+        syncZoomScopedOverlays();
       });
 
-      map.createPane('districtsPane').style.zIndex = 410;
-      map.createPane('microdistrictsPane').style.zIndex = 420;
-      map.createPane('overlaysPane').style.zIndex = 425;
-      map.createPane('streetsPane').style.zIndex = 440;
-      map.createPane('highlightPane').style.zIndex = 460;
-      map.createPane('streetLabelsPane').style.zIndex = 475;
+      // Single sharedCanvas on Leaflet default overlayPane guarantees 100% click-through across all layers
 
       let tileLayer = null;
       function applyTheme(theme) {
@@ -1551,7 +1682,7 @@
         if (tileLayer) map.removeLayer(tileLayer);
         tileLayer = L.tileLayer(mapIsDark ? TILE_URLS.dark : TILE_URLS.light, {
           maxZoom: 16,
-          keepBuffer: 8,
+          keepBuffer: 4,
           updateWhenIdle: false,
           updateWhenZooming: false,
           attribution: '&copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
@@ -1580,8 +1711,18 @@
         smallParks: L.layerGroup(),
         landmarks: L.layerGroup(),
         malls: L.layerGroup(),
+        hospitals: L.layerGroup(),
         exits: L.layerGroup()
       };
+      const clinicsZoomGroup = L.layerGroup();
+      function syncZoomScopedOverlays() {
+        const shouldShowClinics = Boolean(state.prefs.showHospitals) && map.getZoom() >= 12.5;
+        if (shouldShowClinics) {
+          if (!map.hasLayer(clinicsZoomGroup)) clinicsZoomGroup.addTo(map);
+        } else if (map.hasLayer(clinicsZoomGroup)) {
+          map.removeLayer(clinicsZoomGroup);
+        }
+      }
 
       function geoCoordsToLatLngs(geom) {
         if (!geom) return [];
@@ -1660,9 +1801,20 @@
         return [mid[1], mid[0]];
       }
 
+      function syncMenuPeekBar() {
+        const peek = document.getElementById('menu-peek-bar');
+        if (!peek) return;
+        const infoOpen = !document.getElementById('info-card').classList.contains('hidden');
+        const overlayOpen = !document.getElementById('overlay-info-card').classList.contains('hidden');
+        const mobileDrawerOpen = window.innerWidth < 768 && !document.getElementById('atlas-panel').classList.contains('hidden');
+        const shouldShow = state.screen === 'atlas' && !infoOpen && !overlayOpen && !mobileDrawerOpen;
+        peek.classList.toggle('hidden', !shouldShow);
+      }
+
       function hideOverlayInfoCard() {
         const el = document.getElementById('overlay-info-card');
         if (el) el.classList.add('hidden');
+        syncMenuPeekBar();
       }
 
       function showOverlayInfoCard(meta) {
@@ -1712,6 +1864,7 @@
         }
 
         card.classList.remove('hidden');
+        syncMenuPeekBar();
         lucide.createIcons();
       }
 
@@ -1746,12 +1899,17 @@
         return !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
       }
 
+      let labelUpdateTimer = null;
       function scheduleOverlayLabelsUpdate() {
+        if (labelUpdateTimer) clearTimeout(labelUpdateTimer);
         if (labelUpdateRaf) cancelAnimationFrame(labelUpdateRaf);
-        labelUpdateRaf = requestAnimationFrame(() => {
-          labelUpdateRaf = null;
-          updateOverlayLabels();
-        });
+        labelUpdateTimer = setTimeout(() => {
+          labelUpdateTimer = null;
+          labelUpdateRaf = requestAnimationFrame(() => {
+            labelUpdateRaf = null;
+            updateOverlayLabels();
+          });
+        }, 110);
       }
 
       function updateOverlayLabels() {
@@ -1810,9 +1968,18 @@
         });
 
         labeledOverlayMarkers.forEach((item) => {
-          const groupVisible = overlayGroups[item.groupKey] && map.hasLayer(overlayGroups[item.groupKey]);
+          const groupVisible = overlayGroups[item.groupKey] && map.hasLayer(overlayGroups[item.groupKey])
+            && (item.groupKey !== 'hospitals' || item.minZoom <= 12.5 || map.hasLayer(clinicsZoomGroup));
+          if (!groupVisible) {
+            if (item.isPermanentOpen) {
+              item.marker.unbindTooltip();
+              item.isPermanentOpen = false;
+              item.lastDir = null;
+            }
+            return;
+          }
           const latlng = item.marker.getLatLng();
-          if (groupVisible && zoom >= item.minZoom && bounds.contains(latlng)) {
+          if (zoom >= item.minZoom && bounds.contains(latlng)) {
             candidates.push({
               kind: 'overlay',
               ref: item,
@@ -1923,12 +2090,82 @@
         'Фрунзенская', 'Юбилейная площадь', 'Немига', 'Площадь Победы', 'Уручье', 'Малиновка', 'Каменная Горка', 'Могилёвская'
       ]);
 
+      // High-performance Canvas Sprite Markers (0 HTML DOM nodes for 220+ overlay icons!)
+      const canvasSpriteCache = new Map();
+      function getOverlaySprite(key, opts) {
+        if (canvasSpriteCache.has(key)) return canvasSpriteCache.get(key);
+        const size = opts.size || 22;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const c = document.createElement('canvas');
+        c.width = Math.round(size * dpr);
+        c.height = Math.round(size * dpr);
+        const ctx = c.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const pad = 1.5;
+        const w = size - pad * 2;
+        const r = opts.shape === 'round' ? w / 2 : (opts.radius || 6);
+        ctx.beginPath();
+        if (opts.shape === 'round') {
+          ctx.arc(size / 2, size / 2, w / 2, 0, Math.PI * 2);
+        } else {
+          ctx.moveTo(pad + r, pad);
+          ctx.arcTo(pad + w, pad, pad + w, pad + w, r);
+          ctx.arcTo(pad + w, pad + w, pad, pad + w, r);
+          ctx.arcTo(pad, pad + w, pad, pad, r);
+          ctx.arcTo(pad, pad, pad + w, pad, r);
+          ctx.closePath();
+        }
+        ctx.fillStyle = opts.bg || '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = opts.borderWidth || 1.5;
+        ctx.strokeStyle = opts.border || 'rgba(255,255,255,0.9)';
+        ctx.stroke();
+
+        if (opts.text) {
+          ctx.fillStyle = opts.fg || '#ffffff';
+          ctx.font = `${opts.fontWeight || '700'} ${opts.fontSize || 11}px Inter, system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(opts.text, size / 2, size / 2 + (opts.offsetY || 0.5));
+        }
+        canvasSpriteCache.set(key, c);
+        return c;
+      }
+
+      const CanvasSpriteMarker = L.CircleMarker.extend({
+        _updatePath() {
+          const r = this._renderer;
+          if (!r || !r._ctx || !this._point || this._empty()) return;
+          const sprite = this.options.sprite;
+          if (!sprite) {
+            L.CircleMarker.prototype._updatePath.call(this);
+            return;
+          }
+          const sz = this.options.spriteSize || 22;
+          r._ctx.drawImage(sprite, this._point.x - sz / 2, this._point.y - sz / 2, sz, sz);
+        }
+      });
+
+      function createCanvasIconMarker(coords, spriteKey, spriteOpts) {
+        const sprite = getOverlaySprite(spriteKey, spriteOpts);
+        const sz = spriteOpts.size || 22;
+        return new CanvasSpriteMarker(coords, {
+          renderer: sharedCanvas,
+          radius: sz / 2,
+          sprite,
+          spriteSize: sz,
+          stroke: false,
+          fill: false,
+          interactive: true
+        });
+      }
+
       function buildOverlays() {
         const mkadLatLngs = DATA.overlays.mkad.geometry
           ? geoCoordsToLatLngs(DATA.overlays.mkad.geometry)
           : DATA.overlays.mkad.coordinates.map(([lng, lat]) => [lat, lng]);
         L.polyline(mkadLatLngs, {
-          pane: 'overlaysPane',
+          renderer: sharedCanvas,
           color: DATA.overlays.mkad.color,
           weight: 2.5,
           opacity: 0.6,
@@ -1940,7 +2177,7 @@
           ? geoCoordsToLatLngs(DATA.overlays.svislach.geometry)
           : DATA.overlays.svislach.coordinates.map(([lng, lat]) => [lat, lng]);
         L.polyline(svislachLatLngs, {
-          pane: 'overlaysPane',
+          renderer: sharedCanvas,
           color: DATA.overlays.svislach.color,
           weight: 4.5,
           opacity: 0.65,
@@ -1952,7 +2189,7 @@
         DATA.overlays.metroLines.forEach((line) => {
           const pts = line.stations.map((s) => s.coords);
           L.polyline(pts, {
-            pane: 'overlaysPane',
+            renderer: sharedCanvas,
             color: line.color,
             weight: 3,
             opacity: 0.72,
@@ -1961,7 +2198,7 @@
 
           line.stations.forEach((st) => {
             const marker = L.circleMarker(st.coords, {
-              pane: 'overlaysPane',
+              renderer: sharedCanvas,
               radius: 3.5,
               color: '#ffffff',
               weight: 1.5,
@@ -1987,7 +2224,7 @@
           const seenWaterLabels = new Set();
           DATA.overlays.waterbodies.polygons.forEach((wp) => {
             L.polygon(geoCoordsToLatLngs(wp.geometry), {
-              pane: 'overlaysPane',
+              renderer: sharedCanvas,
               color: '#0284c7',
               weight: 1,
               fillColor: '#38bdf8',
@@ -1998,13 +2235,9 @@
             if (wp.name && wp.name !== 'Водоём' && !seenWaterLabels.has(wp.name)) {
               seenWaterLabels.add(wp.name);
               const center = getPolygonCenterLatLng(wp.geometry);
-              const wIcon = L.divIcon({
-                className: 'minsk-water-icon',
-                html: '<div class="w-5 h-5 rounded-full bg-sky-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[10px] leading-none">💧</div>',
-                iconSize: [20, 20],
-                iconAnchor: [10, 10]
+              const wm = createCanvasIconMarker(center, 'water', {
+                size: 20, shape: 'round', bg: 'rgba(14, 165, 233, 0.94)', border: '#ffffff', text: '💧', fontSize: 10
               });
-              const wm = L.marker(center, { pane: 'highlightPane', icon: wIcon });
               registerLabeledOverlayMarker(wm, wp.name, 11.5, 'waterbodies', 78, {
                 title: wp.name,
                 catLabel: 'Водоём',
@@ -2018,7 +2251,7 @@
           });
           if (DATA.overlays.waterbodies.canals) {
             L.polyline(geoCoordsToLatLngs(DATA.overlays.waterbodies.canals), {
-              pane: 'overlaysPane',
+              renderer: sharedCanvas,
               color: '#0ea5e9',
               weight: 2.5,
               opacity: 0.7,
@@ -2030,7 +2263,7 @@
         // Railways
         if (DATA.overlays.railways) {
           L.polyline(geoCoordsToLatLngs(DATA.overlays.railways.geometry), {
-            pane: 'overlaysPane',
+            renderer: sharedCanvas,
             color: '#475569',
             weight: 2.2,
             opacity: 0.72,
@@ -2047,7 +2280,7 @@
             const targetGroup = overlayGroups[targetGroupKey];
 
             L.polygon(geoCoordsToLatLngs(pk.geometry), {
-              pane: 'overlaysPane',
+              renderer: sharedCanvas,
               color: isMajor ? '#16a34a' : '#0d9488',
               weight: 1,
               fillColor: isMajor ? '#22c55e' : '#14b8a6',
@@ -2056,15 +2289,13 @@
             }).addTo(targetGroup);
 
             const center = getPolygonCenterLatLng(pk.geometry);
-            const pIcon = L.divIcon({
-              className: 'minsk-park-icon',
-              html: isMajor
-                ? '<div class="w-5 h-5 rounded-full bg-emerald-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[10px] leading-none">🌿</div>'
-                : '<div class="w-4 h-4 rounded-full bg-teal-500/90 text-white border border-white/80 shadow-sm flex items-center justify-center text-[9px] leading-none">🌱</div>',
-              iconSize: isMajor ? [20, 20] : [16, 16],
-              iconAnchor: isMajor ? [10, 10] : [8, 8]
-            });
-            const pm = L.marker(center, { pane: 'highlightPane', icon: pIcon });
+            const pm = createCanvasIconMarker(
+              center,
+              isMajor ? 'park_major' : 'park_small',
+              isMajor
+                ? { size: 20, shape: 'round', bg: 'rgba(16, 185, 129, 0.95)', border: '#ffffff', text: '🌿', fontSize: 10 }
+                : { size: 16, shape: 'round', bg: 'rgba(20, 184, 166, 0.95)', border: '#ffffff', text: '🌱', fontSize: 8.5 }
+            );
             const parkMinZoom = isMajor ? 11.5 : 13;
             const parkPrio = isMajor ? 82 : 42;
             registerLabeledOverlayMarker(pm, pk.name, parkMinZoom, targetGroupKey, parkPrio, {
@@ -2092,13 +2323,10 @@
         };
         if (DATA.overlays.landmarks) {
           DATA.overlays.landmarks.items.forEach((lm) => {
-            const icon = L.divIcon({
-              className: 'minsk-poi-icon',
-              html: `<div class="w-6 h-6 rounded-full bg-white/95 dark:bg-slate-900/95 border border-indigo-400/70 shadow-sm flex items-center justify-center text-[12px] leading-none">${kindEmoji[lm.kind] || '📍'}</div>`,
-              iconSize: [24, 24],
-              iconAnchor: [12, 12]
+            const lmEmoji = kindEmoji[lm.kind] || '📍';
+            const m = createCanvasIconMarker(lm.coords, `lm_${lm.kind || 'poi'}`, {
+              size: 24, shape: 'round', bg: 'rgba(255, 255, 255, 0.96)', border: '#6366f1', text: lmEmoji, fontSize: 12
             });
-            const m = L.marker(lm.coords, { pane: 'highlightPane', icon });
             registerLabeledOverlayMarker(m, lm.name, 12, 'landmarks', 70, {
               title: lm.name,
               catLabel: 'Знаковое место',
@@ -2114,13 +2342,9 @@
         // Shopping Malls (ТЦ) — no duplicate "ТЦ ТЦ" prefix!
         if (DATA.overlays.malls) {
           DATA.overlays.malls.items.forEach((ml) => {
-            const icon = L.divIcon({
-              className: 'minsk-mall-icon',
-              html: `<div class="w-6 h-6 rounded-lg bg-pink-500/95 text-white border border-white/80 shadow-sm flex items-center justify-center text-[11px] leading-none">🛍️</div>`,
-              iconSize: [24, 24],
-              iconAnchor: [12, 12]
+            const m = createCanvasIconMarker(ml.coords, 'mall', {
+              size: 23, shape: 'rect', radius: 6, bg: 'rgba(236, 72, 153, 0.95)', border: '#ffffff', text: '🛍️', fontSize: 11
             });
-            const m = L.marker(ml.coords, { pane: 'highlightPane', icon });
             const mallLabel = /^ТЦ/i.test(ml.name) ? ml.name : `ТЦ ${ml.name}`;
             registerLabeledOverlayMarker(m, mallLabel, 13, 'malls', 38, {
               title: mallLabel,
@@ -2135,6 +2359,36 @@
           });
         }
 
+        // Hospitals & Polyclinics (Больницы и поликлиники)
+        if (DATA.overlays.hospitals) {
+          DATA.overlays.hospitals.items.forEach((hp) => {
+            const isHospital = hp.kind === 'hospital';
+            const m = createCanvasIconMarker(
+              hp.coords,
+              isHospital ? 'hospital' : 'clinic',
+              isHospital
+                ? { size: 23, shape: 'rect', radius: 6, bg: 'rgba(220, 38, 38, 0.96)', border: '#ffffff', text: '🏥', fontSize: 11 }
+                : { size: 19, shape: 'rect', radius: 5, bg: 'rgba(255, 255, 255, 0.96)', border: '#f43f5e', fg: '#e11d48', text: '+', fontSize: 14, fontWeight: '900', offsetY: 0.5 }
+            );
+            registerLabeledOverlayMarker(
+              m,
+              hp.name,
+              isHospital ? 12.5 : 13.5,
+              'hospitals',
+              isHospital ? 44 : 34,
+              {
+                title: hp.name,
+                catLabel: isHospital ? 'Больница / РНПЦ' : 'Поликлиника',
+                addr: hp.addr || 'г. Минск',
+                desc: hp.desc || (isHospital ? 'Медицинский стационар Минска.' : 'Городская поликлиника Минска.'),
+                photo: hp.photo || '',
+                emoji: isHospital ? '🏥' : '➕'
+              }
+            );
+            m.addTo(isHospital ? overlayGroups.hospitals : clinicsZoomGroup);
+          });
+        }
+
         // Exit Highway Directions outside MKAD
         if (DATA.overlays.exits) {
           DATA.overlays.exits.items.forEach((ex) => {
@@ -2144,7 +2398,7 @@
               iconSize: [110, 20],
               iconAnchor: [55, 10]
             });
-            L.marker(ex.coords, { pane: 'overlaysPane', icon, interactive: false }).addTo(overlayGroups.exits);
+            L.marker(ex.coords, { icon, interactive: false }).addTo(overlayGroups.exits);
           });
         }
       }
@@ -2159,6 +2413,7 @@
         ['smallParks', 'showSmallParks', 'toggle-small-parks'],
         ['landmarks', 'showLandmarks', 'toggle-landmarks'],
         ['malls', 'showMalls', 'toggle-malls'],
+        ['hospitals', 'showHospitals', 'toggle-hospitals'],
         ['exits', 'showExits', 'toggle-exits']
       ];
 
@@ -2169,6 +2424,8 @@
           const el = document.getElementById(inputId);
           if (el) el.checked = Boolean(state.prefs[prefKey]);
         });
+        syncZoomScopedOverlays();
+        enforceCanvasDrawOrder();
         scheduleOverlayLabelsUpdate();
       }
 
@@ -2349,15 +2606,40 @@
         }
       }
 
+      function enforceCanvasDrawOrder() {
+        // Maintain clean z-order on single sharedCanvas:
+        // districts -> microdistricts -> overlay geometries -> streets -> interactive overlay markers
+        const bringGroup = (g, interactiveOnly) => {
+          if (!g || !map.hasLayer(g)) return;
+          g.eachLayer((l) => {
+            if (interactiveOnly === undefined || Boolean(l.options && l.options.interactive) === interactiveOnly) {
+              if (typeof l.bringToFront === 'function') l.bringToFront();
+            }
+          });
+        };
+        ['parks', 'smallParks', 'waterbodies', 'svislach', 'mkad', 'railways', 'metro'].forEach((k) => {
+          bringGroup(overlayGroups[k], false);
+        });
+        layerRegistry.forEach((entry) => {
+          if (entry.obj.category === 'streets') {
+            if (entry.casingLayer) entry.casingLayer.bringToFront();
+            if (entry.visualLayer) entry.visualLayer.bringToFront();
+            if (entry.endMarkers) entry.endMarkers.forEach((c) => c.bringToFront());
+            if (entry.hitLayer) entry.hitLayer.bringToFront();
+          }
+        });
+        ['metro', 'waterbodies', 'parks', 'smallParks', 'landmarks', 'malls', 'hospitals'].forEach((k) => {
+          bringGroup(overlayGroups[k], true);
+        });
+        bringGroup(clinicsZoomGroup, true);
+      }
+
       function renderObjectsOnMap(objects, { interactive = true, defaultStatus = 'default' } = {}) {
         clearObjectLayers();
-        objects.forEach((obj) => {
+        const catRank = { districts: 0, microdistricts: 1, streets: 2 };
+        const ordered = [...objects].sort((a, b) => (catRank[a.category] ?? 9) - (catRank[b.category] ?? 9));
+        ordered.forEach((obj) => {
           const isLine = obj.geometry.type === 'LineString' || obj.geometry.type === 'MultiLineString';
-          const pane = obj.category === 'districts'
-            ? 'districtsPane'
-            : obj.category === 'microdistricts'
-              ? 'microdistrictsPane'
-              : 'streetsPane';
 
           let visualLayer;
           let casingLayer = null;
@@ -2369,7 +2651,7 @@
           if (isLine) {
             // Crisp contrasting casing under street so overlapping/adjacent streets stay visually distinct
             casingLayer = L.polyline(latlngs, {
-              pane,
+              renderer: sharedCanvas,
               color: dark ? '#0f172a' : '#ffffff',
               weight: 6.5,
               opacity: defaultStatus === 'muted' ? 0.25 : 0.9,
@@ -2378,7 +2660,7 @@
               interactive: false
             }).addTo(activeObjectsGroup);
 
-            visualLayer = L.polyline(latlngs, Object.assign({ pane, interactive: false }, getObjectStyle(obj, defaultStatus)));
+            visualLayer = L.polyline(latlngs, Object.assign({ renderer: sharedCanvas, interactive: false }, getObjectStyle(obj, defaultStatus)));
             visualLayer.addTo(activeObjectsGroup);
 
             // Visible boundary nodes showing exactly where each street starts and ends
@@ -2387,7 +2669,7 @@
               const sColor = getStreetColor(obj.id, dark);
               endpoints.forEach((pt) => {
                 const cap = L.circleMarker(pt, {
-                  pane,
+                  renderer: sharedCanvas,
                   radius: 4.5,
                   color: dark ? '#0f172a' : '#ffffff',
                   weight: 2,
@@ -2401,7 +2683,7 @@
 
             // Wide 26px invisible hit target for easy touch & mouse clicking on streets
             hitLayer = L.polyline(latlngs, {
-              pane,
+              renderer: sharedCanvas,
               color: '#000000',
               weight: 26,
               opacity: 0,
@@ -2411,7 +2693,7 @@
             // Floating street label anchor positioned cleanly above/below the road line (never obscured by stroke)
             const midPt = getStreetMidpointLatLng(obj.geometry);
             const anchor = L.circleMarker(midPt, {
-              pane: 'streetLabelsPane',
+              renderer: sharedCanvas,
               radius: 0,
               opacity: 0,
               fillOpacity: 0,
@@ -2427,7 +2709,7 @@
               lastDir: null
             });
           } else {
-            visualLayer = L.polygon(latlngs, Object.assign({ pane, interactive }, getObjectStyle(obj, defaultStatus)));
+            visualLayer = L.polygon(latlngs, Object.assign({ renderer: sharedCanvas, interactive }, getObjectStyle(obj, defaultStatus)));
             visualLayer.addTo(activeObjectsGroup);
           }
 
@@ -2453,6 +2735,7 @@
             });
           }
         });
+        enforceCanvasDrawOrder();
         scheduleOverlayLabelsUpdate();
       }
 
@@ -2490,6 +2773,7 @@
           if (entry.casingLayer) entry.casingLayer.bringToFront();
           entry.visualLayer.bringToFront();
           if (entry.endMarkers) entry.endMarkers.forEach((c) => c.bringToFront());
+          if (entry.hitLayer) entry.hitLayer.bringToFront();
         }
       }
 
@@ -2621,7 +2905,6 @@
       function getSelectedObjectsPool() {
         return DATA.objects.filter((o) => {
           if (!state.selectedCategories.includes(o.category)) return false;
-          if (o.category === 'streets' && o.tier && !state.selectedStreetTiers.includes(o.tier)) return false;
           if (o.category === 'streets' && o.tier && !state.selectedStreetTiers.includes(o.tier)) return false;
           return true;
         });
@@ -2793,11 +3076,24 @@
         state.screen = 'menu';
         state.menuCollapsed = false;
         applyMenuCollapsedUI();
+        const menuCardEl = document.getElementById('menu-card');
+        if (menuCardEl) {
+          menuCardEl.style.transition = '';
+          menuCardEl.style.transform = '';
+          menuCardEl.style.opacity = '';
+          menuCardEl.style.willChange = '';
+        }
         document.getElementById('menu-screen').classList.remove('hidden');
         document.getElementById('hud-center').classList.add('hidden');
         document.getElementById('hud-stats').classList.add('hidden');
         document.getElementById('hud-stats').classList.remove('flex');
+        document.getElementById('btn-back-menu').classList.add('hidden');
+        document.getElementById('btn-back-menu').classList.remove('flex');
+        document.getElementById('btn-home').classList.remove('hidden', 'sm:flex');
+        document.getElementById('btn-home').classList.add('flex');
+        document.getElementById('atlas-mode-bar').classList.add('hidden');
         document.getElementById('atlas-panel').classList.add('hidden');
+        syncMenuPeekBar();
         document.getElementById('btn-atlas-drawer').classList.add('hidden');
         document.getElementById('btn-atlas-drawer').classList.remove('flex');
         document.getElementById('btn-atlas-heatmap-top').classList.add('hidden');
@@ -2845,6 +3141,11 @@
 
         document.getElementById('mode-subtitle').textContent = 'Атлас';
         document.getElementById('atlas-search').value = '';
+        document.getElementById('btn-back-menu').classList.remove('hidden');
+        document.getElementById('btn-back-menu').classList.add('flex');
+        document.getElementById('btn-home').classList.add('hidden', 'sm:flex');
+        document.getElementById('btn-home').classList.remove('flex');
+        document.getElementById('atlas-mode-bar').classList.remove('hidden');
         document.getElementById('btn-atlas-drawer').classList.remove('hidden');
         document.getElementById('btn-atlas-drawer').classList.add('flex');
         document.getElementById('btn-atlas-heatmap-top').classList.remove('hidden');
@@ -2864,6 +3165,7 @@
         renderAtlasList();
         updateAtlasHeatmapUI();
         updateOverlayLabels();
+        syncMenuPeekBar();
         resetCamera();
       }
 
@@ -2926,28 +3228,131 @@
         });
       }
 
+      function getCurrentAtlasMode() {
+        if (state.selectedCategories.length === 1) return state.selectedCategories[0];
+        return 'all';
+      }
+
+      function setAtlasMode(mode) {
+        if (mode === 'all') {
+          state.selectedCategories = ['districts', 'microdistricts', 'streets'];
+          state.selectedStreetTiers = [1, 2, 3];
+        } else {
+          state.selectedCategories = [mode];
+          if (mode === 'streets' && (!state.selectedStreetTiers || !state.selectedStreetTiers.length)) {
+            state.selectedStreetTiers = [1, 2, 3];
+          }
+        }
+        state.atlasFilterCat = 'all';
+        state.atlasSelectedId = null;
+        document.getElementById('info-card').classList.add('hidden');
+        syncMenuPeekBar();
+        const objs = getSelectedObjectsPool();
+        renderObjectsOnMap(objs, { interactive: true, defaultStatus: 'default' });
+        renderAtlasPills();
+        renderAtlasList();
+        updateAtlasHeatmapUI();
+        scheduleOverlayLabelsUpdate();
+      }
+
+      function toggleAtlasStreetTier(tier) {
+        const idx = state.selectedStreetTiers.indexOf(tier);
+        if (idx >= 0) {
+          if (state.selectedStreetTiers.length === 1) {
+            showToast('Должен остаться хотя бы 1 уровень улиц', 'info');
+            return;
+          }
+          state.selectedStreetTiers.splice(idx, 1);
+        } else {
+          state.selectedStreetTiers.push(tier);
+          state.selectedStreetTiers.sort();
+        }
+        state.atlasSelectedId = null;
+        document.getElementById('info-card').classList.add('hidden');
+        syncMenuPeekBar();
+        const objs = getSelectedObjectsPool();
+        renderObjectsOnMap(objs, { interactive: true, defaultStatus: 'default' });
+        renderAtlasPills();
+        renderAtlasList();
+        updateAtlasHeatmapUI();
+        scheduleOverlayLabelsUpdate();
+      }
+
       function renderAtlasPills() {
+        const curMode = getCurrentAtlasMode();
+        // Sync top floating Atlas mode bar
+        document.querySelectorAll('.atlas-mode-btn').forEach((btn) => {
+          const active = btn.dataset.atlasMode === curMode;
+          btn.className = `atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
+          }`;
+        });
+
+        // Sync Atlas drawer category pills (all categories always switchable!)
         const wrap = document.getElementById('atlas-cat-pills');
         wrap.innerHTML = '';
-        const pills = [{ id: 'all', name: 'Все' }];
-        DATA.categories.forEach((c) => {
-          if (state.selectedCategories.includes(c.id)) pills.push({ id: c.id, name: c.shortName });
-        });
+        const pills = [
+          { id: 'districts', name: 'Районы' },
+          { id: 'microdistricts', name: 'Микрор-ны' },
+          { id: 'streets', name: 'Улицы' },
+          { id: 'all', name: 'Все' }
+        ];
         pills.forEach((p) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          const active = state.atlasFilterCat === p.id;
+          const active = curMode === p.id;
           btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 transition ${
             active ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
           }`;
           btn.textContent = p.name;
           btn.addEventListener('click', () => {
-            state.atlasFilterCat = p.id;
-            renderAtlasPills();
-            renderAtlasList();
+            playTone('click');
+            setAtlasMode(p.id);
           });
           wrap.appendChild(btn);
         });
+
+        // Sync Street Tiers bar (floating top bar + drawer) when Streets mode is active
+        const showTiers = curMode === 'streets';
+        const floatingTiers = document.getElementById('atlas-street-tiers-bar');
+        if (floatingTiers) {
+          floatingTiers.classList.toggle('hidden', !showTiers);
+          floatingTiers.querySelectorAll('.atlas-tier-btn').forEach((btn) => {
+            const t = Number(btn.dataset.atlasTier);
+            const active = state.selectedStreetTiers.includes(t);
+            btn.className = `atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition ${
+              active
+                ? 'bg-amber-500 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
+            }`;
+          });
+        }
+        const drawerTiers = document.getElementById('atlas-drawer-tiers');
+        if (drawerTiers) {
+          drawerTiers.classList.toggle('hidden', !showTiers);
+          if (showTiers) {
+            drawerTiers.innerHTML = '';
+            STREET_TIER_META.forEach((m) => {
+              const active = state.selectedStreetTiers.includes(m.tier);
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = `flex-1 px-2 py-1 rounded-lg text-[10px] font-bold transition ${
+                active
+                  ? 'bg-amber-500 text-white shadow-sm'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }`;
+              b.textContent = m.short;
+              b.title = `${m.short} — ${m.name}`;
+              b.addEventListener('click', () => {
+                playTone('click');
+                toggleAtlasStreetTier(m.tier);
+              });
+              drawerTiers.appendChild(b);
+            });
+          }
+        }
       }
 
       function renderAtlasList() {
@@ -3056,6 +3461,7 @@
         document.getElementById('btn-next-after-miss').classList.toggle('hidden', !isAfterMiss);
         document.getElementById('btn-close-info').classList.toggle('hidden', isAfterMiss);
         document.getElementById('info-card').classList.remove('hidden');
+        syncMenuPeekBar();
       }
 
       // =======================================================================
@@ -3101,11 +3507,17 @@
         document.getElementById('mode-subtitle').textContent = isMistakesRun
           ? 'Работа над ошибками'
           : (playMode === 'find' ? 'Найди на карте' : 'Угадай объект');
+        document.getElementById('btn-back-menu').classList.remove('hidden');
+        document.getElementById('btn-back-menu').classList.add('flex');
+        document.getElementById('btn-home').classList.add('hidden', 'sm:flex');
+        document.getElementById('btn-home').classList.remove('flex');
+        document.getElementById('atlas-mode-bar').classList.add('hidden');
         document.getElementById('hud-center').classList.remove('hidden');
         document.getElementById('hud-stats').classList.remove('hidden');
         document.getElementById('hud-stats').classList.add('flex');
         document.getElementById('info-card').classList.add('hidden');
         document.getElementById('atlas-panel').classList.add('hidden');
+        syncMenuPeekBar();
         document.getElementById('btn-atlas-drawer').classList.add('hidden');
         document.getElementById('btn-atlas-drawer').classList.remove('flex');
         document.getElementById('btn-atlas-heatmap-top').classList.add('hidden');
@@ -3144,21 +3556,90 @@
         loadCurrentQuestion();
       }
 
+      function triggerHaptic(kind) {
+        if (!state.prefs.haptics || !navigator.vibrate) return;
+        try {
+          if (kind === 'good') navigator.vibrate(14);
+          else if (kind === 'bad') navigator.vibrate([28, 36, 28]);
+          else if (kind === 'win') navigator.vibrate([18, 35, 28]);
+        } catch (e) { /* ignore */ }
+      }
+
+      function spawnMapRipple(objId, color) {
+        const ll = getObjectCenterLatLng(objId);
+        if (!ll) return;
+        const ring = L.circleMarker(ll, {
+          renderer: sharedCanvas,
+          radius: 6,
+          color: color || '#10b981',
+          weight: 3,
+          opacity: 0.9,
+          fill: false,
+          interactive: false
+        }).addTo(map);
+        const start = performance.now();
+        const duration = 420;
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          ring.setRadius(6 + ease * 40);
+          ring.setStyle({ opacity: 0.9 * (1 - t), weight: 3 * (1 - 0.5 * t) });
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            map.removeLayer(ring);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function flashPromptCorrect() {
+        const card = document.getElementById('prompt-card');
+        if (!card) return;
+        card.classList.remove('animate-correct-flash');
+        void card.offsetWidth;
+        card.classList.add('animate-correct-flash');
+      }
+
+      function animateNumber(el, from, to, duration, fmt) {
+        if (!el) return;
+        const start = performance.now();
+        function tick(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const val = Math.round(from + (to - from) * ease);
+          el.textContent = fmt ? fmt(val) : String(val);
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      let prevHudLives = 3;
+      let prevHudStreak = 0;
       function updateHudStats() {
         const livesEl = document.getElementById('hud-lives');
         if (state.useLives) {
           livesEl.classList.remove('hidden');
           livesEl.innerHTML = '';
+          const lostIdx = state.lives < prevHudLives ? state.lives : -1;
           for (let i = 0; i < 3; i++) {
             const span = document.createElement('span');
             span.textContent = i < state.lives ? '❤️' : '🖤';
-            span.className = 'text-[11px] sm:text-xs';
+            span.className = 'text-[11px] sm:text-xs' + (i === lostIdx ? ' animate-heart-break' : '');
             livesEl.appendChild(span);
           }
         } else {
           livesEl.classList.add('hidden');
         }
-        document.getElementById('hud-streak-val').textContent = String(state.streak);
+        prevHudLives = state.lives;
+        const streakEl = document.getElementById('hud-streak-val');
+        streakEl.textContent = String(state.streak);
+        if (state.streak > prevHudStreak && state.streak > 0) {
+          streakEl.classList.remove('animate-streak-bump');
+          void streakEl.offsetWidth;
+          streakEl.classList.add('animate-streak-bump');
+        }
+        prevHudStreak = state.streak;
       }
 
       function loadCurrentQuestion() {
@@ -3173,6 +3654,11 @@
         state.locked = false;
 
         document.getElementById('hud-progress').textContent = `${state.currentIndex + 1} / ${state.queue.length}`;
+        const pBar = document.getElementById('hud-progress-bar');
+        if (pBar) {
+          const pct = state.queue.length ? Math.round((state.currentIndex / state.queue.length) * 100) : 0;
+          pBar.style.width = `${pct}%`;
+        }
         document.getElementById('hud-category-label').textContent = getCategoryName(current.category);
         document.getElementById('hud-attempt-badge').classList.add('hidden');
         document.getElementById('hud-hint-text').classList.add('hidden');
@@ -3184,7 +3670,11 @@
         });
 
         if (state.activePlayMode === 'find') {
-          document.getElementById('hud-question-text').textContent = current.name;
+          const qEl = document.getElementById('hud-question-text');
+          qEl.textContent = current.name;
+          qEl.classList.remove('animate-question-in');
+          void qEl.offsetWidth;
+          qEl.classList.add('animate-question-in');
           if (state.progress.totalAnswered === 0 && state.currentIndex === 0) {
             const hintEl = document.getElementById('hud-hint-text');
             if (hintEl) {
@@ -3397,6 +3887,9 @@
           const hadPriorMiss = state.attemptsOnCurrent > 0;
           const earnedXp = recordAnswer(current.id, true, { hadPriorMiss });
           playTone('correct', state.streak);
+          triggerHaptic('good');
+          flashPromptCorrect();
+          spawnMapRipple(current.id, '#10b981');
           const praise = hadPriorMiss ? 'Найдено со 2-й попытки:' : PRAISE_WORDS[state.correctCount % PRAISE_WORDS.length];
           const comboTag = !hadPriorMiss && state.streak >= 3 ? ` • ×${state.streak} 🔥` : '';
           spawnFloatingBadge(current.id, `+${earnedXp} XP${comboTag}`, hadPriorMiss ? 'warm' : 'good');
@@ -3408,6 +3901,8 @@
           }, 950);
         } else {
           playTone('wrong');
+          triggerHaptic('bad');
+          state.locked = true;
           state.attemptsOnCurrent += 1;
           state.sessionMistakeClicks += 1;
           state.streak = 0;
@@ -3424,39 +3919,15 @@
           if (state.useLives) {
             state.lives = Math.max(0, state.lives - 1);
           }
+          recordAnswer(current.id, false);
           updateHudStats();
-
-          if (state.attemptsOnCurrent >= 2 || (state.useLives && state.lives <= 0)) {
-            state.locked = true;
-            recordAnswer(current.id, false);
-            setObjectStatus(current.id, 'correct');
-            flyToObject(current.id, 190);
-            showToast(`Это был: ${clickedObj ? clickedObj.name : 'другой объект'}`, 'error');
-            showInfoCard(current.id, { isAfterMiss: true });
-          } else {
-            document.getElementById('hud-attempt-badge').classList.remove('hidden');
-            const cLL = getObjectCenterLatLng(clickedId);
-            const tLL = getObjectCenterLatLng(current.id);
-            let distMsg = '';
-            if (cLL && tLL) {
-              const d = haversineKmAndDir(cLL, tLL);
-              const kmTxt = d.km < 1 ? `${Math.round(d.km * 1000)} м` : `${d.km.toFixed(1)} км`;
-              const tempIcon = d.km < 2.2 ? '🔥 Рядом!' : d.km < 4.5 ? '🧭 Теплее:' : '❄️ Далеко:';
-              distMsg = `${tempIcon} ${kmTxt} ${d.dir}`;
-              spawnFloatingBadge(clickedId, distMsg, d.km < 2.2 ? 'warm' : 'bad');
-              const hintEl = document.getElementById('hud-hint-text');
-              if (hintEl) {
-                hintEl.textContent = distMsg;
-                hintEl.classList.remove('hidden');
-              }
-            }
-            showToast(`Это ${clickedObj ? clickedObj.name : 'другой объект'}${distMsg ? ' • ' + distMsg : ''}`, 'error');
-            setTimeout(() => {
-              if (!state.locked && layerRegistry.has(clickedId)) {
-                setObjectStatus(clickedId, 'default');
-              }
-            }, 900);
-          }
+          setObjectStatus(current.id, 'correct');
+          flyToObject(current.id, 190);
+          spawnMapRipple(clickedId, '#ef4444');
+          spawnMapRipple(current.id, '#10b981');
+          spawnFloatingBadge(current.id, `✓ ${current.name}`, 'good');
+          showToast(`Вы нажали: ${clickedObj ? clickedObj.name : 'другой объект'}`, 'error');
+          showInfoCard(current.id, { isAfterMiss: true });
         }
       }
 
@@ -3558,6 +4029,9 @@
         const fbText = document.getElementById('guess-feedback-text');
         if (isCorrect) {
           playTone('correct', state.streak);
+          triggerHaptic('good');
+          flashPromptCorrect();
+          spawnMapRipple(current.id, '#10b981');
           setObjectStatus(current.id, 'correct');
           const comboTag = state.streak >= 3 ? ` • ×${state.streak} 🔥` : '';
           spawnFloatingBadge(current.id, `+${guessEarnedXp} XP${comboTag}`, 'good');
@@ -3569,6 +4043,8 @@
           }, 1400);
         } else {
           playTone('wrong');
+          triggerHaptic('bad');
+          spawnMapRipple(current.id, '#ef4444');
           setObjectStatus(current.id, 'wrong');
           fb.className = 'mt-2 p-2.5 rounded-xl text-xs flex items-center justify-between gap-2 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800';
           fbText.innerHTML = `<strong>Ответ: ${current.name}.</strong> ${current.fact}`;
@@ -3667,7 +4143,7 @@
         const rankInfo = getRankInfo(getPlayerXp());
         const xpEl = document.getElementById('sum-xp-earned');
         const rkEl = document.getElementById('sum-rank-label');
-        if (xpEl) xpEl.textContent = `+${state.sessionXp} XP`;
+        if (xpEl) animateNumber(xpEl, 0, state.sessionXp, 550, (v) => `+${v} XP`);
         if (rkEl) rkEl.textContent = `${rankInfo.cur.emoji} ${rankInfo.cur.title}`;
 
         document.getElementById('summary-title').textContent = outOfLives
@@ -3682,7 +4158,8 @@
           launchConfettiBurst();
         }
 
-        document.getElementById('sum-accuracy').textContent = `${acc}%`;
+        animateNumber(document.getElementById('sum-accuracy'), 0, acc, 550, (v) => `${v}%`);
+        if (!outOfLives && acc >= 70) triggerHaptic('win');
         document.getElementById('sum-score').textContent = `${cleanCorrect}/${total}`;
         document.getElementById('sum-streak').textContent = String(state.sessionBestStreak);
 
@@ -3777,16 +4254,56 @@
         playTone('click');
         openMenu();
       });
+      document.getElementById('btn-back-menu').addEventListener('click', () => {
+        playTone('click');
+        openMenu();
+      });
+      document.querySelectorAll('.atlas-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          setAtlasMode(btn.dataset.atlasMode);
+        });
+      });
+      document.querySelectorAll('.atlas-tier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          toggleAtlasStreetTier(Number(btn.dataset.atlasTier));
+        });
+      });
+
+      let _loweringMenuToAtlas = false;
+      function lowerMenuToAtlas(animateOut = false) {
+        if (state.screen !== 'menu' || _loweringMenuToAtlas) return;
+        const card = document.getElementById('menu-card');
+        const finish = () => {
+          _loweringMenuToAtlas = false;
+          if (card) {
+            card.style.transition = '';
+            card.style.transform = '';
+            card.style.opacity = '';
+            card.style.willChange = '';
+          }
+          startAtlasMode();
+        };
+        if (animateOut && card) {
+          _loweringMenuToAtlas = true;
+          card.style.willChange = 'transform, opacity';
+          card.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out';
+          card.style.transform = 'translate3d(0, 100%, 0)';
+          card.style.opacity = '0';
+          setTimeout(finish, 195);
+        } else {
+          finish();
+        }
+      }
 
       document.getElementById('btn-collapse-menu').addEventListener('click', () => {
         playTone('click');
-        state.menuCollapsed = !state.menuCollapsed;
-        applyMenuCollapsedUI();
+        lowerMenuToAtlas(true);
       });
       document.getElementById('btn-toggle-menu-sheet').addEventListener('click', () => {
         playTone('click');
-        state.menuCollapsed = !state.menuCollapsed;
-        applyMenuCollapsedUI();
+        lowerMenuToAtlas(true);
       });
 
       // Unified Settings Popover + 3-Way Theme Switcher
@@ -3845,6 +4362,132 @@
             : 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-500 dark:text-slate-300';
         }
         lucide.createIcons();
+      }
+
+      function syncHapticsUI() {
+        const pill = document.getElementById('haptics-status-pill');
+        if (pill) {
+          pill.textContent = state.prefs.haptics ? 'ВКЛ' : 'ВЫКЛ';
+          pill.className = state.prefs.haptics
+            ? 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+            : 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-500 dark:text-slate-300';
+        }
+      }
+
+      const btnHaptics = document.getElementById('btn-haptics');
+      if (btnHaptics) {
+        btnHaptics.addEventListener('click', () => {
+          playTone('click');
+          state.prefs.haptics = !state.prefs.haptics;
+          state.progress.haptics = state.prefs.haptics;
+          saveProgress();
+          syncHapticsUI();
+          if (state.prefs.haptics) triggerHaptic('good');
+        });
+      }
+
+      function attachSwipeDownToDismiss(handleEl, targetElOrCb, maybeCb, options) {
+        if (!handleEl) return;
+        const target = typeof targetElOrCb === 'function' ? handleEl : (targetElOrCb || handleEl);
+        const onDismiss = typeof targetElOrCb === 'function' ? targetElOrCb : maybeCb;
+        const opts = (typeof targetElOrCb === 'function' ? maybeCb : options) || {};
+        const scrollGuardEl = opts.scrollGuardEl || null;
+        if (typeof onDismiss !== 'function') return;
+
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let deltaY = 0;
+        let tracking = false;
+        let dragging = false;
+        let lockedOut = false;
+
+        function clearStyles() {
+          target.style.transition = '';
+          target.style.transform = '';
+          target.style.opacity = '';
+          target.style.willChange = '';
+        }
+
+        function snapBack() {
+          target.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out';
+          target.style.transform = 'translate3d(0, 0, 0)';
+          target.style.opacity = '';
+          setTimeout(clearStyles, 225);
+        }
+
+        handleEl.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          if (scrollGuardEl && scrollGuardEl.contains(e.target) && scrollGuardEl.scrollTop > 2) return;
+          if (!scrollGuardEl && handleEl.scrollTop && handleEl.scrollTop > 4) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          startTime = Date.now();
+          deltaY = 0;
+          tracking = true;
+          dragging = false;
+          lockedOut = false;
+        }, { passive: true });
+
+        handleEl.addEventListener('touchmove', (e) => {
+          if (!tracking || lockedOut || !e.touches || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+
+          if (!dragging) {
+            if ((Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) || dy < -6) {
+              lockedOut = true;
+              tracking = false;
+              return;
+            }
+            if (dy > 6 && Math.abs(dy) > Math.abs(dx)) {
+              if (scrollGuardEl && scrollGuardEl.contains(e.target) && scrollGuardEl.scrollTop > 2) {
+                lockedOut = true;
+                tracking = false;
+                return;
+              }
+              dragging = true;
+              target.style.transition = 'none';
+              target.style.willChange = 'transform, opacity';
+            }
+          }
+
+          if (dragging) {
+            if (e.cancelable) e.preventDefault();
+            deltaY = Math.max(0, dy);
+            target.style.transform = `translate3d(0, ${deltaY}px, 0)`;
+            target.style.opacity = String(Math.max(0.55, 1 - deltaY / 420));
+          }
+        }, { passive: false });
+
+        handleEl.addEventListener('touchend', () => {
+          if (!tracking) return;
+          tracking = false;
+          if (!dragging) return;
+          dragging = false;
+          const elapsed = Math.max(1, Date.now() - startTime);
+          const velocity = deltaY / elapsed;
+          if (deltaY >= 55 || (velocity >= 0.45 && deltaY >= 24)) {
+            target.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out';
+            target.style.transform = 'translate3d(0, 100%, 0)';
+            target.style.opacity = '0';
+            setTimeout(() => {
+              clearStyles();
+              onDismiss();
+            }, 195);
+          } else {
+            snapBack();
+          }
+        });
+
+        handleEl.addEventListener('touchcancel', () => {
+          if (!tracking && !dragging) return;
+          tracking = false;
+          if (dragging) {
+            dragging = false;
+            snapBack();
+          }
+        });
       }
 
       // Collapsible Round Options Accordion
@@ -4140,9 +4783,11 @@
       document.getElementById('btn-atlas-drawer').addEventListener('click', () => {
         playTone('click');
         document.getElementById('atlas-panel').classList.toggle('hidden');
+        syncMenuPeekBar();
       });
       document.getElementById('btn-close-atlas-panel').addEventListener('click', () => {
         document.getElementById('atlas-panel').classList.add('hidden');
+        syncMenuPeekBar();
       });
       document.getElementById('btn-atlas-heatmap').addEventListener('click', toggleAtlasHeatmap);
       document.getElementById('btn-atlas-heatmap-top').addEventListener('click', toggleAtlasHeatmap);
@@ -4150,6 +4795,7 @@
       map.on('click', hideOverlayInfoCard);
       document.getElementById('btn-close-info').addEventListener('click', () => {
         document.getElementById('info-card').classList.add('hidden');
+        syncMenuPeekBar();
         if (state.screen === 'atlas' && state.atlasSelectedId) {
           setObjectStatus(state.atlasSelectedId, 'default');
           state.atlasSelectedId = null;
@@ -4548,9 +5194,111 @@
       state.prefs.multicolorMap = state.progress.multicolorMap !== undefined ? Boolean(state.progress.multicolorMap) : true;
       assignRandomRegionColors(DATA.objects);
       applyTheme(state.progress.uiTheme || state.prefs.theme || 'light');
+      state.prefs.haptics = state.progress.haptics !== undefined ? Boolean(state.progress.haptics) : true;
       syncMapColorUI();
       syncOverlays();
       syncSoundUI();
+      syncHapticsUI();
+      attachSwipeDownToDismiss(document.getElementById('info-card'), () => {
+        if (state.screen === 'play' && state.activePlayMode === 'find' && state.locked) {
+          document.getElementById('btn-next-after-miss').click();
+        } else {
+          document.getElementById('btn-close-info').click();
+        }
+      });
+      attachSwipeDownToDismiss(document.getElementById('overlay-info-card'), hideOverlayInfoCard);
+      attachSwipeDownToDismiss(
+        document.getElementById('menu-card'),
+        document.getElementById('menu-card'),
+        () => {
+          playTone('click');
+          lowerMenuToAtlas(false);
+        },
+        { scrollGuardEl: document.getElementById('menu-body') }
+      );
+
+      (function wireMenuPeekSwipeUp() {
+        const peekBtn = document.getElementById('btn-menu-peek');
+        if (!peekBtn) return;
+        let startX = 0, startY = 0, startTime = 0, deltaY = 0;
+        let tracking = false, dragging = false, suppressClick = false;
+
+        function clearPeekStyles() {
+          peekBtn.style.transition = '';
+          peekBtn.style.transform = '';
+          peekBtn.style.willChange = '';
+        }
+
+        function snapPeekBack() {
+          peekBtn.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
+          peekBtn.style.transform = 'translate3d(0, 0, 0)';
+          setTimeout(clearPeekStyles, 205);
+        }
+
+        peekBtn.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          startTime = Date.now();
+          deltaY = 0;
+          tracking = true;
+          dragging = false;
+        }, { passive: true });
+
+        peekBtn.addEventListener('touchmove', (e) => {
+          if (!tracking || !e.touches || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (!dragging) {
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+              tracking = false;
+              return;
+            }
+            if (dy < -6 && Math.abs(dy) > Math.abs(dx)) {
+              dragging = true;
+              peekBtn.style.transition = 'none';
+              peekBtn.style.willChange = 'transform';
+            }
+          }
+          if (dragging) {
+            if (e.cancelable) e.preventDefault();
+            deltaY = Math.min(0, dy);
+            peekBtn.style.transform = `translate3d(0, ${Math.max(deltaY, -110)}px, 0)`;
+          }
+        }, { passive: false });
+
+        peekBtn.addEventListener('touchend', () => {
+          if (!tracking) return;
+          tracking = false;
+          if (!dragging) return;
+          dragging = false;
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 250);
+          const elapsed = Math.max(1, Date.now() - startTime);
+          const velocity = Math.abs(deltaY) / elapsed;
+          if (deltaY <= -28 || (velocity >= 0.35 && deltaY <= -14)) {
+            clearPeekStyles();
+            playTone('click');
+            openMenu();
+          } else {
+            snapPeekBack();
+          }
+        });
+
+        peekBtn.addEventListener('touchcancel', () => {
+          tracking = false;
+          if (dragging) {
+            dragging = false;
+            snapPeekBack();
+          }
+        });
+
+        peekBtn.addEventListener('click', () => {
+          if (suppressClick) return;
+          playTone('click');
+          openMenu();
+        });
+      })();
       lucide.createIcons();
       openMenu();
       if (state.progress.totalAnswered === 0 && !state.progress.seenOnboarding) {
