@@ -115,7 +115,7 @@
       80% { transform: translateX(4px); }
     }
     .animate-shake {
-      animation: shake 0.36s ease-in-out;
+      animation: shake 0.37s ease-in-out;
     }
     @keyframes uiPopIn {
       0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); }
@@ -147,6 +147,7 @@
     }
     #layers-popover:not(.hidden),
     #settings-popover:not(.hidden),
+    #basemap-popover:not(.hidden),
     #atlas-mode-bar:not(.hidden) > div,
     #summary-modal:not(.hidden) > div,
     #stats-modal:not(.hidden) > div {
@@ -166,11 +167,11 @@
     }
     .animate-heart-break {
       display: inline-block;
-      animation: heartBreak 0.36s ease-out;
+      animation: heartBreak 0.37s ease-out;
     }
     .animate-streak-bump {
       display: inline-block;
-      animation: streakBump 0.35s cubic-bezier(0.2, 0.85, 0.3, 1);
+      animation: streakBump 0.37s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
     .overlay-auto-label {
       background: rgba(255, 255, 255, 0.94) !important;
@@ -248,7 +249,7 @@
       position: fixed;
       z-index: 640;
       pointer-events: none;
-      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.37, 1) forwards;
       white-space: nowrap;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
@@ -259,7 +260,7 @@
     }
     .star-pop {
       display: inline-block;
-      animation: starPopIn 0.55s cubic-bezier(0.35, 1.56, 0.64, 1) both;
+      animation: starPopIn 0.55s cubic-bezier(0.37, 1.56, 0.64, 1) both;
     }
     @keyframes confettiFall {
       0%   { opacity: 1; transform: translate3d(0, -10px, 0) rotate(0deg); }
@@ -297,7 +298,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.35</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.37</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -434,10 +435,10 @@
             <span class="hidden sm:inline text-xs font-semibold">Настройки</span>
           </button>
 
-          <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[530]">
+          <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.35</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.37</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -513,6 +514,41 @@
                 <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-500"></i>
                 <span>Проверить обновление</span>
               </button>
+            </div>
+          </div>
+
+          <!-- Standalone Basemap Picker Button right below Settings -->
+          <div class="absolute right-0 top-full mt-2 z-[515]">
+            <button id="btn-basemap" type="button" title="Подложка карты"
+              class="glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-zinc-800 transition active:scale-95 flex items-center gap-1.5">
+              <i data-lucide="map" class="w-4 h-4 text-emerald-500"></i>
+              <span class="hidden sm:inline text-xs font-semibold">Подложка</span>
+            </button>
+
+            <div id="basemap-popover" class="hidden absolute right-0 mt-2 w-56 glass-panel shadow-glass-lg rounded-2xl p-3 text-xs space-y-2 z-[560]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Подложка карты</div>
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-zinc-900/90 border border-slate-200/70 dark:border-white/10">
+                <button type="button" data-basemap="canvas"
+                  class="basemap-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                  <span>🧭</span>
+                  <span>Холст</span>
+                </button>
+                <button type="button" data-basemap="streets"
+                  class="basemap-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                  <span>🗺️</span>
+                  <span>Дороги</span>
+                </button>
+                <button type="button" data-basemap="topo"
+                  class="basemap-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                  <span>🌿</span>
+                  <span>Топо</span>
+                </button>
+                <button type="button" data-basemap="satellite"
+                  class="basemap-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                  <span>🛰️</span>
+                  <span>Спутник</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1168,21 +1204,43 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.35"></script>
+  <script src="./minsk-data.js?v=0.37"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.35';
+      const APP_VERSION = '0.37';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
       const PREFS_KEY = 'minsk_studyge_prefs_v1';
 
-      // Keyless ArcGIS Canvas No-Labels Tiles (light & dark, zero text labels)
-      const TILE_URLS = {
-        light: 'https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-        dark: 'https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+      // Curated keyless Esri ArcGIS MapServer basemaps (work in Canvas & GitHub Pages without API keys)
+      const BASEMAPS = {
+        canvas: {
+          light: 'https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+          dark: 'https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+          maxZoom: 16,
+          attribution: '&copy; Esri'
+        },
+        streets: {
+          light: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+          dark: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+          maxZoom: 18,
+          attribution: '&copy; Esri, HERE, Garmin, OSM'
+        },
+        topo: {
+          light: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+          dark: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+          maxZoom: 18,
+          attribution: '&copy; Esri, HERE, Garmin, OSM'
+        },
+        satellite: {
+          light: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+          dark: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+          maxZoom: 18,
+          attribution: '&copy; Esri, Maxar'
+        }
       };
 
       const ACHIEVEMENTS = [
@@ -1554,7 +1612,7 @@
             g.gain.setValueAtTime(0.1, now + i * 0.08);
             g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
             o.start(now + i * 0.08);
-            o.stop(now + i * 0.08 + 0.35);
+            o.stop(now + i * 0.08 + 0.37);
           });
           return;
         } else {
@@ -1575,6 +1633,7 @@
         progress: loadProgress(),
         prefs: {
           theme: savedPrefs.theme || 'light',
+          basemap: 'canvas',
           sound: savedPrefs.sound !== undefined ? savedPrefs.sound : true,
           showMetro: savedPrefs.showMetro !== undefined ? savedPrefs.showMetro : true,
           showSvislach: savedPrefs.showSvislach !== undefined ? savedPrefs.showSvislach : true,
@@ -1670,24 +1729,54 @@
       // Single sharedCanvas on Leaflet default overlayPane guarantees 100% click-through across all layers
 
       let tileLayer = null;
+      function mountBasemapTileLayer() {
+        const key = BASEMAPS[state.prefs.basemap] ? state.prefs.basemap : 'canvas';
+        const cfg = BASEMAPS[key];
+        const mapIsDark = (state.prefs.theme === 'dark');
+        const url = mapIsDark ? cfg.dark : cfg.light;
+        if (tileLayer) map.removeLayer(tileLayer);
+        const opts = {
+          maxZoom: cfg.maxZoom || 18,
+          keepBuffer: 4,
+          updateWhenIdle: false,
+          updateWhenZooming: false,
+          attribution: cfg.attribution || ''
+        };
+        if (cfg.subdomains) opts.subdomains = cfg.subdomains;
+        tileLayer = L.tileLayer(url, opts).addTo(map);
+      }
+
+      function syncBasemapUI() {
+        const cur = BASEMAPS[state.prefs.basemap] ? state.prefs.basemap : 'canvas';
+        document.querySelectorAll('.basemap-choice-btn').forEach((btn) => {
+          const active = btn.dataset.basemap === cur;
+          btn.className = `basemap-choice-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
+          }`;
+        });
+      }
+
+      function applyBasemap(basemapKey) {
+        const key = BASEMAPS[basemapKey] ? basemapKey : 'canvas';
+        state.prefs.basemap = key;
+        state.progress.basemap = key;
+        saveProgress();
+        mountBasemapTileLayer();
+        syncBasemapUI();
+      }
+
       function applyTheme(theme) {
         const mode = (theme === 'dark' || theme === 'dark-ui' || theme === 'light') ? theme : 'light';
         state.prefs.theme = mode;
         state.progress.uiTheme = mode;
         saveProgress();
         const uiIsDark = (mode === 'dark' || mode === 'dark-ui');
-        const mapIsDark = (mode === 'dark');
         document.documentElement.classList.toggle('dark', uiIsDark);
         const metaTheme = document.getElementById('meta-theme-color');
         if (metaTheme) metaTheme.setAttribute('content', uiIsDark ? '#18181b' : '#4f46e5');
-        if (tileLayer) map.removeLayer(tileLayer);
-        tileLayer = L.tileLayer(mapIsDark ? TILE_URLS.dark : TILE_URLS.light, {
-          maxZoom: 16,
-          keepBuffer: 4,
-          updateWhenIdle: false,
-          updateWhenZooming: false,
-          attribution: '&copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
-        }).addTo(map);
+        mountBasemapTileLayer();
         document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
           const active = btn.dataset.themeChoice === mode;
           btn.classList.toggle('bg-indigo-600', active);
@@ -1696,6 +1785,7 @@
           btn.classList.toggle('text-slate-600', !active);
           btn.classList.toggle('dark:text-slate-300', !active);
         });
+        syncBasemapUI();
         refreshActiveLayerStyles();
       }
 
@@ -2542,12 +2632,12 @@
         if (status === 'hover') {
           return isLine
             ? { color: dark ? '#fde047' : '#d97706', weight: 7, opacity: 0.98 }
-            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.42 : 0.36, opacity: 1 };
+            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.42 : 0.37, opacity: 1 };
         }
         if (status === 'muted') {
           return isLine
             ? { color: dark ? '#475569' : '#94a3b8', weight: 3, opacity: 0.3 }
-            : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.35 };
+            : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.37 };
         }
         if (state.screen === 'atlas' && state.atlasHeatmap) {
           const srs = getItemSrsInfo(state.progress, obj.id);
@@ -2565,7 +2655,7 @@
             color: hmColor,
             weight: obj.category === 'districts' ? 2.2 : 1.9,
             fillColor: hmColor,
-            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.36 : 0.35),
+            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.37 : 0.37),
             opacity: srs.level === 'new' ? 0.6 : 0.92
           };
         }
@@ -2577,7 +2667,7 @@
             color: regionColor,
             weight: obj.category === 'districts' ? 2.1 : 1.85,
             fillColor: regionColor,
-            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.35 : 0.28),
+            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.37 : 0.28),
             opacity: dark ? 0.88 : 0.85
           };
         }
@@ -3130,7 +3220,7 @@
             menuCardEl.style.transform = 'translate3d(0, 100%, 0)';
             menuScreenEl.classList.remove('hidden');
             void menuCardEl.offsetHeight;
-            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.37, 1)';
             menuCardEl.style.transform = 'translate3d(0, 0, 0)';
             setTimeout(() => {
               if (tok !== _menuSheetAnimToken) return;
@@ -3847,7 +3937,7 @@
           piece.style.setProperty('--cx', `${(Math.random() - 0.5) * 220}px`);
           piece.style.setProperty('--cr', `${360 + Math.random() * 540}deg`);
           piece.style.setProperty('--cd', `${1.6 + Math.random() * 1.1}s`);
-          piece.style.animationDelay = `${Math.random() * 0.35}s`;
+          piece.style.animationDelay = `${Math.random() * 0.37}s`;
           document.body.appendChild(piece);
           setTimeout(() => piece.remove(), 3100);
         }
@@ -4363,7 +4453,7 @@
           const peekH = peekBar ? (peekBar.getBoundingClientRect().height || 48) : 48;
           const targetY = Math.max(40, cardH - peekH);
           card.style.willChange = 'transform';
-          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.37, 1)';
           card.style.transform = `translate3d(0, ${targetY}px, 0)`;
           setTimeout(finish, 245);
         } else {
@@ -4383,22 +4473,44 @@
       // Unified Settings Popover + 3-Way Theme Switcher
       const settingsBtn = document.getElementById('btn-settings');
       const settingsPopover = document.getElementById('settings-popover');
+      const basemapBtn = document.getElementById('btn-basemap');
+      const basemapPopover = document.getElementById('basemap-popover');
       if (settingsBtn && settingsPopover) {
         settingsBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           playTone('click');
           document.getElementById('layers-popover').classList.add('hidden');
+          if (basemapPopover) basemapPopover.classList.add('hidden');
           settingsPopover.classList.toggle('hidden');
           lucide.createIcons();
         });
         settingsPopover.addEventListener('click', (e) => e.stopPropagation());
         document.addEventListener('click', () => settingsPopover.classList.add('hidden'));
       }
+      if (basemapBtn && basemapPopover) {
+        basemapBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playTone('click');
+          document.getElementById('layers-popover').classList.add('hidden');
+          if (settingsPopover) settingsPopover.classList.add('hidden');
+          basemapPopover.classList.toggle('hidden');
+          syncBasemapUI();
+        });
+        basemapPopover.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', () => basemapPopover.classList.add('hidden'));
+      }
 
       document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           playTone('click');
           applyTheme(btn.dataset.themeChoice);
+        });
+      });
+
+      document.querySelectorAll('.basemap-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          applyBasemap(btn.dataset.basemap);
         });
       });
 
@@ -4487,8 +4599,8 @@
 
         function snapBack() {
           target.style.transition = keepOpaque
-            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)'
-            : 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out';
+            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.37, 1)'
+            : 'transform 0.22s cubic-bezier(0.22, 1, 0.37, 1), opacity 0.2s ease-out';
           target.style.transform = 'translate3d(0, 0, 0)';
           if (!keepOpaque) target.style.opacity = '';
           setTimeout(() => {
@@ -4555,8 +4667,8 @@
           const velocity = deltaY / elapsed;
           if (deltaY >= 55 || (velocity >= 0.45 && deltaY >= 24)) {
             target.style.transition = keepOpaque
-              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)'
-              : 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out';
+              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.37, 1)'
+              : 'transform 0.2s cubic-bezier(0.22, 1, 0.37, 1), opacity 0.18s ease-out';
             if (peekBarEl) {
               const cardH = target.getBoundingClientRect().height || 360;
               const peekH = peekBarEl.getBoundingClientRect().height || 48;
@@ -4795,6 +4907,10 @@
       document.getElementById('btn-layers').addEventListener('click', (e) => {
         e.stopPropagation();
         playTone('click');
+        const sp = document.getElementById('settings-popover');
+        const bp = document.getElementById('basemap-popover');
+        if (sp) sp.classList.add('hidden');
+        if (bp) bp.classList.add('hidden');
         layersPopover.classList.toggle('hidden');
       });
       document.addEventListener('click', (e) => {
@@ -5287,6 +5403,9 @@
       buildOverlays();
       state.prefs.multicolorMap = state.progress.multicolorMap !== undefined ? Boolean(state.progress.multicolorMap) : true;
       assignRandomRegionColors(DATA.objects);
+      if (state.progress.basemap && BASEMAPS[state.progress.basemap]) {
+        state.prefs.basemap = state.progress.basemap;
+      }
       applyTheme(state.progress.uiTheme || state.prefs.theme || 'light');
       state.prefs.haptics = state.progress.haptics !== undefined ? Boolean(state.progress.haptics) : true;
       syncMapColorUI();
@@ -5339,7 +5458,7 @@
 
         function finishPullCancel() {
           const sid = dragSessionId;
-          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.37, 1)';
           menuCard.style.transform = `translate3d(0, ${startOffset}px, 0)`;
           setTimeout(() => {
             if (sid !== dragSessionId) return;
@@ -5360,7 +5479,7 @@
           peekBar.style.opacity = '';
           requestAnimationFrame(() => {
             if (sid !== dragSessionId || tok !== _menuSheetAnimToken) return;
-            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1)';
+            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.37, 1)';
             menuCard.style.transform = 'translate3d(0, 0, 0)';
           });
           setTimeout(() => {
@@ -5416,7 +5535,7 @@
           const pulled = Math.abs(deltaY);
           const velocity = pulled / elapsed;
           const openThreshold = Math.min(80, startOffset * 0.25);
-          if (pulled >= openThreshold || (velocity >= 0.35 && pulled >= 22)) {
+          if (pulled >= openThreshold || (velocity >= 0.37 && pulled >= 22)) {
             finishPullOpen();
           } else {
             finishPullCancel();
