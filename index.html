@@ -125,6 +125,7 @@
       0% { opacity: 0; transform: translate3d(0, 18px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
+
     @keyframes questionSlideIn {
       0% { opacity: 0; transform: translate3d(0, 7px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -151,7 +152,7 @@
     #stats-modal:not(.hidden) > div {
       animation: uiPopIn 0.18s cubic-bezier(0.2, 0.85, 0.3, 1) both;
     }
-    #menu-screen:not(.hidden) #menu-card,
+
     #info-card:not(.hidden),
     #overlay-info-card:not(.hidden),
     #guess-dock:not(.hidden) > div {
@@ -169,7 +170,7 @@
     }
     .animate-streak-bump {
       display: inline-block;
-      animation: streakBump 0.32s cubic-bezier(0.2, 0.85, 0.3, 1);
+      animation: streakBump 0.35s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
     .overlay-auto-label {
       background: rgba(255, 255, 255, 0.94) !important;
@@ -258,7 +259,7 @@
     }
     .star-pop {
       display: inline-block;
-      animation: starPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      animation: starPopIn 0.55s cubic-bezier(0.35, 1.56, 0.64, 1) both;
     }
     @keyframes confettiFall {
       0%   { opacity: 1; transform: translate3d(0, -10px, 0) rotate(0deg); }
@@ -296,7 +297,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.32</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.35</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -436,7 +437,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[530]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.32</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.35</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -600,7 +601,7 @@
   <!-- NON-BLOCKING START PANEL (LEFT RAIL ON DESKTOP, BOTTOM SHEET MOBILE)  -->
   <!-- ===================================================================== -->
   <section id="menu-screen" class="fixed inset-x-0 bottom-0 md:inset-x-auto md:left-3 md:top-16 md:bottom-auto md:w-[348px] z-[520] pointer-events-none flex flex-col justify-end md:justify-start">
-    <div id="menu-card" class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl md:rounded-3xl w-full flex flex-col overflow-hidden transition-all duration-300 max-h-[66dvh] md:max-h-[calc(100dvh-5.25rem)]" style="overscroll-behavior-y: contain;">
+    <div id="menu-card" class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl md:rounded-3xl w-full flex flex-col overflow-hidden max-h-[66dvh] md:max-h-[calc(100dvh-5.25rem)]" style="overscroll-behavior-y: contain;">
       <!-- Slim Unified Profile Strip + Tabs (Zero duplicate headers!) -->
       <div id="menu-header-bar" class="px-3.5 pt-2 pb-2.5 border-b border-slate-200/60 dark:border-white/10 shrink-0 space-y-2">
         <!-- Mobile Drag Pill -->
@@ -778,10 +779,10 @@
   <!-- Persistent Collapsed Menu Sheet Handle (Swipe UP or tap to restore Main Menu from Atlas) -->
   <div id="menu-peek-bar" class="hidden fixed inset-x-0 bottom-0 md:inset-x-auto md:left-3 md:w-[348px] z-[510] pointer-events-none flex justify-center">
     <button id="btn-menu-peek" type="button" aria-label="Потяните вверх, чтобы вернуть главное меню"
-      class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl w-full max-w-[360px] md:max-w-none px-4 pt-2 pb-2.5 border-b-0 flex flex-col items-center gap-1 cursor-pointer select-none transition"
+      class="pointer-events-auto glass-panel shadow-glass-lg rounded-t-3xl w-full px-4 pt-2.5 pb-[max(0.7rem,env(safe-area-inset-bottom))] border-b-0 flex flex-col items-center gap-1.5 cursor-pointer select-none transition-opacity duration-150"
       style="touch-action: none; overscroll-behavior-y: contain;">
       <span class="w-10 h-1 rounded-full bg-slate-300 dark:bg-zinc-600"></span>
-      <span class="flex items-center gap-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+      <span class="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
         <i data-lucide="chevron-up" class="w-3.5 h-3.5 text-indigo-500"></i>
         <span>Главное меню</span>
       </span>
@@ -1167,12 +1168,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.32"></script>
+  <script src="./minsk-data.js?v=0.35"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.32';
+      const APP_VERSION = '0.35';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1553,7 +1554,7 @@
             g.gain.setValueAtTime(0.1, now + i * 0.08);
             g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
             o.start(now + i * 0.08);
-            o.stop(now + i * 0.08 + 0.32);
+            o.stop(now + i * 0.08 + 0.35);
           });
           return;
         } else {
@@ -1718,7 +1719,10 @@
       function syncZoomScopedOverlays() {
         const shouldShowClinics = Boolean(state.prefs.showHospitals) && map.getZoom() >= 12.5;
         if (shouldShowClinics) {
-          if (!map.hasLayer(clinicsZoomGroup)) clinicsZoomGroup.addTo(map);
+          if (!map.hasLayer(clinicsZoomGroup)) {
+            clinicsZoomGroup.addTo(map);
+            bringInteractiveOverlaysToFront();
+          }
         } else if (map.hasLayer(clinicsZoomGroup)) {
           map.removeLayer(clinicsZoomGroup);
         }
@@ -2142,7 +2146,11 @@
             return;
           }
           const sz = this.options.spriteSize || 22;
-          r._ctx.drawImage(sprite, this._point.x - sz / 2, this._point.y - sz / 2, sz, sz);
+          const ctx = r._ctx;
+          ctx.save();
+          ctx.globalAlpha = 1;
+          ctx.drawImage(sprite, this._point.x - sz / 2, this._point.y - sz / 2, sz, sz);
+          ctx.restore();
         }
       });
 
@@ -2557,7 +2565,7 @@
             color: hmColor,
             weight: obj.category === 'districts' ? 2.2 : 1.9,
             fillColor: hmColor,
-            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.36 : 0.32),
+            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.36 : 0.35),
             opacity: srs.level === 'new' ? 0.6 : 0.92
           };
         }
@@ -2569,7 +2577,7 @@
             color: regionColor,
             weight: obj.category === 'districts' ? 2.1 : 1.85,
             fillColor: regionColor,
-            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.34 : 0.28),
+            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.35 : 0.28),
             opacity: dark ? 0.88 : 0.85
           };
         }
@@ -2606,7 +2614,22 @@
         }
       }
 
-      function enforceCanvasDrawOrder() {
+      function bringInteractiveOverlaysToFront() {
+        const bringGroup = (g) => {
+          if (!g || !map.hasLayer(g)) return;
+          g.eachLayer((l) => {
+            if (l.options && l.options.interactive && typeof l.bringToFront === 'function') {
+              l.bringToFront();
+            }
+          });
+        };
+        ['metro', 'waterbodies', 'parks', 'smallParks', 'landmarks', 'malls', 'hospitals'].forEach((k) => {
+          bringGroup(overlayGroups[k]);
+        });
+        bringGroup(clinicsZoomGroup);
+      }
+
+      function enforceCanvasDrawOrder(priorityEntry = null) {
         // Maintain clean z-order on single sharedCanvas:
         // districts -> microdistricts -> overlay geometries -> streets -> interactive overlay markers
         const bringGroup = (g, interactiveOnly) => {
@@ -2617,21 +2640,32 @@
             }
           });
         };
+        layerRegistry.forEach((entry) => {
+          if (entry.obj.category === 'microdistricts' && entry !== priorityEntry && entry.visualLayer) {
+            entry.visualLayer.bringToFront();
+          }
+        });
+        if (priorityEntry && priorityEntry.obj.category === 'microdistricts' && priorityEntry.visualLayer) {
+          priorityEntry.visualLayer.bringToFront();
+        }
         ['parks', 'smallParks', 'waterbodies', 'svislach', 'mkad', 'railways', 'metro'].forEach((k) => {
           bringGroup(overlayGroups[k], false);
         });
+        const bringStreet = (entry) => {
+          if (entry.casingLayer) entry.casingLayer.bringToFront();
+          if (entry.visualLayer) entry.visualLayer.bringToFront();
+          if (entry.endMarkers) entry.endMarkers.forEach((c) => c.bringToFront());
+          if (entry.hitLayer) entry.hitLayer.bringToFront();
+        };
         layerRegistry.forEach((entry) => {
-          if (entry.obj.category === 'streets') {
-            if (entry.casingLayer) entry.casingLayer.bringToFront();
-            if (entry.visualLayer) entry.visualLayer.bringToFront();
-            if (entry.endMarkers) entry.endMarkers.forEach((c) => c.bringToFront());
-            if (entry.hitLayer) entry.hitLayer.bringToFront();
+          if (entry.obj.category === 'streets' && entry !== priorityEntry) {
+            bringStreet(entry);
           }
         });
-        ['metro', 'waterbodies', 'parks', 'smallParks', 'landmarks', 'malls', 'hospitals'].forEach((k) => {
-          bringGroup(overlayGroups[k], true);
-        });
-        bringGroup(clinicsZoomGroup, true);
+        if (priorityEntry && priorityEntry.obj.category === 'streets') {
+          bringStreet(priorityEntry);
+        }
+        bringInteractiveOverlaysToFront();
       }
 
       function renderObjectsOnMap(objects, { interactive = true, defaultStatus = 'default' } = {}) {
@@ -2721,7 +2755,10 @@
             target.on('mouseover', () => {
               if (entry.status === 'default') {
                 visualLayer.setStyle(getObjectStyle(obj, 'hover'));
-                if (!isLine) visualLayer.bringToFront();
+                if (!isLine) {
+                  visualLayer.bringToFront();
+                  enforceCanvasDrawOrder(entry);
+                }
               }
             });
             target.on('mouseout', () => {
@@ -2774,6 +2811,7 @@
           entry.visualLayer.bringToFront();
           if (entry.endMarkers) entry.endMarkers.forEach((c) => c.bringToFront());
           if (entry.hitLayer) entry.hitLayer.bringToFront();
+          enforceCanvasDrawOrder(entry);
         }
       }
 
@@ -3071,19 +3109,46 @@
       // =======================================================================
       // SCREEN TRANSITIONS
       // =======================================================================
-      function openMenu() {
+      let _menuSheetAnimToken = 0;
+      function openMenu(opts = {}) {
+        const preserveDragTransition = Boolean(opts && opts.preserveDragTransition);
+        const animateSlideUp = Boolean(opts && opts.animateSlideUp);
         stopTimers();
         state.screen = 'menu';
         state.menuCollapsed = false;
         applyMenuCollapsedUI();
+        const menuScreenEl = document.getElementById('menu-screen');
         const menuCardEl = document.getElementById('menu-card');
-        if (menuCardEl) {
-          menuCardEl.style.transition = '';
-          menuCardEl.style.transform = '';
-          menuCardEl.style.opacity = '';
-          menuCardEl.style.willChange = '';
+        const wasHidden = menuScreenEl && menuScreenEl.classList.contains('hidden');
+        if (!preserveDragTransition && menuCardEl) {
+          _menuSheetAnimToken += 1;
+          const tok = _menuSheetAnimToken;
+          if (animateSlideUp && wasHidden) {
+            menuCardEl.style.transition = 'none';
+            menuCardEl.style.willChange = 'transform';
+            menuCardEl.style.opacity = '1';
+            menuCardEl.style.transform = 'translate3d(0, 100%, 0)';
+            menuScreenEl.classList.remove('hidden');
+            void menuCardEl.offsetHeight;
+            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+            menuCardEl.style.transform = 'translate3d(0, 0, 0)';
+            setTimeout(() => {
+              if (tok !== _menuSheetAnimToken) return;
+              menuCardEl.style.transition = '';
+              menuCardEl.style.transform = '';
+              menuCardEl.style.opacity = '';
+              menuCardEl.style.willChange = '';
+            }, 290);
+          } else {
+            menuCardEl.style.transition = '';
+            menuCardEl.style.transform = '';
+            menuCardEl.style.opacity = '';
+            menuCardEl.style.willChange = '';
+            if (menuScreenEl) menuScreenEl.classList.remove('hidden');
+          }
+        } else if (menuScreenEl) {
+          menuScreenEl.classList.remove('hidden');
         }
-        document.getElementById('menu-screen').classList.remove('hidden');
         document.getElementById('hud-center').classList.add('hidden');
         document.getElementById('hud-stats').classList.add('hidden');
         document.getElementById('hud-stats').classList.remove('flex');
@@ -3220,6 +3285,7 @@
         const q = state.atlasQuery.trim().toLowerCase();
         return DATA.objects.filter((o) => {
           if (!state.selectedCategories.includes(o.category)) return false;
+          if (o.category === 'streets' && o.tier && !state.selectedStreetTiers.includes(o.tier)) return false;
           if (state.atlasFilterCat !== 'all' && o.category !== state.atlasFilterCat) return false;
           if (q && !o.name.toLowerCase().includes(q) && !o.district.toLowerCase().includes(q) && !o.metro.toLowerCase().includes(q)) {
             return false;
@@ -4252,11 +4318,11 @@
       // =======================================================================
       document.getElementById('btn-home').addEventListener('click', () => {
         playTone('click');
-        openMenu();
+        openMenu({ animateSlideUp: true });
       });
       document.getElementById('btn-back-menu').addEventListener('click', () => {
         playTone('click');
-        openMenu();
+        openMenu({ animateSlideUp: true });
       });
       document.querySelectorAll('.atlas-mode-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -4275,23 +4341,31 @@
       function lowerMenuToAtlas(animateOut = false) {
         if (state.screen !== 'menu' || _loweringMenuToAtlas) return;
         const card = document.getElementById('menu-card');
+        const peekBar = document.getElementById('menu-peek-bar');
         const finish = () => {
           _loweringMenuToAtlas = false;
+          startAtlasMode();
           if (card) {
             card.style.transition = '';
             card.style.transform = '';
             card.style.opacity = '';
             card.style.willChange = '';
           }
-          startAtlasMode();
         };
         if (animateOut && card) {
           _loweringMenuToAtlas = true;
-          card.style.willChange = 'transform, opacity';
-          card.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out';
-          card.style.transform = 'translate3d(0, 100%, 0)';
-          card.style.opacity = '0';
-          setTimeout(finish, 195);
+          _menuSheetAnimToken += 1;
+          if (peekBar) {
+            peekBar.style.opacity = '';
+            peekBar.classList.remove('hidden');
+          }
+          const cardH = card.getBoundingClientRect().height || 360;
+          const peekH = peekBar ? (peekBar.getBoundingClientRect().height || 48) : 48;
+          const targetY = Math.max(40, cardH - peekH);
+          card.style.willChange = 'transform';
+          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+          card.style.transform = `translate3d(0, ${targetY}px, 0)`;
+          setTimeout(finish, 245);
         } else {
           finish();
         }
@@ -4392,6 +4466,8 @@
         const onDismiss = typeof targetElOrCb === 'function' ? targetElOrCb : maybeCb;
         const opts = (typeof targetElOrCb === 'function' ? maybeCb : options) || {};
         const scrollGuardEl = opts.scrollGuardEl || null;
+        const keepOpaque = Boolean(opts.keepOpaque);
+        const peekBarEl = opts.peekBarEl || null;
         if (typeof onDismiss !== 'function') return;
 
         let startX = 0;
@@ -4410,10 +4486,15 @@
         }
 
         function snapBack() {
-          target.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out';
+          target.style.transition = keepOpaque
+            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)'
+            : 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out';
           target.style.transform = 'translate3d(0, 0, 0)';
-          target.style.opacity = '';
-          setTimeout(clearStyles, 225);
+          if (!keepOpaque) target.style.opacity = '';
+          setTimeout(() => {
+            clearStyles();
+            if (peekBarEl && state.screen === 'menu') peekBarEl.classList.add('hidden');
+          }, 225);
         }
 
         handleEl.addEventListener('touchstart', (e) => {
@@ -4447,8 +4528,13 @@
                 return;
               }
               dragging = true;
+              _menuSheetAnimToken += 1;
+              if (peekBarEl) {
+                peekBarEl.style.opacity = '';
+                peekBarEl.classList.remove('hidden');
+              }
               target.style.transition = 'none';
-              target.style.willChange = 'transform, opacity';
+              target.style.willChange = keepOpaque ? 'transform' : 'transform, opacity';
             }
           }
 
@@ -4456,7 +4542,7 @@
             if (e.cancelable) e.preventDefault();
             deltaY = Math.max(0, dy);
             target.style.transform = `translate3d(0, ${deltaY}px, 0)`;
-            target.style.opacity = String(Math.max(0.55, 1 - deltaY / 420));
+            if (!keepOpaque) target.style.opacity = String(Math.max(0.55, 1 - deltaY / 420));
           }
         }, { passive: false });
 
@@ -4468,13 +4554,21 @@
           const elapsed = Math.max(1, Date.now() - startTime);
           const velocity = deltaY / elapsed;
           if (deltaY >= 55 || (velocity >= 0.45 && deltaY >= 24)) {
-            target.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out';
-            target.style.transform = 'translate3d(0, 100%, 0)';
-            target.style.opacity = '0';
+            target.style.transition = keepOpaque
+              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)'
+              : 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out';
+            if (peekBarEl) {
+              const cardH = target.getBoundingClientRect().height || 360;
+              const peekH = peekBarEl.getBoundingClientRect().height || 48;
+              target.style.transform = `translate3d(0, ${Math.max(40, cardH - peekH)}px, 0)`;
+            } else {
+              target.style.transform = 'translate3d(0, 100%, 0)';
+            }
+            if (!keepOpaque) target.style.opacity = '0';
             setTimeout(() => {
-              clearStyles();
               onDismiss();
-            }, 195);
+              clearStyles();
+            }, keepOpaque ? 225 : 195);
           } else {
             snapBack();
           }
@@ -5214,25 +5308,68 @@
           playTone('click');
           lowerMenuToAtlas(false);
         },
-        { scrollGuardEl: document.getElementById('menu-body') }
+        { scrollGuardEl: document.getElementById('menu-body'), keepOpaque: true, peekBarEl: document.getElementById('menu-peek-bar') }
       );
 
       (function wireMenuPeekSwipeUp() {
+        const peekBar = document.getElementById('menu-peek-bar');
         const peekBtn = document.getElementById('btn-menu-peek');
-        if (!peekBtn) return;
+        const menuScreen = document.getElementById('menu-screen');
+        const menuCard = document.getElementById('menu-card');
+        if (!peekBtn || !peekBar || !menuScreen || !menuCard) return;
+
         let startX = 0, startY = 0, startTime = 0, deltaY = 0;
+        let startOffset = 0, dragSessionId = 0;
         let tracking = false, dragging = false, suppressClick = false;
 
-        function clearPeekStyles() {
-          peekBtn.style.transition = '';
-          peekBtn.style.transform = '';
-          peekBtn.style.willChange = '';
+        function beginLiveSheetPull() {
+          dragSessionId += 1;
+          _menuSheetAnimToken += 1;
+          renderMenu();
+          menuCard.style.transition = 'none';
+          menuCard.style.willChange = 'transform';
+          menuCard.style.opacity = '1';
+          menuScreen.classList.remove('hidden');
+          const cardH = menuCard.getBoundingClientRect().height || Math.round(window.innerHeight * 0.62);
+          const peekH = peekBtn.getBoundingClientRect().height || 48;
+          startOffset = Math.max(40, cardH - peekH);
+          menuCard.style.transform = `translate3d(0, ${startOffset}px, 0)`;
+          peekBar.style.opacity = '0';
         }
 
-        function snapPeekBack() {
-          peekBtn.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
-          peekBtn.style.transform = 'translate3d(0, 0, 0)';
-          setTimeout(clearPeekStyles, 205);
+        function finishPullCancel() {
+          const sid = dragSessionId;
+          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+          menuCard.style.transform = `translate3d(0, ${startOffset}px, 0)`;
+          setTimeout(() => {
+            if (sid !== dragSessionId) return;
+            peekBar.style.opacity = '';
+            menuScreen.classList.add('hidden');
+            menuCard.style.transition = '';
+            menuCard.style.transform = '';
+            menuCard.style.opacity = '';
+            menuCard.style.willChange = '';
+          }, 225);
+        }
+
+        function finishPullOpen() {
+          const sid = dragSessionId;
+          const tok = _menuSheetAnimToken;
+          playTone('click');
+          openMenu({ preserveDragTransition: true });
+          peekBar.style.opacity = '';
+          requestAnimationFrame(() => {
+            if (sid !== dragSessionId || tok !== _menuSheetAnimToken) return;
+            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1)';
+            menuCard.style.transform = 'translate3d(0, 0, 0)';
+          });
+          setTimeout(() => {
+            if (sid !== dragSessionId || tok !== _menuSheetAnimToken) return;
+            menuCard.style.transition = '';
+            menuCard.style.transform = '';
+            menuCard.style.opacity = '';
+            menuCard.style.willChange = '';
+          }, 275);
         }
 
         peekBtn.addEventListener('touchstart', (e) => {
@@ -5256,14 +5393,15 @@
             }
             if (dy < -6 && Math.abs(dy) > Math.abs(dx)) {
               dragging = true;
-              peekBtn.style.transition = 'none';
-              peekBtn.style.willChange = 'transform';
+              beginLiveSheetPull();
             }
           }
           if (dragging) {
             if (e.cancelable) e.preventDefault();
             deltaY = Math.min(0, dy);
-            peekBtn.style.transform = `translate3d(0, ${Math.max(deltaY, -110)}px, 0)`;
+            const rawY = startOffset + deltaY;
+            const y = rawY >= 0 ? rawY : Math.max(-14, rawY * 0.12);
+            menuCard.style.transform = `translate3d(0, ${y}px, 0)`;
           }
         }, { passive: false });
 
@@ -5273,15 +5411,15 @@
           if (!dragging) return;
           dragging = false;
           suppressClick = true;
-          setTimeout(() => { suppressClick = false; }, 250);
+          setTimeout(() => { suppressClick = false; }, 260);
           const elapsed = Math.max(1, Date.now() - startTime);
-          const velocity = Math.abs(deltaY) / elapsed;
-          if (deltaY <= -28 || (velocity >= 0.35 && deltaY <= -14)) {
-            clearPeekStyles();
-            playTone('click');
-            openMenu();
+          const pulled = Math.abs(deltaY);
+          const velocity = pulled / elapsed;
+          const openThreshold = Math.min(80, startOffset * 0.25);
+          if (pulled >= openThreshold || (velocity >= 0.35 && pulled >= 22)) {
+            finishPullOpen();
           } else {
-            snapPeekBack();
+            finishPullCancel();
           }
         });
 
@@ -5289,14 +5427,14 @@
           tracking = false;
           if (dragging) {
             dragging = false;
-            snapPeekBack();
+            finishPullCancel();
           }
         });
 
         peekBtn.addEventListener('click', () => {
           if (suppressClick) return;
           playTone('click');
-          openMenu();
+          openMenu({ animateSlideUp: true });
         });
       })();
       lucide.createIcons();

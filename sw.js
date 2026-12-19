@@ -1,4 +1,4 @@
-// MinskGe v0.32 — Network-only Service Worker (NO offline caching + HTTP cache bypass)
+// MinskGe v0.35 — Network-only Service Worker (NO offline caching + HTTP cache bypass)
 self.addEventListener('install', () => {
   self.skipWaiting();
 });
