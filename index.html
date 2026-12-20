@@ -91,7 +91,7 @@
     }
     .dark .glass-panel {
       background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(71, 85, 105, 0.45);
+      border: 1px solid rgba(71, 85, 105, 0.46);
     }
     body.map-moving .glass-panel {
       backdrop-filter: none !important;
@@ -115,7 +115,7 @@
       80% { transform: translateX(4px); }
     }
     .animate-shake {
-      animation: shake 0.39s ease-in-out;
+      animation: shake 0.46s ease-in-out;
     }
     @keyframes uiPopIn {
       0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); }
@@ -163,15 +163,15 @@
       animation: questionSlideIn 0.2s cubic-bezier(0.2, 0.85, 0.3, 1) both;
     }
     .animate-correct-flash {
-      animation: correctFlash 0.45s ease-out;
+      animation: correctFlash 0.46s ease-out;
     }
     .animate-heart-break {
       display: inline-block;
-      animation: heartBreak 0.39s ease-out;
+      animation: heartBreak 0.46s ease-out;
     }
     .animate-streak-bump {
       display: inline-block;
-      animation: streakBump 0.39s cubic-bezier(0.2, 0.85, 0.3, 1);
+      animation: streakBump 0.46s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
     .overlay-auto-label {
       background: rgba(255, 255, 255, 0.94) !important;
@@ -215,6 +215,38 @@
     .street-auto-label::before {
       display: none !important;
     }
+    .poly-auto-label {
+      background: rgba(255, 255, 255, 0.86) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+      border: 1px solid rgba(15, 23, 42, 0.14) !important;
+      color: #0f172a !important;
+      font-size: 10.5px !important;
+      font-weight: 800 !important;
+      line-height: 1.2 !important;
+      padding: 2px 7px !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14) !important;
+      white-space: nowrap !important;
+      pointer-events: none !important;
+    }
+    .dark .poly-auto-label {
+      background: rgba(15, 23, 42, 0.88) !important;
+      border-color: rgba(148, 163, 184, 0.32) !important;
+      color: #f8fafc !important;
+    }
+    .poly-auto-label::before {
+      display: none !important;
+    }
+    .poly-auto-district {
+      font-size: 11px !important;
+      letter-spacing: 0.02em !important;
+      padding: 2.5px 9px !important;
+      border-color: rgba(79, 70, 229, 0.35) !important;
+    }
+    .dark .poly-auto-district {
+      border-color: rgba(129, 140, 248, 0.46) !important;
+    }
     .thin-scroll::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -223,7 +255,7 @@
       background: transparent;
     }
     .thin-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.45);
+      background: rgba(148, 163, 184, 0.46);
       border-radius: 9999px;
     }
     .dark .thin-scroll::-webkit-scrollbar-thumb {
@@ -249,7 +281,7 @@
       position: fixed;
       z-index: 640;
       pointer-events: none;
-      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.39, 1) forwards;
+      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.46, 1) forwards;
       white-space: nowrap;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
@@ -260,7 +292,7 @@
     }
     .star-pop {
       display: inline-block;
-      animation: starPopIn 0.55s cubic-bezier(0.39, 1.56, 0.64, 1) both;
+      animation: starPopIn 0.55s cubic-bezier(0.46, 1.56, 0.64, 1) both;
     }
     @keyframes confettiFall {
       0%   { opacity: 1; transform: translate3d(0, -10px, 0) rotate(0deg); }
@@ -298,7 +330,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.39</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.46</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -314,6 +346,11 @@
           <i data-lucide="flame" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-500"></i>
           <span class="hidden sm:inline">Карта знаний</span>
         </button>
+        <button id="btn-atlas-fog" type="button" title="Туман войны (открывает усвоенные районы)"
+          class="hidden glass-panel shadow-glass rounded-2xl p-2 sm:px-3 sm:py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 shrink-0">
+          <i data-lucide="cloud-fog" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-cyan-500"></i>
+          <span class="hidden sm:inline">Туман</span>
+        </button>
       </div>
 
       <!-- Right: Game Stats + PWA Install + Overlays + Sound + Theme -->
@@ -325,18 +362,20 @@
         <!-- Reference Overlays Popover -->
         <div class="relative">
           <button id="btn-layers" type="button" title="Слои-ориентиры (Метро, Свислочь, МКАД)"
-            class="glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 flex items-center gap-1.5">
+            class="relative glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 flex items-center gap-1.5">
             <i data-lucide="layers" class="w-4 h-4 text-sky-500"></i>
             <span class="hidden md:inline text-xs font-semibold">Ориентиры</span>
+            <span id="layers-active-badge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-sky-500 text-white text-[10px] font-extrabold leading-4 text-center tabular-nums">0</span>
           </button>
 
           <div id="layers-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[75dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 z-[600]">
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (10)</span>
-              <div class="flex items-center gap-1">
-                <button id="btn-layers-all" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 transition">Все</button>
-                <button id="btn-layers-none" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 transition">Скрыть</button>
-              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ориентиры (11)</span>
+              <button id="btn-layers-none" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Скрыть все</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 mb-2.5 pb-2.5 border-b border-slate-200/70 dark:border-slate-700/70">
+              <button id="btn-layers-preset-game" type="button" class="px-2 py-1.5 rounded-xl text-[11px] font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🎯 Для игры</button>
+              <button id="btn-layers-all" type="button" class="px-2 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">🗺️ Полная карта</button>
             </div>
             <div class="space-y-1 text-xs">
               <label class="flex items-center justify-between gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition">
@@ -438,7 +477,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.39</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.46</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -555,23 +594,43 @@
       </div>
     </div>
 
-    <!-- Atlas Live Mode Switcher (switch Districts / Microdistricts / Streets / All + Street Tiers right inside Atlas) -->
-    <div id="atlas-mode-bar" class="hidden pointer-events-none self-center flex flex-col items-center gap-1.5">
-      <div class="pointer-events-auto glass-panel shadow-glass rounded-2xl p-1 inline-flex items-center gap-1">
-        <button type="button" data-atlas-mode="districts" class="atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition">Районы</button>
-        <button type="button" data-atlas-mode="microdistricts" class="atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition">Микрорайоны</button>
-        <button type="button" data-atlas-mode="streets" class="atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition">Улицы</button>
-        <button type="button" data-atlas-mode="all" class="atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition">Все</button>
+    <!-- Atlas Live Mode Switcher (switch Districts / Microdistricts / Streets / All + Tiers right inside Atlas) -->
+    <div id="atlas-mode-bar" class="hidden pointer-events-none self-center flex flex-col items-center gap-1 max-w-[calc(100vw-5.75rem)] sm:max-w-none">
+      <div class="pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar">
+        <button type="button" data-atlas-mode="districts" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Районы</button>
+        <button type="button" data-atlas-mode="microdistricts" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition"><span class="sm:hidden">Микрор-ны</span><span class="hidden sm:inline">Микрорайоны</span></button>
+        <button type="button" data-atlas-mode="streets" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Улицы</button>
+        <button type="button" data-atlas-mode="squares" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Площади</button>
+        <button type="button" data-atlas-mode="all" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Все</button>
       </div>
-      <div id="atlas-street-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-1 inline-flex items-center gap-1">
-        <button type="button" data-atlas-tier="1" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">1 ур. · Главные</button>
-        <button type="button" data-atlas-tier="2" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">2 ур. · Важные</button>
-        <button type="button" data-atlas-tier="3" class="atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">3 ур. · Районные</button>
+      <div id="atlas-street-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar">
+        <button type="button" data-atlas-tier="1" class="atlas-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">1 ур. · Главные</button>
+        <button type="button" data-atlas-tier="2" class="atlas-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">2 ур. · Важные</button>
+        <button type="button" data-atlas-tier="3" class="atlas-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">3 ур. · Районные</button>
       </div>
-      <div id="atlas-micro-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-1 inline-flex items-center gap-1">
-        <button type="button" data-atlas-micro-tier="1" class="atlas-micro-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">1 ур. · Главные</button>
-        <button type="button" data-atlas-micro-tier="2" class="atlas-micro-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">2 ур. · Важные</button>
-        <button type="button" data-atlas-micro-tier="3" class="atlas-micro-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition">3 ур. · Районные</button>
+      <div id="atlas-micro-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar">
+        <button type="button" data-atlas-micro-tier="1" class="atlas-micro-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">1 ур. · Главные</button>
+        <button type="button" data-atlas-micro-tier="2" class="atlas-micro-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">2 ур. · Важные</button>
+        <button type="button" data-atlas-micro-tier="3" class="atlas-micro-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">3 ур. · Районные</button>
+      </div>
+    </div>
+
+    <!-- Round Map Review Floating Banner -->
+    <div id="review-map-bar" class="hidden pointer-events-auto self-center glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 flex items-center gap-2 sm:gap-3 max-w-[calc(100vw-5.75rem)] sm:max-w-none">
+      <div class="flex items-center gap-2 text-[11px] font-bold">
+        <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="review-correct-cnt">0</span>
+        </span>
+        <span class="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span id="review-wrong-cnt">0</span>
+        </span>
+      </div>
+      <span class="hidden sm:inline text-[11px] text-slate-500 dark:text-slate-400">Нажмите на объект для справки</span>
+      <div class="flex items-center gap-1">
+        <button id="btn-review-summary" type="button" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Итоги</button>
+        <button id="btn-review-retry" type="button" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">Ещё раз</button>
       </div>
     </div>
 
@@ -635,6 +694,10 @@
     <button id="btn-reset-view" type="button" title="Показать весь Минск"
       class="glass-panel shadow-glass w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
       <i data-lucide="locate-fixed" class="w-4 h-4 text-indigo-500"></i>
+    </button>
+    <button id="btn-gps-locate" type="button" title="Где я сейчас? (GPS)"
+      class="glass-panel shadow-glass w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
+      <i data-lucide="navigation" class="w-4 h-4 text-sky-500"></i>
     </button>
   </div>
 
@@ -702,8 +765,22 @@
           </div>
           <div id="beginner-path-steps" class="space-y-1.5"></div>
 
+          <!-- Quick Special Modes (GeoGuessr & Connections Blitz) -->
+          <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+            <button id="btn-quick-geoguessr" type="button"
+              class="px-3 py-2 rounded-xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/80 dark:bg-emerald-950/35 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>🎯</span>
+              <span>ГеоГесср</span>
+            </button>
+            <button id="btn-quick-links" type="button"
+              class="px-3 py-2 rounded-xl border border-violet-200/80 dark:border-violet-900/60 bg-violet-50/80 dark:bg-violet-950/35 hover:bg-violet-100/80 dark:hover:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>🔗</span>
+              <span>Блиц: Связи</span>
+            </button>
+          </div>
+
           <!-- Quick Utility Shortcuts (Mistakes & Atlas) -->
-          <div class="grid grid-cols-2 gap-1.5 pt-1">
+          <div class="grid grid-cols-2 gap-1.5">
             <button id="btn-quick-mistakes" type="button"
               class="px-3 py-2 rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/75 dark:bg-rose-950/35 hover:bg-rose-100/80 dark:hover:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
@@ -723,7 +800,7 @@
           <!-- 1. Categories -->
           <div>
             <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 px-0.5">Наборы (можно сочетать)</div>
-            <div id="category-selector" class="grid grid-cols-3 gap-1.5"></div>
+            <div id="category-selector" class="grid grid-cols-2 gap-1.5"></div>
             <!-- Microdistrict Importance Tiers (shown when 'Микрорайоны' is selected) -->
             <div id="micro-tier-wrap" class="hidden mt-2 p-2 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40">
               <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1.5">Уровень микрорайонов</div>
@@ -739,11 +816,13 @@
           <!-- 2. Compact Single-Row Segmented Mode Selector -->
           <div>
             <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 px-0.5">Режим</div>
-            <div id="mode-selector" class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-zinc-900/80 border border-slate-200/70 dark:border-white/10">
-              <button type="button" data-mode="atlas" class="mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Атлас</button>
-              <button type="button" data-mode="find" class="mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Найди</button>
-              <button type="button" data-mode="guess" class="mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Угадай</button>
-              <button type="button" data-mode="mistakes" class="mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1">
+            <div id="mode-selector" class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-zinc-900/80 border border-slate-200/70 dark:border-white/10">
+              <button type="button" data-mode="atlas" class="mode-btn py-1.5 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Атлас</button>
+              <button type="button" data-mode="find" class="mode-btn py-1.5 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Найди</button>
+              <button type="button" data-mode="guess" class="mode-btn py-1.5 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">Угадай</button>
+              <button type="button" data-mode="geoguessr" class="mode-btn py-1.5 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">🎯 ГеоГесср</button>
+              <button type="button" data-mode="links" class="mode-btn py-1.5 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center">🔗 Связи</button>
+              <button type="button" data-mode="mistakes" class="mode-btn py-1.5 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1">
                 <span>Ошибки</span>
                 <span id="mistakes-count-badge" class="px-1 rounded-full text-[9px] font-extrabold bg-rose-500 text-white leading-tight">0</span>
               </button>
@@ -778,6 +857,15 @@
                 <div class="inline-flex rounded-xl bg-white/90 dark:bg-zinc-900/80 p-0.5 border border-slate-200/80 dark:border-white/10">
                   <button type="button" data-mapmode="studyge" class="mapmode-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Только цели</button>
                   <button type="button" data-mapmode="all" class="mapmode-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Все объекты</button>
+                </div>
+              </div>
+
+              <div id="links-filter-row" class="hidden flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Тип связей:</span>
+                <div class="inline-flex rounded-xl bg-white/90 dark:bg-zinc-900/80 p-0.5 border border-slate-200/80 dark:border-white/10">
+                  <button type="button" data-links-filter="all" class="links-filter-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Все</button>
+                  <button type="button" data-links-filter="districts" class="links-filter-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Районы</button>
+                  <button type="button" data-links-filter="metro" class="links-filter-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">Метро</button>
                 </div>
               </div>
 
@@ -968,6 +1056,85 @@
     </div>
   </div>
 
+  <!-- GEOGUESSR BOTTOM DOCK -->
+  <div id="geoguessr-dock" class="hidden fixed bottom-0 left-0 right-0 sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:w-full sm:max-w-md z-[500]">
+    <div class="glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-2xl p-3.5 safe-bottom space-y-2.5">
+      <div id="geo-phase-pick" class="space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span id="geo-pick-hint" class="font-semibold text-slate-600 dark:text-slate-300">📍 Нажмите на карту, чтобы поставить метку</span>
+          <span id="geo-round-score-pill" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-extrabold text-[11px] tabular-nums shrink-0">0 очк.</span>
+        </div>
+        <button id="btn-geo-confirm" type="button" disabled
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 disabled:pointer-events-none text-white text-sm font-extrabold transition shadow-sm">
+          Подтвердить точку
+        </button>
+      </div>
+      <div id="geo-phase-result" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div id="geo-res-verdict" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">🎯 В яблочко!</div>
+            <div id="geo-res-dist" class="text-xs text-slate-500 dark:text-slate-400">Внутри контура</div>
+          </div>
+          <div class="text-right">
+            <div id="geo-res-pts" class="text-base font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">+5 000</div>
+            <div id="geo-res-total" class="text-[10px] font-semibold text-slate-400 tabular-nums">Всего: 5 000 / 5 000</div>
+          </div>
+        </div>
+        <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+          <div id="geo-res-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-emerald-500 to-teal-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <button id="btn-geo-next" type="button"
+          class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold transition">
+          Далее →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKS (CONNECTIONS BLITZ) BOTTOM DOCK -->
+  <div id="links-dock" class="hidden fixed bottom-0 left-0 right-0 sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:w-full sm:max-w-lg z-[500]">
+    <div class="glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-2xl p-3.5 safe-bottom space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="links-type-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 shrink-0">🗺️ Район</span>
+          <span id="links-question-prompt" class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">В каком районе находится?</span>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-100/90 dark:bg-slate-800/90 p-0.5 text-[10px] font-bold shrink-0">
+          <button type="button" data-links-filter="all" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Все</button>
+          <button type="button" data-links-filter="districts" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Районы</button>
+          <button type="button" data-links-filter="metro" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Метро</button>
+        </div>
+      </div>
+      <div id="links-choices" class="grid grid-cols-2 gap-1.5 sm:gap-2"></div>
+      <div id="links-feedback" class="hidden pt-1 flex items-center justify-between gap-2.5 border-t border-slate-200/70 dark:border-slate-700/70">
+        <div id="links-feedback-text" class="text-xs leading-snug text-slate-700 dark:text-slate-200 min-w-0"></div>
+        <button id="btn-links-next" type="button"
+          class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition">
+          Далее →
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- GPS "WHERE AM I" FLOATING CARD -->
+  <div id="gps-info-card" class="hidden fixed bottom-16 sm:bottom-5 left-1/2 -translate-x-1/2 z-[495] w-[calc(100vw-1.5rem)] max-w-sm glass-panel shadow-glass-lg rounded-2xl p-3.5">
+    <div class="flex items-start justify-between gap-2 mb-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-7 h-7 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 text-sm">📍</span>
+        <div class="min-w-0">
+          <div id="gps-title" class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">Ваше местоположение</div>
+          <div id="gps-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Определяю район Минска...</div>
+        </div>
+      </div>
+      <button id="btn-close-gps" type="button" class="p-1 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700/70 shrink-0">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="gps-details" class="space-y-1 text-xs text-slate-600 dark:text-slate-300"></div>
+  </div>
+
   <!-- Feedback Toast -->
   <div id="toast" class="hidden fixed top-28 sm:top-24 left-1/2 -translate-x-1/2 z-[620] px-4 py-2 rounded-2xl shadow-glass-lg text-xs sm:text-sm font-bold pointer-events-none transition max-w-[90vw] text-center"></div>
 
@@ -1014,6 +1181,10 @@
           class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">
           Сыграть ещё раз
         </button>
+        <button id="btn-sum-map-review" type="button"
+          class="w-full py-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition">
+          🗺️ Разбор раунда на карте
+        </button>
         <button id="btn-sum-mistakes" type="button"
           class="hidden w-full py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 text-xs font-bold transition">
           Разобрать ошибки этой сессии
@@ -1057,6 +1228,14 @@
       </div>
 
       <div class="mb-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">🛂 Паспорт районов (80%+ для печати)</h3>
+          <span id="stat-passport-count" class="text-[11px] font-extrabold text-amber-600 dark:text-amber-400">0 / 9</span>
+        </div>
+        <div id="stat-district-passport" class="grid grid-cols-3 gap-1.5"></div>
+      </div>
+
+      <div class="mb-4">
         <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Освоение по категориям</h3>
         <div id="stat-categories" class="space-y-2"></div>
       </div>
@@ -1080,11 +1259,24 @@
             <i data-lucide="copy" class="w-3.5 h-3.5 text-sky-500"></i>
             <span>Копировать</span>
           </button>
-          <label class="flex-1 min-w-[96px] px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
+          <label class="flex-1 min-w-[88px] px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
             <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-500"></i>
-            <span>Импорт</span>
+            <span>Файл</span>
             <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
           </label>
+          <button id="btn-paste-json-toggle" type="button"
+            class="flex-1 min-w-[88px] px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-violet-400 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-violet-500"></i>
+            <span>Вставить</span>
+          </button>
+        </div>
+        <div id="paste-json-wrap" class="hidden mt-2 space-y-1.5">
+          <textarea id="paste-json-input" rows="3" placeholder="Вставьте сюда скопированный JSON прогресса..."
+            class="w-full p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button id="btn-paste-json-apply" type="button"
+            class="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+            Восстановить из текста
+          </button>
         </div>
       </div>
 
@@ -1214,12 +1406,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.39"></script>
+  <script src="./minsk-data.js?v=0.46"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.39';
+      const APP_VERSION = '0.46';
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1622,7 +1814,7 @@
             g.gain.setValueAtTime(0.1, now + i * 0.08);
             g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
             o.start(now + i * 0.08);
-            o.stop(now + i * 0.08 + 0.39);
+            o.stop(now + i * 0.08 + 0.46);
           });
           return;
         } else {
@@ -1661,6 +1853,13 @@
           haptics: true
         },
         selectedCategories: ['districts'],
+
+        geoGuessrPin: null,
+        geoGuessrHintUsed: false,
+        geoGuessrTotalScore: 0,
+        geoGuessrRounds: [],
+        linksFilter: 'all',
+        atlasFog: false,
         selectedMicroTiers: [1, 2, 3],
         selectedStreetTiers: [1, 2, 3],
         selectedMode: 'find',
@@ -1849,6 +2048,7 @@
       // Registry of all labeled overlay markers & Atlas street label anchors for collision-free progressive zoom reveal
       const labeledOverlayMarkers = [];
       const streetLabelAnchors = [];
+      const polyLabelAnchors = [];
       let labelUpdateRaf = null;
 
       function getPolygonCenterLatLng(geom) {
@@ -2021,6 +2221,8 @@
         const zoom = map.getZoom();
         const isPlay = state.screen === 'play';
         const isAtlas = state.screen === 'atlas';
+        const isReview = state.screen === 'review';
+        const showObjectLabels = isAtlas || isReview;
         const bounds = map.getBounds().pad(0.08);
         const mapSize = map.getSize();
 
@@ -2041,15 +2243,49 @@
               s.lastDir = null;
             }
           });
+          polyLabelAnchors.forEach((p) => {
+            if (p.isPermanentOpen) {
+              p.marker.unbindTooltip();
+              p.isPermanentOpen = false;
+              p.lastDir = null;
+            }
+          });
           return;
         }
 
-        // Build unified candidate list (selected street > parks/water > landmarks > transfer metro > streets > metro > malls)
+        // Build unified candidate list (selected > districts > parks/water > landmarks > microdistricts/streets > metro > malls)
         const candidates = [];
 
+        polyLabelAnchors.forEach((p) => {
+          const isSelected = (isAtlas && state.atlasSelectedId === p.obj.id) || (isReview && state.reviewSelectedId === p.obj.id);
+          const isDist = p.obj.category === 'districts';
+          const isSquare = p.obj.category === 'squares';
+          const minZoom = isReview
+            ? (isDist ? 10.2 : 10.8)
+            : (isDist ? 10.5 : (isSquare ? 12.2 : (p.obj.tier === 1 ? 11.2 : p.obj.tier === 2 ? 11.8 : 12.4)));
+          const eligible = isSelected || (showObjectLabels && zoom >= minZoom);
+          if (eligible && bounds.contains(p.latlng)) {
+            candidates.push({
+              kind: 'poly',
+              ref: p,
+              marker: p.marker,
+              latlng: p.latlng,
+              labelText: p.labelText,
+              htmlLabel: p.labelText,
+              priority: isSelected ? 112 : (isDist ? 68 : (p.obj.tier === 1 ? 58 : p.obj.tier === 2 ? 48 : 40)),
+              className: isDist ? 'poly-auto-label poly-auto-district' : 'poly-auto-label',
+              dirs: [{ dir: 'center', offset: [0, 0] }]
+            });
+          } else if (p.isPermanentOpen) {
+            p.marker.unbindTooltip();
+            p.isPermanentOpen = false;
+            p.lastDir = null;
+          }
+        });
+
         streetLabelAnchors.forEach((s) => {
-          const isSelected = isAtlas && state.atlasSelectedId === s.obj.id;
-          const eligible = isSelected || (isAtlas && zoom >= 12.2);
+          const isSelected = (isAtlas && state.atlasSelectedId === s.obj.id) || (isReview && state.reviewSelectedId === s.obj.id);
+          const eligible = isSelected || (showObjectLabels && zoom >= (isReview ? 11.4 : 12.2));
           if (eligible && bounds.contains(s.latlng)) {
             candidates.push({
               kind: 'street',
@@ -2142,6 +2378,11 @@
               y1 = pt.y + opt.offset[1];
               x2 = pt.x + w / 2;
               y2 = pt.y + opt.offset[1] + h;
+            } else if (opt.dir === 'center') {
+              x1 = pt.x - w / 2;
+              y1 = pt.y - h / 2;
+              x2 = pt.x + w / 2;
+              y2 = pt.y + h / 2;
             } else {
               x1 = pt.x + opt.offset[0];
               y1 = pt.y - h / 2;
@@ -2337,7 +2578,7 @@
               color: '#0284c7',
               weight: 1,
               fillColor: '#38bdf8',
-              fillOpacity: 0.42,
+              fillOpacity: 0.46,
               interactive: false
             }).addTo(overlayGroups.waterbodies);
 
@@ -2527,12 +2768,23 @@
       ];
 
       function syncOverlays() {
+        let activeOverlaysCount = 0;
         OVERLAY_BINDINGS.forEach(([groupKey, prefKey, inputId]) => {
-          if (state.prefs[prefKey]) overlayGroups[groupKey].addTo(map);
-          else map.removeLayer(overlayGroups[groupKey]);
+          const isOn = Boolean(state.prefs[prefKey]);
+          if (isOn) {
+            activeOverlaysCount += 1;
+            overlayGroups[groupKey].addTo(map);
+          } else {
+            map.removeLayer(overlayGroups[groupKey]);
+          }
           const el = document.getElementById(inputId);
-          if (el) el.checked = Boolean(state.prefs[prefKey]);
+          if (el) el.checked = isOn;
         });
+        const badgeEl = document.getElementById('layers-active-badge');
+        if (badgeEl) {
+          badgeEl.textContent = String(activeOverlaysCount);
+          badgeEl.classList.toggle('hidden', activeOverlaysCount === 0);
+        }
         syncZoomScopedOverlays();
         enforceCanvasDrawOrder();
         scheduleOverlayLabelsUpdate();
@@ -2633,22 +2885,22 @@
         if (status === 'wrong') {
           return isLine
             ? { color: '#ef4444', weight: 7, opacity: 1 }
-            : { color: '#dc2626', weight: 3, fillColor: '#ef4444', fillOpacity: 0.45, opacity: 1 };
+            : { color: '#dc2626', weight: 3, fillColor: '#ef4444', fillOpacity: 0.46, opacity: 1 };
         }
         if (status === 'highlight') {
           return isLine
             ? { color: '#ec4899', weight: 7.5, opacity: 1 }
-            : { color: '#db2777', weight: 3.5, fillColor: '#ec4899', fillOpacity: 0.42, opacity: 1 };
+            : { color: '#db2777', weight: 3.5, fillColor: '#ec4899', fillOpacity: 0.46, opacity: 1 };
         }
         if (status === 'hover') {
           return isLine
             ? { color: dark ? '#fde047' : '#d97706', weight: 7, opacity: 0.98 }
-            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.42 : 0.39, opacity: 1 };
+            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.46 : 0.46, opacity: 1 };
         }
         if (status === 'muted') {
           return isLine
             ? { color: dark ? '#475569' : '#94a3b8', weight: 3, opacity: 0.3 }
-            : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.39 };
+            : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.46 };
         }
         if (state.screen === 'atlas' && state.atlasHeatmap) {
           const srs = getItemSrsInfo(state.progress, obj.id);
@@ -2666,9 +2918,24 @@
             color: hmColor,
             weight: obj.category === 'districts' ? 2.2 : 1.9,
             fillColor: hmColor,
-            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.39 : 0.39),
+            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.46 : 0.46),
             opacity: srs.level === 'new' ? 0.6 : 0.92
           };
+        }
+        if (state.screen === 'atlas' && state.atlasFog) {
+          const opened = isMastered(state.progress, obj.id);
+          if (isLine) {
+            return {
+              color: opened ? '#10b981' : (dark ? '#475569' : '#64748b'),
+              weight: opened ? 5 : 3,
+              opacity: opened ? 0.95 : 0.35,
+              lineCap: 'butt',
+              lineJoin: 'round'
+            };
+          }
+          return opened
+            ? { color: '#10b981', weight: 2.4, fillColor: '#10b981', fillOpacity: 0.18, opacity: 0.95 }
+            : { color: dark ? '#475569' : '#64748b', weight: 1.2, fillColor: dark ? '#0f172a' : '#334155', fillOpacity: 0.56, opacity: 0.55 };
         }
         if (isLine) {
           return { color: getStreetColor(obj.id, dark), weight: 4, opacity: 0.88, lineCap: 'butt', lineJoin: 'round' };
@@ -2678,7 +2945,7 @@
             color: regionColor,
             weight: obj.category === 'districts' ? 2.1 : 1.85,
             fillColor: regionColor,
-            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.39 : 0.28),
+            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.46 : 0.28),
             opacity: dark ? 0.88 : 0.85
           };
         }
@@ -2695,6 +2962,7 @@
         activeObjectsGroup.clearLayers();
         layerRegistry.clear();
         streetLabelAnchors.length = 0;
+        polyLabelAnchors.length = 0;
       }
 
       function removeObjectFromMap(id) {
@@ -2711,6 +2979,12 @@
           if (streetLabelAnchors[i].obj && streetLabelAnchors[i].obj.id === id) {
             activeObjectsGroup.removeLayer(streetLabelAnchors[i].marker);
             streetLabelAnchors.splice(i, 1);
+          }
+        }
+        for (let i = polyLabelAnchors.length - 1; i >= 0; i--) {
+          if (polyLabelAnchors[i].obj && polyLabelAnchors[i].obj.id === id) {
+            activeObjectsGroup.removeLayer(polyLabelAnchors[i].marker);
+            polyLabelAnchors.splice(i, 1);
           }
         }
       }
@@ -2766,12 +3040,20 @@
         if (priorityEntry && priorityEntry.obj.category === 'streets') {
           bringStreet(priorityEntry);
         }
+        layerRegistry.forEach((entry) => {
+          if (entry.obj.category === 'squares' && entry !== priorityEntry && entry.visualLayer) {
+            entry.visualLayer.bringToFront();
+          }
+        });
+        if (priorityEntry && priorityEntry.obj.category === 'squares' && priorityEntry.visualLayer) {
+          priorityEntry.visualLayer.bringToFront();
+        }
         bringInteractiveOverlaysToFront();
       }
 
       function renderObjectsOnMap(objects, { interactive = true, defaultStatus = 'default' } = {}) {
         clearObjectLayers();
-        const catRank = { districts: 0, microdistricts: 1, streets: 2 };
+        const catRank = { districts: 0, microdistricts: 1, streets: 2, squares: 3 };
         const ordered = [...objects].sort((a, b) => (catRank[a.category] ?? 9) - (catRank[b.category] ?? 9));
         ordered.forEach((obj) => {
           const isLine = obj.geometry.type === 'LineString' || obj.geometry.type === 'MultiLineString';
@@ -2846,6 +3128,22 @@
           } else {
             visualLayer = L.polygon(latlngs, Object.assign({ renderer: sharedCanvas, interactive }, getObjectStyle(obj, defaultStatus)));
             visualLayer.addTo(activeObjectsGroup);
+            const centerPt = getPolygonCenterLatLng(obj.geometry);
+            const pAnchor = L.circleMarker(centerPt, {
+              renderer: sharedCanvas,
+              radius: 0,
+              opacity: 0,
+              fillOpacity: 0,
+              interactive: false
+            }).addTo(activeObjectsGroup);
+            polyLabelAnchors.push({
+              obj,
+              marker: pAnchor,
+              latlng: centerPt,
+              labelText: obj.name,
+              isPermanentOpen: false,
+              lastDir: null
+            });
           }
 
           const target = hitLayer || visualLayer;
@@ -2923,14 +3221,57 @@
         });
       }
 
+      function getDynamicMapPadding(fallbackBottom = 120) {
+        const measureVisibleBottom = (elId) => {
+          const el = document.getElementById(elId);
+          if (!el || el.classList.contains('hidden')) return 0;
+          const rect = el.getBoundingClientRect();
+          return rect.height > 0 ? Math.round(rect.bottom) : 0;
+        };
+        const measureVisibleHeight = (elId) => {
+          const el = document.getElementById(elId);
+          if (!el || el.classList.contains('hidden')) return 0;
+          const rect = el.getBoundingClientRect();
+          return rect.height > 0 ? Math.round(window.innerHeight - rect.top) : 0;
+        };
+        const padTop = Math.min(
+          Math.round(window.innerHeight * 0.36),
+          Math.max(
+            96,
+            measureVisibleBottom('atlas-mode-bar') + 14,
+            measureVisibleBottom('hud-center') + 14,
+            measureVisibleBottom('review-map-bar') + 14
+          )
+        );
+        const padBottom = Math.min(
+          Math.round(window.innerHeight * 0.48),
+          Math.max(
+            fallbackBottom,
+            measureVisibleHeight('info-card') + 18,
+            measureVisibleHeight('overlay-info-card') + 18,
+            measureVisibleHeight('guess-dock') + 18,
+            measureVisibleHeight('geoguessr-dock') + 18,
+            measureVisibleHeight('links-dock') + 18,
+            measureVisibleHeight('menu-peek-bar') + 14
+          )
+        );
+        const atlasPanel = document.getElementById('atlas-panel');
+        const padLeft = window.innerWidth >= 768 && state.screen === 'atlas' && atlasPanel && !atlasPanel.classList.contains('hidden') ? 290 : 36;
+        const padRight = window.innerWidth < 640 ? 54 : 56;
+        return {
+          paddingTopLeft: [padLeft, padTop],
+          paddingBottomRight: [padRight, padBottom]
+        };
+      }
+
       function flyToObject(id, paddingBottom = 120) {
         const entry = layerRegistry.get(id);
         if (!entry) return;
         const bounds = entry.visualLayer.getBounds();
-        const padLeft = window.innerWidth >= 768 && state.screen === 'atlas' && !document.getElementById('atlas-panel').classList.contains('hidden') ? 280 : 36;
+        const pad = getDynamicMapPadding(paddingBottom);
         map.flyToBounds(bounds, {
-          paddingTopLeft: [padLeft, 120],
-          paddingBottomRight: [48, paddingBottom],
+          paddingTopLeft: pad.paddingTopLeft,
+          paddingBottomRight: pad.paddingBottomRight,
           maxZoom: 14,
           duration: 0.7
         });
@@ -2943,6 +3284,299 @@
           : DATA.meta.center;
         map.flyTo(targetCenter, DATA.meta.defaultZoom, { duration: 0.6 });
       }
+
+      // =======================================================================
+      // GEODESIC MATH, ATLAS RULER & GEOGUESSR LAYER HELPERS
+      // =======================================================================
+      const geoGuessrGroup = L.layerGroup().addTo(map);
+      const linksVisualGroup = L.layerGroup().addTo(map);
+      const gpsGroup = L.layerGroup().addTo(map);
+      const fogGroup = L.layerGroup().addTo(map);
+
+      function renderFogOfWar() {
+        fogGroup.clearLayers();
+        const fogBtn = document.getElementById('btn-atlas-fog');
+        const active = state.screen === 'atlas' && state.atlasFog;
+        if (fogBtn) {
+          fogBtn.classList.toggle('ring-2', active);
+          fogBtn.classList.toggle('ring-slate-400', active);
+          fogBtn.classList.toggle('bg-slate-200/80', active);
+          fogBtn.classList.toggle('dark:bg-slate-700/80', active);
+        }
+        if (!active) return;
+
+        const worldOuter = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
+        const holes = [];
+        layerRegistry.forEach((entry) => {
+          const obj = entry.obj;
+          if (!isMastered(state.progress, obj.id)) return;
+          const g = obj.geometry;
+          if (!g) return;
+          if (g.type === 'Polygon' && g.coordinates[0]) {
+            holes.push(g.coordinates[0].map(([lng, lat]) => [lat, lng]));
+          } else if (g.type === 'MultiPolygon') {
+            g.coordinates.forEach((poly) => {
+              if (poly[0]) holes.push(poly[0].map(([lng, lat]) => [lat, lng]));
+            });
+          }
+        });
+        const dark = state.prefs.theme === 'dark';
+        const veil = L.polygon([worldOuter, ...holes], {
+          renderer: sharedCanvas,
+          stroke: false,
+          fillColor: dark ? '#020617' : '#0f172a',
+          fillOpacity: dark ? 0.56 : 0.46,
+          interactive: false
+        }).addTo(fogGroup);
+        veil.bringToBack();
+      }
+
+      function toggleAtlasFog() {
+        playTone('click');
+        state.atlasFog = !state.atlasFog;
+        if (state.atlasFog && state.atlasHeatmap) {
+          state.atlasHeatmap = false;
+          updateAtlasHeatmapUI();
+        }
+        renderFogOfWar();
+        layerRegistry.forEach((entry, id) => {
+          const st = state.atlasSelectedId === id ? 'highlight' : 'default';
+          setObjectStatus(id, st);
+        });
+        if (state.atlasFog) {
+          const pool = getSelectedObjectsPool();
+          const opened = pool.filter((o) => isMastered(state.progress, o.id)).length;
+          const pct = pool.length ? Math.round((opened / pool.length) * 100) : 0;
+          showToast(`🌫️ Туман войны: открыто ${opened} из ${pool.length} (${pct}%)`, 'info');
+        }
+      }
+
+      function clearGpsLocation() {
+        gpsGroup.clearLayers();
+        document.getElementById('gps-info-card').classList.add('hidden');
+      }
+
+      function locateUserGps() {
+        playTone('click');
+        if (!navigator.geolocation) {
+          showToast('Геолокация не поддерживается вашим браузером', 'error');
+          return;
+        }
+        showToast('Определяю ваше местоположение...', 'info');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            const acc = Math.min(pos.coords.accuracy || 50, 500);
+            gpsGroup.clearLayers();
+
+            L.circle([lat, lng], {
+              renderer: sharedCanvas,
+              radius: acc,
+              color: '#0ea5e9',
+              weight: 1.5,
+              fillColor: '#38bdf8',
+              fillOpacity: 0.16,
+              interactive: false
+            }).addTo(gpsGroup);
+            L.circleMarker([lat, lng], {
+              renderer: sharedCanvas,
+              radius: 7.5,
+              color: '#ffffff',
+              weight: 3,
+              fillColor: '#0284c7',
+              fillOpacity: 1,
+              interactive: false
+            }).addTo(gpsGroup);
+
+            const distToCenter = haversineMeters(lat, lng, DATA.meta.center[0], DATA.meta.center[1]);
+            const inDistrict = DATA.objects.find((o) => o.category === 'districts' && isPointInGeoJson(lat, lng, o.geometry));
+            const inMicro = DATA.objects.find((o) => o.category === 'microdistricts' && isPointInGeoJson(lat, lng, o.geometry));
+
+            let nearMicro = null, nearMicroD = Infinity;
+            if (!inMicro) {
+              DATA.objects.filter((o) => o.category === 'microdistricts').forEach((o) => {
+                const c = getPolygonCenterLatLng(o.geometry);
+                const d = haversineMeters(lat, lng, c[0], c[1]);
+                if (d < nearMicroD) { nearMicroD = d; nearMicro = o; }
+              });
+            }
+
+            let nearMetro = null, nearMetroD = Infinity;
+            ALL_METRO_STATIONS.forEach((st) => {
+              const d = haversineMeters(lat, lng, st.coords[0], st.coords[1]);
+              if (d < nearMetroD) { nearMetroD = d; nearMetro = st; }
+            });
+
+            let nearSq = null, nearSqD = Infinity;
+            DATA.objects.filter((o) => o.category === 'squares').forEach((o) => {
+              const c = getPolygonCenterLatLng(o.geometry);
+              const d = haversineMeters(lat, lng, c[0], c[1]);
+              if (d < nearSqD) { nearSqD = d; nearSq = o; }
+            });
+
+            const titleEl = document.getElementById('gps-title');
+            const subEl = document.getElementById('gps-subtitle');
+            const detEl = document.getElementById('gps-details');
+
+            if (inDistrict) {
+              titleEl.textContent = inMicro ? `Микрорайон ${inMicro.name}` : inDistrict.name;
+              subEl.textContent = inMicro ? inDistrict.name : `До центра Минска: ${formatDistanceRu(distToCenter)}`;
+            } else {
+              titleEl.textContent = 'За пределами Минска';
+              subEl.textContent = `До центра города: ${formatDistanceRu(distToCenter)}`;
+            }
+
+            const rows = [];
+            if (!inMicro && nearMicro) {
+              rows.push(`<div>🏘️ Ближайший микрорайон: <strong>${nearMicro.name}</strong> (${formatDistanceRu(nearMicroD)})</div>`);
+            }
+            if (nearMetro) {
+              rows.push(`<div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background:${nearMetro.color}"></span><span>Метро: <strong>${nearMetro.name}</strong> (${formatDistanceRu(nearMetroD)})</span></div>`);
+            }
+            if (nearSq) {
+              rows.push(`<div>🏛️ Ориентир: <strong>${nearSq.name}</strong> (${formatDistanceRu(nearSqD)})</div>`);
+            }
+            detEl.innerHTML = rows.join('');
+
+            document.getElementById('info-card').classList.add('hidden');
+            document.getElementById('gps-info-card').classList.remove('hidden');
+            map.flyTo([lat, lng], distToCenter < 25000 ? 14 : 11.5, { duration: 0.75 });
+            lucide.createIcons();
+          },
+          (err) => {
+            const msg = err.code === 1
+              ? 'Доступ к геолокации запрещён в настройках браузера'
+              : 'Не удалось определить местоположение';
+            showToast(msg, 'error');
+          },
+          { enableHighAccuracy: true, timeout: 8000, maximumAge: 15000 }
+        );
+      }
+
+      function haversineMeters(lat1, lng1, lat2, lng2) {
+        const R = 6371000;
+        const toRad = (d) => (d * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLng = toRad(lng2 - lng1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+        return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function formatDistanceRu(meters) {
+        if (meters < 1000) return `${Math.round(meters)} м`;
+        return `${(meters / 1000).toFixed(2).replace('.', ',')} км`;
+      }
+
+      function pointInRing(lng, lat, ring) {
+        let inside = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          const xi = ring[i][0], yi = ring[i][1];
+          const xj = ring[j][0], yj = ring[j][1];
+          const intersect = ((yi > lat) !== (yj > lat)) && (lng < ((xj - xi) * (lat - yi)) / ((yj - yi) || 1e-12) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      function isPointInGeoJson(lat, lng, geom) {
+        if (!geom) return false;
+        if (geom.type === 'Polygon') {
+          if (!pointInRing(lng, lat, geom.coordinates[0])) return false;
+          for (let h = 1; h < geom.coordinates.length; h++) {
+            if (pointInRing(lng, lat, geom.coordinates[h])) return false;
+          }
+          return true;
+        }
+        if (geom.type === 'MultiPolygon') {
+          return geom.coordinates.some((poly) => {
+            if (!pointInRing(lng, lat, poly[0])) return false;
+            for (let h = 1; h < poly.length; h++) {
+              if (pointInRing(lng, lat, poly[h])) return false;
+            }
+            return true;
+          });
+        }
+        return false;
+      }
+
+      function distanceToGeometry(lat, lng, geom) {
+        if (isPointInGeoJson(lat, lng, geom)) {
+          const c = getPolygonCenterLatLng(geom);
+          return { distMeters: 0, nearestLatLng: [lat, lng], centerLatLng: c };
+        }
+        const ringsOrLines = [];
+        if (geom.type === 'Polygon') ringsOrLines.push(geom.coordinates[0]);
+        else if (geom.type === 'MultiPolygon') geom.coordinates.forEach((p) => ringsOrLines.push(p[0]));
+        else if (geom.type === 'LineString') ringsOrLines.push(geom.coordinates);
+        else if (geom.type === 'MultiLineString') geom.coordinates.forEach((l) => ringsOrLines.push(l));
+
+        let bestDist = Infinity;
+        let bestPt = DATA.meta.center;
+        const cosLat = Math.cos((lat * Math.PI) / 180);
+
+        ringsOrLines.forEach((seq) => {
+          for (let i = 0; i < seq.length; i++) {
+            const [x1, y1] = seq[i];
+            const dV = haversineMeters(lat, lng, y1, x1);
+            if (dV < bestDist) { bestDist = dV; bestPt = [y1, x1]; }
+            if (i + 1 < seq.length) {
+              const [x2, y2] = seq[i + 1];
+              const dx = (x2 - x1) * cosLat;
+              const dy = y2 - y1;
+              const lenSq = dx * dx + dy * dy;
+              if (lenSq > 1e-14) {
+                const t = Math.max(0, Math.min(1, (((lng - x1) * cosLat) * dx + (lat - y1) * dy) / lenSq));
+                const px = x1 + t * (x2 - x1);
+                const py = y1 + t * (y2 - y1);
+                const dS = haversineMeters(lat, lng, py, px);
+                if (dS < bestDist) { bestDist = dS; bestPt = [py, px]; }
+              }
+            }
+          }
+        });
+        const centerLatLng = (geom.type === 'LineString' || geom.type === 'MultiLineString')
+          ? getStreetMidpointLatLng(geom)
+          : getPolygonCenterLatLng(geom);
+        return { distMeters: bestDist, nearestLatLng: bestPt, centerLatLng };
+      }
+
+
+
+      function placeGeoGuessrPin(latlng) {
+        if (state.screen !== 'play' || state.activePlayMode !== 'geoguessr' || state.locked) return;
+        playTone('click');
+        state.geoGuessrPin = [latlng.lat, latlng.lng];
+        geoGuessrGroup.clearLayers();
+        L.circleMarker(state.geoGuessrPin, {
+          renderer: sharedCanvas,
+          radius: 13,
+          color: '#ef4444',
+          weight: 2,
+          fillColor: '#ef4444',
+          fillOpacity: 0.22,
+          interactive: false
+        }).addTo(geoGuessrGroup);
+        L.circleMarker(state.geoGuessrPin, {
+          renderer: sharedCanvas,
+          radius: 6,
+          color: '#ffffff',
+          weight: 2.5,
+          fillColor: '#ef4444',
+          fillOpacity: 1,
+          interactive: false
+        }).addTo(geoGuessrGroup);
+        const btn = document.getElementById('btn-geo-confirm');
+        if (btn) btn.disabled = false;
+        const hint = document.getElementById('geo-pick-hint');
+        if (hint) hint.textContent = '📍 Метка поставлена — можно передвинуть или подтвердить';
+      }
+
+      map.on('click', (e) => {
+        if (state.screen === 'play' && state.activePlayMode === 'geoguessr' && !state.locked) {
+          placeGeoGuessrPin(e.latlng);
+        }
+      });
 
       // =======================================================================
       // HELPERS
@@ -3075,7 +3709,9 @@
           const selected = state.selectedCategories.includes(cat.id);
           const count = DATA.objects.filter((o) => o.category === cat.id).length;
           const pct = getCategoryMasteryPct(cat.id);
-          const shortTitle = cat.id === 'districts' ? 'Районы' : (cat.id === 'microdistricts' ? 'Микрор-ны' : 'Улицы');
+          const shortTitle = cat.id === 'districts'
+            ? 'Районы'
+            : (cat.id === 'microdistricts' ? 'Микрор-ны' : (cat.id === 'streets' ? 'Улицы' : (cat.shortName || cat.name)));
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `text-left p-2.5 rounded-2xl border transition flex flex-col justify-between ${
@@ -3205,8 +3841,19 @@
 
         const mapmodeRow = document.getElementById('mapmode-row');
         if (mapmodeRow) {
-          const isGuessSelected = state.selectedMode === 'guess' || (state.selectedMode === 'mistakes' && state.mistakesSubMode === 'guess');
-          mapmodeRow.classList.toggle('hidden', isGuessSelected);
+          const hideMapMode = ['guess', 'geoguessr', 'links'].includes(state.selectedMode)
+            || (state.selectedMode === 'mistakes' && state.mistakesSubMode === 'guess');
+          mapmodeRow.classList.toggle('hidden', hideMapMode);
+        }
+        const linksFilterRow = document.getElementById('links-filter-row');
+        if (linksFilterRow) {
+          linksFilterRow.classList.toggle('hidden', state.selectedMode !== 'links');
+          linksFilterRow.querySelectorAll('.links-filter-btn').forEach((btn) => {
+            const active = btn.dataset.linksFilter === state.linksFilter;
+            btn.className = `links-filter-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition ${
+              active ? 'bg-violet-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`;
+          });
         }
         document.querySelectorAll('.mapmode-btn').forEach((btn) => {
           const active = (btn.dataset.mapmode === 'studyge') === state.studyGeMode;
@@ -3269,7 +3916,7 @@
             menuCardEl.style.transform = 'translate3d(0, 100%, 0)';
             menuScreenEl.classList.remove('hidden');
             void menuCardEl.offsetHeight;
-            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.39, 1)';
+            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.46, 1)';
             menuCardEl.style.transform = 'translate3d(0, 0, 0)';
             setTimeout(() => {
               if (tok !== _menuSheetAnimToken) return;
@@ -3296,15 +3943,24 @@
         document.getElementById('btn-home').classList.remove('hidden', 'sm:flex');
         document.getElementById('btn-home').classList.add('flex');
         document.getElementById('atlas-mode-bar').classList.add('hidden');
+        document.getElementById('review-map-bar').classList.add('hidden');
         document.getElementById('atlas-panel').classList.add('hidden');
         syncMenuPeekBar();
         document.getElementById('btn-atlas-drawer').classList.add('hidden');
         document.getElementById('btn-atlas-drawer').classList.remove('flex');
         document.getElementById('btn-atlas-heatmap-top').classList.add('hidden');
         document.getElementById('btn-atlas-heatmap-top').classList.remove('flex');
+        document.getElementById('btn-atlas-fog').classList.add('hidden');
+        document.getElementById('btn-atlas-fog').classList.remove('flex');
+        state.atlasFog = false;
+        fogGroup.clearLayers();
+        geoGuessrGroup.clearLayers();
+        linksVisualGroup.clearLayers();
         document.getElementById('info-card').classList.add('hidden');
         if (state.screen === 'play') updateOverlayLabels();
         document.getElementById('guess-dock').classList.add('hidden');
+        document.getElementById('geoguessr-dock').classList.add('hidden');
+        document.getElementById('links-dock').classList.add('hidden');
         document.getElementById('summary-modal').classList.add('hidden');
         document.getElementById('mode-subtitle').textContent = 'География Минска';
 
@@ -3349,11 +4005,18 @@
         document.getElementById('btn-back-menu').classList.add('flex');
         document.getElementById('btn-home').classList.add('hidden', 'sm:flex');
         document.getElementById('btn-home').classList.remove('flex');
+        document.getElementById('review-map-bar').classList.add('hidden');
         document.getElementById('atlas-mode-bar').classList.remove('hidden');
         document.getElementById('btn-atlas-drawer').classList.remove('hidden');
         document.getElementById('btn-atlas-drawer').classList.add('flex');
         document.getElementById('btn-atlas-heatmap-top').classList.remove('hidden');
         document.getElementById('btn-atlas-heatmap-top').classList.add('flex');
+        document.getElementById('btn-atlas-fog').classList.remove('hidden');
+        document.getElementById('btn-atlas-fog').classList.add('flex');
+        geoGuessrGroup.clearLayers();
+        linksVisualGroup.clearLayers();
+        document.getElementById('geoguessr-dock').classList.add('hidden');
+        document.getElementById('links-dock').classList.add('hidden');
         document.getElementById('info-card').classList.add('hidden');
 
         // Keep Atlas drawer open on wide desktop, hidden by default on mobile/tablet so map is 100% open
@@ -3409,6 +4072,10 @@
       function toggleAtlasHeatmap() {
         playTone('click');
         state.atlasHeatmap = !state.atlasHeatmap;
+        if (state.atlasHeatmap && state.atlasFog) {
+          state.atlasFog = false;
+          renderFogOfWar();
+        }
         updateAtlasHeatmapUI();
         layerRegistry.forEach((entry, id) => {
           const st = state.atlasSelectedId === id ? 'highlight' : 'default';
@@ -3441,7 +4108,7 @@
 
       function setAtlasMode(mode) {
         if (mode === 'all') {
-          state.selectedCategories = ['districts', 'microdistricts', 'streets'];
+          state.selectedCategories = ['districts', 'microdistricts', 'streets', 'squares'];
           state.selectedMicroTiers = [1, 2, 3];
           state.selectedStreetTiers = [1, 2, 3];
         } else {
@@ -3462,6 +4129,7 @@
         renderAtlasPills();
         renderAtlasList();
         updateAtlasHeatmapUI();
+        renderFogOfWar();
         scheduleOverlayLabelsUpdate();
       }
 
@@ -3516,7 +4184,7 @@
         // Sync top floating Atlas mode bar
         document.querySelectorAll('.atlas-mode-btn').forEach((btn) => {
           const active = btn.dataset.atlasMode === curMode;
-          btn.className = `atlas-mode-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${
+          btn.className = `atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition ${
             active
               ? 'bg-indigo-600 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
@@ -3530,6 +4198,7 @@
           { id: 'districts', name: 'Районы' },
           { id: 'microdistricts', name: 'Микрор-ны' },
           { id: 'streets', name: 'Улицы' },
+          { id: 'squares', name: 'Площади' },
           { id: 'all', name: 'Все' }
         ];
         pills.forEach((p) => {
@@ -3556,7 +4225,7 @@
           floatingStreetTiers.querySelectorAll('.atlas-tier-btn').forEach((btn) => {
             const t = Number(btn.dataset.atlasTier);
             const active = state.selectedStreetTiers.includes(t);
-            btn.className = `atlas-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition ${
+            btn.className = `atlas-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition ${
               active
                 ? 'bg-amber-500 text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
@@ -3569,7 +4238,7 @@
           floatingMicroTiers.querySelectorAll('.atlas-micro-tier-btn').forEach((btn) => {
             const t = Number(btn.dataset.atlasMicroTier);
             const active = state.selectedMicroTiers.includes(t);
-            btn.className = `atlas-micro-tier-btn px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold transition ${
+            btn.className = `atlas-micro-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition ${
               active
                 ? 'bg-emerald-500 text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
@@ -3661,8 +4330,8 @@
         }
         state.atlasSelectedId = id;
         setObjectStatus(id, 'highlight');
-        flyToObject(id, 180);
         showInfoCard(id, { isAtlas: true });
+        flyToObject(id, 180);
         renderAtlasList();
         scheduleOverlayLabelsUpdate();
       }
@@ -3672,7 +4341,7 @@
         const obj = DATA.objects.find((o) => o.id === id);
         if (!obj) return;
 
-        document.getElementById('info-cat-badge').textContent = obj.category === 'streets' && obj.tier ? `${getCategoryName(obj.category)} • ${obj.tier} ур.` : getCategoryName(obj.category);
+        document.getElementById('info-cat-badge').textContent = (obj.category === 'streets' || obj.category === 'microdistricts') && obj.tier ? `${getCategoryName(obj.category)} • ${obj.tier} ур.` : getCategoryName(obj.category);
         document.getElementById('info-title').textContent = obj.name;
         document.getElementById('info-district').textContent = obj.district;
         document.getElementById('info-metro').textContent = obj.metro;
@@ -3754,15 +4423,37 @@
         state.sessionMistakeIds = [];
         state.sessionMistakeClicks = 0;
         state.timerSeconds = 0;
+        state.geoGuessrPin = null;
+        state.geoGuessrHintUsed = false;
+        state.geoGuessrTotalScore = 0;
+        state.geoGuessrRounds = [];
+        geoGuessrGroup.clearLayers();
+        linksVisualGroup.clearLayers();
 
+        if (playMode === 'links') {
+          const linkEligible = pool.filter((o) => o.category !== 'districts');
+          const effectivePool = linkEligible.length >= 4
+            ? linkEligible
+            : DATA.objects.filter((o) => o.category === 'microdistricts' || o.category === 'squares');
+          const linkLimit = state.questionCount === 'all' ? effectivePool.length : Math.min(Number(state.questionCount), effectivePool.length);
+          state.queue = buildSrsWeightedQueue(effectivePool, linkLimit);
+        }
+
+        const modeTitles = {
+          find: 'Найди на карте',
+          guess: 'Угадай объект',
+          geoguessr: 'ГеоГесср Минска',
+          links: 'Блиц: Связи'
+        };
         document.getElementById('mode-subtitle').textContent = isMistakesRun
           ? 'Работа над ошибками'
-          : (playMode === 'find' ? 'Найди на карте' : 'Угадай объект');
+          : (modeTitles[playMode] || 'Тренировка');
         document.getElementById('btn-back-menu').classList.remove('hidden');
         document.getElementById('btn-back-menu').classList.add('flex');
         document.getElementById('btn-home').classList.add('hidden', 'sm:flex');
         document.getElementById('btn-home').classList.remove('flex');
         document.getElementById('atlas-mode-bar').classList.add('hidden');
+        document.getElementById('review-map-bar').classList.add('hidden');
         document.getElementById('hud-center').classList.remove('hidden');
         document.getElementById('hud-stats').classList.remove('hidden');
         document.getElementById('hud-stats').classList.add('flex');
@@ -3773,19 +4464,33 @@
         document.getElementById('btn-atlas-drawer').classList.remove('flex');
         document.getElementById('btn-atlas-heatmap-top').classList.add('hidden');
         document.getElementById('btn-atlas-heatmap-top').classList.remove('flex');
+        document.getElementById('btn-atlas-fog').classList.add('hidden');
+        document.getElementById('btn-atlas-fog').classList.remove('flex');
+        state.atlasFog = false;
+        fogGroup.clearLayers();
+        clearGpsLocation();
         document.getElementById('guess-dock').classList.toggle('hidden', playMode !== 'guess');
-
-        const mapPool = (playMode === 'find' && state.studyGeMode)
-          ? [...state.queue]
-          : (isMistakesRun
-            ? DATA.objects.filter((o) => new Set(pool.map((x) => x.category)).has(o.category))
-            : pool);
+        document.getElementById('geoguessr-dock').classList.toggle('hidden', playMode !== 'geoguessr');
+        document.getElementById('links-dock').classList.toggle('hidden', playMode !== 'links');
 
         assignRandomRegionColors(DATA.objects);
-        renderObjectsOnMap(mapPool, {
-          interactive: playMode === 'find',
-          defaultStatus: playMode === 'guess' ? 'muted' : 'default'
-        });
+        if (playMode === 'geoguessr') {
+          clearObjectLayers();
+          resetCamera();
+        } else if (playMode === 'links') {
+          renderObjectsOnMap(state.queue, { interactive: false, defaultStatus: 'muted' });
+          resetCamera();
+        } else {
+          const mapPool = (playMode === 'find' && state.studyGeMode)
+            ? [...state.queue]
+            : (isMistakesRun
+              ? DATA.objects.filter((o) => new Set(pool.map((x) => x.category)).has(o.category))
+              : pool);
+          renderObjectsOnMap(mapPool, {
+            interactive: playMode === 'find',
+            defaultStatus: playMode === 'guess' ? 'muted' : 'default'
+          });
+        }
 
         updateHudStats();
 
@@ -3935,6 +4640,33 @@
           }
           document.getElementById('btn-hint').classList.remove('hidden');
           document.getElementById('btn-reveal').classList.remove('hidden');
+        } else if (state.activePlayMode === 'geoguessr') {
+          clearObjectLayers();
+          geoGuessrGroup.clearLayers();
+          state.geoGuessrPin = null;
+          state.geoGuessrHintUsed = false;
+          const qEl = document.getElementById('hud-question-text');
+          qEl.textContent = `📍 ${current.name}`;
+          qEl.classList.remove('animate-question-in');
+          void qEl.offsetWidth;
+          qEl.classList.add('animate-question-in');
+          document.getElementById('btn-hint').classList.remove('hidden');
+          document.getElementById('btn-reveal').classList.add('hidden');
+          document.getElementById('geo-phase-pick').classList.remove('hidden');
+          document.getElementById('geo-phase-result').classList.add('hidden');
+          document.getElementById('btn-geo-confirm').disabled = true;
+          document.getElementById('geo-pick-hint').textContent = '📍 Нажмите на карту, чтобы поставить метку';
+          document.getElementById('geo-round-score-pill').textContent = `${state.geoGuessrTotalScore.toLocaleString('ru-RU')} очк.`;
+          resetCamera();
+        } else if (state.activePlayMode === 'links') {
+          const qEl = document.getElementById('hud-question-text');
+          qEl.textContent = current.name;
+          qEl.classList.remove('animate-question-in');
+          void qEl.offsetWidth;
+          qEl.classList.add('animate-question-in');
+          document.getElementById('btn-hint').classList.remove('hidden');
+          document.getElementById('btn-reveal').classList.add('hidden');
+          renderLinksDock(current);
         } else {
           document.getElementById('hud-question-text').textContent = 'Какой объект выделен?';
           document.getElementById('btn-hint').classList.remove('hidden');
@@ -3943,6 +4675,412 @@
           flyToObject(current.id, 210);
           renderGuessDock(current);
         }
+      }
+
+      function confirmGeoGuessrPin() {
+        if (state.screen !== 'play' || state.activePlayMode !== 'geoguessr' || state.locked || !state.geoGuessrPin) return;
+        const current = state.queue[state.currentIndex];
+        if (!current) return;
+        state.locked = true;
+
+        const [pLat, pLng] = state.geoGuessrPin;
+        const { distMeters, nearestLatLng, centerLatLng } = distanceToGeometry(pLat, pLng, current.geometry);
+        const insideOrBullseye = distMeters <= 150;
+        let pts = insideOrBullseye
+          ? 5000
+          : Math.max(0, Math.round(5000 * Math.exp(-(distMeters / 1000) / 2.6)));
+        if (state.geoGuessrHintUsed) pts = Math.max(0, pts - 500);
+
+        state.geoGuessrTotalScore += pts;
+        const isGood = pts >= 3500;
+        recordAnswer(current.id, isGood, { hadPriorMiss: false });
+        if (!isGood) {
+          state.sessionMistakeClicks += 1;
+          if (state.useLives) state.lives = Math.max(0, state.lives - 1);
+        }
+        updateHudStats();
+
+        state.geoGuessrRounds.push({
+          obj: current,
+          pinLatLng: [pLat, pLng],
+          nearestLatLng,
+          distMeters,
+          score: pts
+        });
+
+        // Reveal true object + dashed line connecting pin to target
+        renderObjectsOnMap([current], { interactive: false, defaultStatus: isGood ? 'correct' : 'wrong' });
+        if (distMeters > 10) {
+          L.polyline([state.geoGuessrPin, nearestLatLng], {
+            renderer: sharedCanvas,
+            color: isGood ? '#10b981' : '#f43f5e',
+            weight: 3,
+            dashArray: '6 6',
+            opacity: 0.95,
+            interactive: false
+          }).addTo(geoGuessrGroup);
+        }
+        L.circleMarker(nearestLatLng, {
+          renderer: sharedCanvas,
+          radius: 5.5,
+          color: '#ffffff',
+          weight: 2,
+          fillColor: '#10b981',
+          fillOpacity: 1,
+          interactive: false
+        }).addTo(geoGuessrGroup);
+
+        playTone(isGood ? 'correct' : 'wrong', state.streak);
+        triggerHaptic(isGood ? 'good' : 'bad');
+
+        const verdictEl = document.getElementById('geo-res-verdict');
+        const distEl = document.getElementById('geo-res-dist');
+        const ptsEl = document.getElementById('geo-res-pts');
+        const totEl = document.getElementById('geo-res-total');
+        const barEl = document.getElementById('geo-res-bar');
+
+        if (distMeters === 0) {
+          verdictEl.textContent = '🎯 В яблочко — внутри контура!';
+          verdictEl.className = 'text-sm font-extrabold text-emerald-600 dark:text-emerald-400';
+          distEl.textContent = state.geoGuessrHintUsed ? 'Штраф за подсказку −500' : 'Идеальное попадание';
+        } else if (pts >= 4000) {
+          verdictEl.textContent = '🔥 Очень близко!';
+          verdictEl.className = 'text-sm font-extrabold text-emerald-600 dark:text-emerald-400';
+          distEl.textContent = `Промах: ${formatDistanceRu(distMeters)}${state.geoGuessrHintUsed ? ' (−500 подсказка)' : ''}`;
+        } else if (pts >= 2500) {
+          verdictEl.textContent = '👍 Неплохо!';
+          verdictEl.className = 'text-sm font-extrabold text-amber-600 dark:text-amber-400';
+          distEl.textContent = `Промах: ${formatDistanceRu(distMeters)}${state.geoGuessrHintUsed ? ' (−500 подсказка)' : ''}`;
+        } else {
+          verdictEl.textContent = '📍 Далековато';
+          verdictEl.className = 'text-sm font-extrabold text-rose-600 dark:text-rose-400';
+          distEl.textContent = `Промах: ${formatDistanceRu(distMeters)}${state.geoGuessrHintUsed ? ' (−500 подсказка)' : ''}`;
+        }
+
+        const maxSoFar = (state.currentIndex + 1) * 5000;
+        ptsEl.textContent = `+${pts.toLocaleString('ru-RU')} / 5 000`;
+        totEl.textContent = `Всего: ${state.geoGuessrTotalScore.toLocaleString('ru-RU')} / ${maxSoFar.toLocaleString('ru-RU')}`;
+        document.getElementById('geo-phase-pick').classList.add('hidden');
+        document.getElementById('geo-phase-result').classList.remove('hidden');
+        document.getElementById('btn-geo-next').textContent = state.currentIndex + 1 >= state.queue.length || (state.useLives && state.lives <= 0)
+          ? 'Показать итоги →'
+          : 'Далее →';
+
+        if (barEl) {
+          barEl.style.width = '0%';
+          requestAnimationFrame(() => {
+            barEl.style.width = `${Math.round((pts / 5000) * 100)}%`;
+          });
+        }
+
+        // Fit both pin and revealed object smoothly
+        const fitBounds = L.latLngBounds([state.geoGuessrPin, nearestLatLng, centerLatLng]);
+        const entry = layerRegistry.get(current.id);
+        if (entry && entry.visualLayer) fitBounds.extend(entry.visualLayer.getBounds());
+        const pad = getDynamicMapPadding(210);
+        map.flyToBounds(fitBounds, {
+          paddingTopLeft: pad.paddingTopLeft,
+          paddingBottomRight: pad.paddingBottomRight,
+          maxZoom: 14,
+          duration: 0.7
+        });
+      }
+
+      const ALL_MINSK_DISTRICTS = [
+        'Центральный район', 'Советский район', 'Первомайский район',
+        'Партизанский район', 'Заводской район', 'Ленинский район',
+        'Октябрьский район', 'Московский район', 'Фрунзенский район'
+      ];
+
+      // Build exact metro station coordinate & line index from DATA.overlays.metroLines
+      const ALL_METRO_STATIONS = [];
+      const METRO_BY_NORM = new Map();
+      (DATA.overlays && DATA.overlays.metroLines ? DATA.overlays.metroLines : []).forEach((line) => {
+        (line.stations || []).forEach((st) => {
+          const rec = { name: st.name, coords: st.coords, color: line.color, lineId: line.id, lineName: line.name };
+          ALL_METRO_STATIONS.push(rec);
+          METRO_BY_NORM.set(st.name.toLowerCase().replace(/ё/g, 'е').trim(), rec);
+        });
+      });
+
+      function normalizeRuName(s) {
+        return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/^ст\.\s*м\.?\s*/i, '').trim();
+      }
+
+      function findMetroStationRecord(name) {
+        const norm = normalizeRuName(name);
+        if (!norm) return null;
+        if (METRO_BY_NORM.has(norm)) return METRO_BY_NORM.get(norm);
+        for (const st of ALL_METRO_STATIONS) {
+          const sn = normalizeRuName(st.name);
+          if (sn.includes(norm) || norm.includes(sn)) return st;
+        }
+        return null;
+      }
+
+      function extractAllDistricts(raw) {
+        if (!raw) return [];
+        const low = raw.toLowerCase();
+        const found = [];
+        ALL_MINSK_DISTRICTS.forEach((d) => {
+          const stem = d.split(' ')[0].toLowerCase().slice(0, 6);
+          if (low.includes(stem)) found.push(d);
+        });
+        return found;
+      }
+
+      function extractAllMetros(raw) {
+        if (!raw || raw.toLowerCase().includes('нет метро')) return [];
+        const parts = raw.split(/[\/,]/).map((s) => s.split('(')[0].replace(/^ст\.\s*м\.?\s*/i, '').trim()).filter((s) => s.length >= 3);
+        const recs = [];
+        const seen = new Set();
+        parts.forEach((p) => {
+          const rec = findMetroStationRecord(p);
+          if (rec && !seen.has(rec.name)) {
+            seen.add(rec.name);
+            recs.push(rec);
+          }
+        });
+        return recs;
+      }
+
+      function getObjectApproxCenter(obj) {
+        if (!obj || !obj.geometry) return DATA.meta.center;
+        if (obj.geometry.type === 'LineString' || obj.geometry.type === 'MultiLineString') {
+          return getStreetMidpointLatLng(obj.geometry);
+        }
+        return getPolygonCenterLatLng(obj.geometry);
+      }
+
+      function syncLinksDockFilterUI() {
+        document.querySelectorAll('.links-dock-filter').forEach((btn) => {
+          const active = btn.dataset.linksFilter === state.linksFilter;
+          btn.className = `links-dock-filter px-2 py-0.5 rounded-lg transition ${
+            active ? 'bg-violet-600 text-white shadow-sm' : 'text-slate-500 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70'
+          }`;
+        });
+      }
+
+      function renderLinksDock(current) {
+        linksVisualGroup.clearLayers();
+        const fbWrap = document.getElementById('links-feedback');
+        if (fbWrap) fbWrap.classList.add('hidden');
+        syncLinksDockFilterUI();
+
+        const validDistricts = extractAllDistricts(current.district);
+        const validMetros = extractAllMetros(current.metro);
+        const objCenter = getObjectApproxCenter(current);
+
+        // If object has no named metro in text, find truly nearest metro station geometrically when metro filter is forced
+        let primaryMetroRec = validMetros[0] || null;
+        let allValidMetroNames = new Set(validMetros.map((m) => m.name));
+        if (!primaryMetroRec && ALL_METRO_STATIONS.length) {
+          let bestSt = null, bestD = Infinity;
+          ALL_METRO_STATIONS.forEach((st) => {
+            const d = haversineMeters(objCenter[0], objCenter[1], st.coords[0], st.coords[1]);
+            if (d < bestD) { bestD = d; bestSt = st; }
+          });
+          if (bestSt && bestD <= 4500) {
+            primaryMetroRec = bestSt;
+            allValidMetroNames.add(bestSt.name);
+          }
+        }
+
+        const canMetro = Boolean(primaryMetroRec);
+        const canDist = validDistricts.length > 0;
+        let askMetro;
+        if (state.linksFilter === 'metro') askMetro = canMetro;
+        else if (state.linksFilter === 'districts') askMetro = !canDist && canMetro;
+        else askMetro = canMetro && (!canDist || (state.currentIndex % 2 === 1));
+
+        const promptEl = document.getElementById('links-question-prompt');
+        const badgeEl = document.getElementById('links-type-badge');
+        const grid = document.getElementById('links-choices');
+        grid.innerHTML = '';
+
+        let correctAns;
+        let distractors = [];
+
+        if (askMetro) {
+          promptEl.textContent = 'Какая станция метро ближе?';
+          badgeEl.textContent = '🚇 Метро';
+          correctAns = primaryMetroRec.name;
+          // Smart geographically close distractors (exclude ALL valid metro stations of this object!)
+          const candidates = ALL_METRO_STATIONS
+            .filter((st) => !allValidMetroNames.has(st.name))
+            .map((st) => ({
+              name: st.name,
+              dist: haversineMeters(primaryMetroRec.coords[0], primaryMetroRec.coords[1], st.coords[0], st.coords[1])
+            }))
+            .sort((a, b) => a.dist - b.dist);
+          const nearPool = candidates.slice(0, 6).map((c) => c.name);
+          const midPool = candidates.slice(6, 15).map((c) => c.name);
+          distractors = [...shuffle(nearPool).slice(0, 2), ...shuffle(midPool).slice(0, 1)];
+          if (distractors.length < 3) {
+            const fallback = candidates.map((c) => c.name).filter((n) => !distractors.includes(n));
+            distractors.push(...fallback.slice(0, 3 - distractors.length));
+          }
+        } else {
+          promptEl.textContent = 'В каком районе находится?';
+          badgeEl.textContent = '🗺️ Район';
+          correctAns = validDistricts[0] || ALL_MINSK_DISTRICTS[0];
+          const validDistSet = new Set(validDistricts.length ? validDistricts : [correctAns]);
+          // Smart neighboring district distractors (exclude ALL valid districts on border!)
+          const distObjs = DATA.objects.filter((o) => o.category === 'districts');
+          const candidates = ALL_MINSK_DISTRICTS
+            .filter((d) => !validDistSet.has(d))
+            .map((d) => {
+              const dObj = distObjs.find((o) => o.name === d);
+              const dc = dObj ? getPolygonCenterLatLng(dObj.geometry) : DATA.meta.center;
+              return { name: d, dist: haversineMeters(objCenter[0], objCenter[1], dc[0], dc[1]) };
+            })
+            .sort((a, b) => a.dist - b.dist);
+          const nearD = candidates.slice(0, 4).map((c) => c.name);
+          const farD = candidates.slice(4).map((c) => c.name);
+          distractors = [...shuffle(nearD).slice(0, 2), ...shuffle(farD).slice(0, 1)];
+          if (distractors.length < 3) {
+            const fallback = candidates.map((c) => c.name).filter((n) => !distractors.includes(n));
+            distractors.push(...fallback.slice(0, 3 - distractors.length));
+          }
+        }
+
+        const options = shuffle([correctAns, ...distractors.slice(0, 3)]);
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-3 py-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200/80 dark:border-slate-700/70 text-xs font-bold text-slate-800 dark:text-slate-100 transition text-left leading-tight';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            state.locked = true;
+            const isCorrect = opt === correctAns;
+            grid.querySelectorAll('button').forEach((b) => {
+              b.disabled = true;
+              if (b.textContent === correctAns) {
+                b.className = 'px-3 py-2.5 rounded-xl bg-emerald-500 text-white border border-emerald-600 text-xs font-extrabold text-left leading-tight shadow-sm';
+              } else if (b === btn && !isCorrect) {
+                b.className = 'px-3 py-2.5 rounded-xl bg-rose-500 text-white border border-rose-600 text-xs font-extrabold text-left leading-tight shadow-sm';
+              } else {
+                b.className += ' opacity-50';
+              }
+            });
+
+            const earnedXp = recordAnswer(current.id, isCorrect, { hadPriorMiss: false });
+            if (!isCorrect) {
+              state.sessionMistakeClicks += 1;
+              if (state.useLives) state.lives = Math.max(0, state.lives - 1);
+            }
+            updateHudStats();
+            playTone(isCorrect ? 'correct' : 'wrong', state.streak);
+            triggerHaptic(isCorrect ? 'good' : 'bad');
+
+            // Draw visual link thread on map!
+            linksVisualGroup.clearLayers();
+            setObjectStatus(current.id, isCorrect ? 'correct' : 'wrong');
+            let detailNote = '';
+
+            if (askMetro && primaryMetroRec) {
+              const { distMeters, nearestLatLng } = distanceToGeometry(primaryMetroRec.coords[0], primaryMetroRec.coords[1], current.geometry);
+              const fromPt = distMeters === 0 ? objCenter : nearestLatLng;
+              const lineColor = primaryMetroRec.color || '#6366f1';
+              L.polyline([fromPt, primaryMetroRec.coords], {
+                renderer: sharedCanvas,
+                color: lineColor,
+                weight: 3.5,
+                dashArray: '6 6',
+                opacity: 0.95,
+                interactive: false
+              }).addTo(linksVisualGroup);
+              const mDot = L.circleMarker(primaryMetroRec.coords, {
+                renderer: sharedCanvas,
+                radius: 7,
+                color: '#ffffff',
+                weight: 2.5,
+                fillColor: lineColor,
+                fillOpacity: 1,
+                interactive: false
+              }).addTo(linksVisualGroup);
+              const distLabel = distMeters > 0 ? `${formatDistanceRu(distMeters)} • ` : '';
+              mDot.bindTooltip(`🚇 ${distLabel}ст. м. ${primaryMetroRec.name}`, {
+                permanent: true,
+                direction: 'top',
+                offset: [0, -10],
+                className: 'street-auto-label'
+              }).openTooltip();
+
+              const fitBounds = L.latLngBounds([fromPt, primaryMetroRec.coords]);
+              const entry = layerRegistry.get(current.id);
+              if (entry && entry.visualLayer) fitBounds.extend(entry.visualLayer.getBounds());
+              const pad = getDynamicMapPadding(235);
+              map.flyToBounds(fitBounds, {
+                paddingTopLeft: pad.paddingTopLeft,
+                paddingBottomRight: pad.paddingBottomRight,
+                maxZoom: 14,
+                duration: 0.65
+              });
+              detailNote = distMeters > 0
+                ? `Ближайшее метро: <strong>${primaryMetroRec.name}</strong> (${formatDistanceRu(distMeters)})`
+                : `Станция <strong>${primaryMetroRec.name}</strong> находится прямо здесь`;
+            } else {
+              // Highlight parent district(s) polygon softly around the object
+              const matchedDists = DATA.objects.filter((o) => o.category === 'districts' && validDistricts.includes(o.name));
+              const fitBounds = L.latLngBounds([]);
+              matchedDists.forEach((dObj) => {
+                const dLatLngs = geoCoordsToLatLngs(dObj.geometry);
+                const poly = L.polygon(dLatLngs, {
+                  renderer: sharedCanvas,
+                  color: '#6366f1',
+                  weight: 2.5,
+                  dashArray: '6 5',
+                  fillColor: '#6366f1',
+                  fillOpacity: 0.14,
+                  interactive: false
+                }).addTo(linksVisualGroup);
+                fitBounds.extend(poly.getBounds());
+              });
+              const entry = layerRegistry.get(current.id);
+              if (entry && entry.visualLayer) {
+                entry.visualLayer.bringToFront();
+                fitBounds.extend(entry.visualLayer.getBounds());
+              }
+              if (fitBounds.isValid()) {
+                const pad = getDynamicMapPadding(235);
+                map.flyToBounds(fitBounds, {
+                  paddingTopLeft: pad.paddingTopLeft,
+                  paddingBottomRight: pad.paddingBottomRight,
+                  maxZoom: 13.5,
+                  duration: 0.65
+                });
+              } else {
+                flyToObject(current.id, 220);
+              }
+              detailNote = validDistricts.length > 1
+                ? `На границе: <strong>${validDistricts.join(' / ')}</strong>`
+                : `Расположение: <strong>${correctAns}</strong>`;
+            }
+
+            if (isCorrect) {
+              flashPromptCorrect();
+              showToast(`Верно! +${earnedXp} XP`, 'success');
+              state.autoNextHandle = setTimeout(() => {
+                state.currentIndex += 1;
+                loadCurrentQuestion();
+              }, 1150);
+            } else {
+              // Pause on mistake so the user can study the visual link on the map
+              const fbText = document.getElementById('links-feedback-text');
+              if (fbText) fbText.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-bold">Мимо.</span> ${detailNote}`;
+              if (fbWrap) fbWrap.classList.remove('hidden');
+              const nextBtn = document.getElementById('btn-links-next');
+              if (nextBtn) {
+                nextBtn.textContent = state.currentIndex + 1 >= state.queue.length || (state.useLives && state.lives <= 0)
+                  ? 'Итоги →'
+                  : 'Далее →';
+              }
+            }
+          });
+          grid.appendChild(btn);
+        });
       }
 
       function getPlayerXp() {
@@ -4032,7 +5170,7 @@
           piece.style.setProperty('--cx', `${(Math.random() - 0.5) * 220}px`);
           piece.style.setProperty('--cr', `${360 + Math.random() * 540}deg`);
           piece.style.setProperty('--cd', `${1.6 + Math.random() * 1.1}s`);
-          piece.style.animationDelay = `${Math.random() * 0.39}s`;
+          piece.style.animationDelay = `${Math.random() * 0.46}s`;
           document.body.appendChild(piece);
           setTimeout(() => piece.remove(), 3100);
         }
@@ -4125,6 +5263,10 @@
       function handleObjectClick(clickedId) {
         if (state.screen === 'atlas') {
           selectAtlasObject(clickedId);
+          return;
+        }
+        if (state.screen === 'review') {
+          selectReviewObject(clickedId);
           return;
         }
         if (state.screen !== 'play' || state.activePlayMode !== 'find' || state.locked) return;
@@ -4400,11 +5542,18 @@
         document.getElementById('summary-title').textContent = outOfLives
           ? 'Жизни закончились'
           : (isFlawless ? 'Идеальный раунд!' : acc >= 70 ? 'Отличная игра!' : 'Раунд завершён!');
-        document.getElementById('summary-subtitle').textContent = outOfLives
-          ? `Допущено ошибок: ${mistakesCount}. Сложные объекты добавлены в умный повтор.`
-          : (isFlawless
-            ? 'Ни одной ошибки — Минск покоряется вам!'
-            : `Допущено ошибок: ${mistakesCount} — сложные объекты добавлены в умный повтор.`);
+        if (state.activePlayMode === 'geoguessr' && state.geoGuessrRounds.length) {
+          const maxScore = state.geoGuessrRounds.length * 5000;
+          const avgDist = state.geoGuessrRounds.reduce((a, r) => a + r.distMeters, 0) / state.geoGuessrRounds.length;
+          document.getElementById('summary-subtitle').textContent =
+            `ГеоГесср: ${state.geoGuessrTotalScore.toLocaleString('ru-RU')} / ${maxScore.toLocaleString('ru-RU')} очк. • ср. промах ${formatDistanceRu(avgDist)}`;
+        } else {
+          document.getElementById('summary-subtitle').textContent = outOfLives
+            ? `Допущено ошибок: ${mistakesCount}. Сложные объекты добавлены в умный повтор.`
+            : (isFlawless
+              ? 'Ни одной ошибки — Минск покоряется вам!'
+              : `Допущено ошибок: ${mistakesCount} — сложные объекты добавлены в умный повтор.`);
+        }
         if (!outOfLives && (isFlawless || acc >= 80)) {
           launchConfettiBurst();
         }
@@ -4438,6 +5587,110 @@
         lucide.createIcons();
       }
 
+      function enterRoundMapReview() {
+        document.getElementById('summary-modal').classList.add('hidden');
+        document.getElementById('hud-center').classList.add('hidden');
+        document.getElementById('hud-stats').classList.add('hidden');
+        document.getElementById('hud-stats').classList.remove('flex');
+        document.getElementById('guess-dock').classList.add('hidden');
+        document.getElementById('geoguessr-dock').classList.add('hidden');
+        document.getElementById('links-dock').classList.add('hidden');
+        document.getElementById('atlas-mode-bar').classList.add('hidden');
+        document.getElementById('atlas-panel').classList.add('hidden');
+        document.getElementById('info-card').classList.add('hidden');
+
+        state.screen = 'review';
+        state.reviewSelectedId = null;
+        state.reviewStatusMap = {};
+
+        document.getElementById('mode-subtitle').textContent = 'Разбор раунда';
+        document.getElementById('btn-back-menu').classList.remove('hidden');
+        document.getElementById('btn-back-menu').classList.add('flex');
+        document.getElementById('btn-home').classList.add('hidden', 'sm:flex');
+        document.getElementById('btn-home').classList.remove('flex');
+        document.getElementById('review-map-bar').classList.remove('hidden');
+
+        const answeredSlice = state.queue.slice(0, Math.max(state.answeredCount, 0));
+        const reviewObjs = answeredSlice.length ? answeredSlice : state.queue.slice();
+        const mistakeSet = new Set(state.sessionMistakeIds || []);
+
+        renderObjectsOnMap(reviewObjs, { interactive: true, defaultStatus: 'correct' });
+        let okCnt = 0;
+        let errCnt = 0;
+        reviewObjs.forEach((o) => {
+          const st = mistakeSet.has(o.id) ? 'wrong' : 'correct';
+          state.reviewStatusMap[o.id] = st;
+          setObjectStatus(o.id, st);
+          if (st === 'wrong') errCnt += 1;
+          else okCnt += 1;
+        });
+
+        const okEl = document.getElementById('review-correct-cnt');
+        const errEl = document.getElementById('review-wrong-cnt');
+        if (okEl) okEl.textContent = String(okCnt);
+        if (errEl) errEl.textContent = String(errCnt);
+
+        geoGuessrGroup.clearLayers();
+        linksVisualGroup.clearLayers();
+        if (state.activePlayMode === 'geoguessr' && state.geoGuessrRounds.length) {
+          state.geoGuessrRounds.forEach((r) => {
+            const isOk = r.score >= 3500;
+            if (r.distMeters > 10) {
+              L.polyline([r.pinLatLng, r.nearestLatLng], {
+                renderer: sharedCanvas,
+                color: isOk ? '#10b981' : '#f43f5e',
+                weight: 2.5,
+                dashArray: '5 5',
+                opacity: 0.9,
+                interactive: false
+              }).addTo(geoGuessrGroup);
+            }
+            L.circleMarker(r.pinLatLng, {
+              renderer: sharedCanvas,
+              radius: 5,
+              color: '#ffffff',
+              weight: 2,
+              fillColor: isOk ? '#10b981' : '#ef4444',
+              fillOpacity: 1,
+              interactive: false
+            }).addTo(geoGuessrGroup);
+          });
+        }
+
+        const groupBounds = L.latLngBounds([]);
+        layerRegistry.forEach((entry) => {
+          if (entry.visualLayer && typeof entry.visualLayer.getBounds === 'function') {
+            groupBounds.extend(entry.visualLayer.getBounds());
+          }
+        });
+        if (groupBounds.isValid()) {
+          const pad = getDynamicMapPadding(72);
+          map.flyToBounds(groupBounds, {
+            paddingTopLeft: pad.paddingTopLeft,
+            paddingBottomRight: pad.paddingBottomRight,
+            maxZoom: 13,
+            duration: 0.7
+          });
+        } else {
+          resetCamera();
+        }
+        updateOverlayLabels();
+        syncMenuPeekBar();
+      }
+
+      function selectReviewObject(id) {
+        playTone('click');
+        if (state.reviewSelectedId && layerRegistry.has(state.reviewSelectedId)) {
+          const prevSt = (state.reviewStatusMap && state.reviewStatusMap[state.reviewSelectedId]) || 'correct';
+          setObjectStatus(state.reviewSelectedId, prevSt);
+        }
+        state.reviewSelectedId = id;
+        setObjectStatus(id, 'highlight');
+        showInfoCard(id, { isAtlas: false });
+        flyToObject(id, 180);
+        scheduleOverlayLabelsUpdate();
+      }
+
       // =======================================================================
       // STATS MODAL
       // =======================================================================
@@ -4450,23 +5703,116 @@
         document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
         document.getElementById('stat-best-streak').textContent = String(p.bestStreak);
 
+        const passWrap = document.getElementById('stat-district-passport');
+        const passCntEl = document.getElementById('stat-passport-count');
+        if (passWrap) {
+          passWrap.innerHTML = '';
+          let stampsEarned = 0;
+          ALL_MINSK_DISTRICTS.forEach((distName) => {
+            const shortName = distName.replace(' район', '');
+            const distObjs = DATA.objects.filter((o) =>
+              o.name === distName || extractAllDistricts(o.district).includes(distName)
+            );
+            const mast = distObjs.filter((o) => isMastered(p, o.id)).length;
+            const pct = distObjs.length ? Math.round((mast / distObjs.length) * 100) : 0;
+            const stamped = pct >= 80;
+            if (stamped) stampsEarned += 1;
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.title = `Тренировать объекты: ${distName}`;
+            card.className = `p-2 rounded-2xl border text-left transition active:scale-95 ${
+              stamped
+                ? 'bg-gradient-to-br from-amber-50 to-yellow-100/80 dark:from-amber-950/60 dark:to-yellow-900/40 border-amber-400/90 dark:border-amber-600/80 shadow-sm'
+                : 'bg-slate-50/90 dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400'
+            }`;
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-extrabold truncate ${stamped ? 'text-amber-800 dark:text-amber-200' : 'text-slate-700 dark:text-slate-200'}">${shortName}</span>
+                <span class="text-xs shrink-0">${stamped ? '🏅' : '⬜'}</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-1">
+                <div class="h-full rounded-full ${stamped ? 'bg-amber-500' : 'bg-indigo-500'}" style="width:${pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[9.5px] font-bold ${stamped ? 'text-amber-700 dark:text-amber-300' : 'text-slate-400'} tabular-nums">
+                <span>${mast}/${distObjs.length}</span>
+                <span>${pct}%</span>
+              </div>
+            `;
+            card.addEventListener('click', () => {
+              playTone('click');
+              const ids = distObjs.map((o) => o.id);
+              document.getElementById('stats-modal').classList.add('hidden');
+              startGameSession('find', false, ids);
+              showToast(`Тренировка: ${distName} (${ids.length} об.)`, 'info');
+            });
+            passWrap.appendChild(card);
+          });
+          if (passCntEl) passCntEl.textContent = `${stampsEarned} / 9`;
+        }
+
         const catWrap = document.getElementById('stat-categories');
         catWrap.innerHTML = '';
         DATA.categories.forEach((cat) => {
           const objs = DATA.objects.filter((o) => o.category === cat.id);
           const mastered = objs.filter((o) => isMastered(p, o.id)).length;
-          const pct = Math.round((mastered / objs.length) * 100);
+          const pct = objs.length ? Math.round((mastered / objs.length) * 100) : 0;
+          const hasTiers = cat.id === 'microdistricts' || cat.id === 'streets';
+          let tiersHtml = '';
+          if (hasTiers) {
+            tiersHtml = '<div class="mt-1.5 pl-2.5 border-l-2 border-slate-200 dark:border-slate-700 space-y-1.5">' +
+              STREET_TIER_META.map((tm) => {
+                const tObjs = objs.filter((o) => o.tier === tm.tier);
+                const tMast = tObjs.filter((o) => isMastered(p, o.id)).length;
+                const tPct = tObjs.length ? Math.round((tMast / tObjs.length) * 100) : 0;
+                return `
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between text-[11px] font-medium mb-0.5">
+                        <span class="text-slate-600 dark:text-slate-300 truncate">${tm.short} · ${tm.name}</span>
+                        <span class="text-slate-400 tabular-nums shrink-0">${tMast}/${tObjs.length} (${tPct}%)</span>
+                      </div>
+                      <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div class="h-full rounded-full transition-all" style="width:${tPct}%; background:${cat.color}"></div>
+                      </div>
+                    </div>
+                    <button type="button" data-train-cat="${cat.id}" data-train-tier="${tm.tier}"
+                      class="stat-train-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition shrink-0">
+                      Учить
+                    </button>
+                  </div>
+                `;
+              }).join('') + '</div>';
+          }
           catWrap.innerHTML += `
-            <div>
-              <div class="flex items-center justify-between text-xs font-semibold mb-1">
-                <span>${cat.name}</span>
-                <span class="text-slate-500 dark:text-slate-400">${mastered} / ${objs.length} (${pct}%)</span>
+            <div class="p-2.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+              <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1">
+                <span class="truncate">${cat.name}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-slate-500 dark:text-slate-400 tabular-nums">${mastered} / ${objs.length} (${pct}%)</span>
+                  <button type="button" data-train-cat="${cat.id}" data-train-tier=""
+                    class="stat-train-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+                    Играть
+                  </button>
+                </div>
               </div>
               <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                 <div class="h-full rounded-full transition-all" style="width:${pct}%; background:${cat.color}"></div>
               </div>
+              ${tiersHtml}
             </div>
           `;
+        });
+        catWrap.querySelectorAll('.stat-train-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playTone('click');
+            const cId = btn.dataset.trainCat;
+            const tVal = btn.dataset.trainTier ? Number(btn.dataset.trainTier) : null;
+            state.selectedCategories = [cId];
+            if (cId === 'microdistricts') state.selectedMicroTiers = tVal ? [tVal] : [1, 2, 3];
+            if (cId === 'streets') state.selectedStreetTiers = tVal ? [tVal] : [1, 2, 3];
+            document.getElementById('stats-modal').classList.add('hidden');
+            startGameSession('find', false);
+          });
         });
 
         const achWrap = document.getElementById('stat-achievements');
@@ -4555,7 +5901,7 @@
           const peekH = peekBar ? (peekBar.getBoundingClientRect().height || 48) : 48;
           const targetY = Math.max(40, cardH - peekH);
           card.style.willChange = 'transform';
-          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.39, 1)';
+          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.46, 1)';
           card.style.transform = `translate3d(0, ${targetY}px, 0)`;
           setTimeout(finish, 245);
         } else {
@@ -4701,8 +6047,8 @@
 
         function snapBack() {
           target.style.transition = keepOpaque
-            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.39, 1)'
-            : 'transform 0.22s cubic-bezier(0.22, 1, 0.39, 1), opacity 0.2s ease-out';
+            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.46, 1)'
+            : 'transform 0.22s cubic-bezier(0.22, 1, 0.46, 1), opacity 0.2s ease-out';
           target.style.transform = 'translate3d(0, 0, 0)';
           if (!keepOpaque) target.style.opacity = '';
           setTimeout(() => {
@@ -4767,10 +6113,10 @@
           dragging = false;
           const elapsed = Math.max(1, Date.now() - startTime);
           const velocity = deltaY / elapsed;
-          if (deltaY >= 55 || (velocity >= 0.45 && deltaY >= 24)) {
+          if (deltaY >= 55 || (velocity >= 0.46 && deltaY >= 24)) {
             target.style.transition = keepOpaque
-              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.39, 1)'
-              : 'transform 0.2s cubic-bezier(0.22, 1, 0.39, 1), opacity 0.18s ease-out';
+              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.46, 1)'
+              : 'transform 0.2s cubic-bezier(0.22, 1, 0.46, 1), opacity 0.18s ease-out';
             if (peekBarEl) {
               const cardH = target.getBoundingClientRect().height || 360;
               const peekH = peekBarEl.getBoundingClientRect().height || 48;
@@ -5036,6 +6382,14 @@
           syncOverlays();
         });
       });
+      document.getElementById('btn-layers-preset-game').addEventListener('click', () => {
+        playTone('click');
+        const gameKeys = new Set(['showMetro', 'showSvislach', 'showMkad']);
+        OVERLAY_BINDINGS.forEach(([, prefKey]) => { state.prefs[prefKey] = gameKeys.has(prefKey); });
+        savePrefs();
+        syncOverlays();
+        showToast('Включён набор для игры: метро, Свислочь и МКАД', 'info');
+      });
       document.getElementById('btn-layers-all').addEventListener('click', () => {
         playTone('click');
         OVERLAY_BINDINGS.forEach(([, prefKey]) => { state.prefs[prefKey] = true; });
@@ -5109,6 +6463,41 @@
       });
       document.getElementById('btn-atlas-heatmap').addEventListener('click', toggleAtlasHeatmap);
       document.getElementById('btn-atlas-heatmap-top').addEventListener('click', toggleAtlasHeatmap);
+      document.getElementById('btn-atlas-fog').addEventListener('click', toggleAtlasFog);
+      document.getElementById('btn-gps-locate').addEventListener('click', locateUserGps);
+      document.getElementById('btn-close-gps').addEventListener('click', () => {
+        playTone('click');
+        clearGpsLocation();
+      });
+      document.getElementById('btn-geo-confirm').addEventListener('click', confirmGeoGuessrPin);
+      document.getElementById('btn-geo-next').addEventListener('click', () => {
+        playTone('click');
+        state.currentIndex += 1;
+        loadCurrentQuestion();
+      });
+      document.getElementById('btn-links-next').addEventListener('click', () => {
+        playTone('click');
+        state.currentIndex += 1;
+        loadCurrentQuestion();
+      });
+      document.querySelectorAll('.links-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          state.linksFilter = btn.dataset.linksFilter;
+          renderMenu();
+        });
+      });
+      document.querySelectorAll('.links-dock-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          state.linksFilter = btn.dataset.linksFilter;
+          syncLinksDockFilterUI();
+          if (state.screen === 'play' && state.activePlayMode === 'links' && !state.locked) {
+            const cur = state.queue[state.currentIndex];
+            if (cur) renderLinksDock(cur);
+          }
+        });
+      });
       document.getElementById('btn-close-overlay-info').addEventListener('click', hideOverlayInfoCard);
       map.on('click', hideOverlayInfoCard);
       document.getElementById('btn-close-info').addEventListener('click', () => {
@@ -5137,6 +6526,7 @@
 
       // Play HUD controls
       document.getElementById('btn-hint').addEventListener('click', () => {
+        if (state.activePlayMode === 'geoguessr') state.geoGuessrHintUsed = true;
         const current = state.queue[state.currentIndex];
         if (!current) return;
         playTone('click');
@@ -5223,6 +6613,19 @@
         document.getElementById('summary-modal').classList.add('hidden');
         startGameSession(state.activePlayMode, state.isMistakesRun);
       });
+      document.getElementById('btn-sum-map-review').addEventListener('click', () => {
+        playTone('click');
+        enterRoundMapReview();
+      });
+      document.getElementById('btn-review-summary').addEventListener('click', () => {
+        playTone('click');
+        document.getElementById('info-card').classList.add('hidden');
+        document.getElementById('summary-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-review-retry').addEventListener('click', () => {
+        playTone('click');
+        startGameSession(state.activePlayMode, state.isMistakesRun);
+      });
       document.getElementById('btn-sum-mistakes').addEventListener('click', () => {
         playTone('click');
         const ids = state.sessionMistakeIds.slice();
@@ -5252,6 +6655,27 @@
       });
 
       // Quick Start utility buttons (Mistakes & Atlas)
+      const qGeoBtn = document.getElementById('btn-quick-geoguessr');
+      if (qGeoBtn) {
+        qGeoBtn.addEventListener('click', () => {
+          playTone('click');
+          state.selectedCategories = ['microdistricts', 'squares'];
+          state.selectedMicroTiers = [1, 2];
+          state.questionCount = '10';
+          startGameSession('geoguessr', false);
+        });
+      }
+      const qLinksBtn = document.getElementById('btn-quick-links');
+      if (qLinksBtn) {
+        qLinksBtn.addEventListener('click', () => {
+          playTone('click');
+          state.selectedCategories = ['microdistricts', 'streets', 'squares'];
+          state.selectedMicroTiers = [1, 2, 3];
+          state.selectedStreetTiers = [1, 2, 3];
+          state.questionCount = '10';
+          startGameSession('links', false);
+        });
+      }
       const qMistakesBtn = document.getElementById('btn-quick-mistakes');
       if (qMistakesBtn) {
         qMistakesBtn.addEventListener('click', () => {
@@ -5477,6 +6901,35 @@
         }
       });
 
+      document.getElementById('btn-paste-json-toggle').addEventListener('click', () => {
+        playTone('click');
+        const wrap = document.getElementById('paste-json-wrap');
+        wrap.classList.toggle('hidden');
+        if (!wrap.classList.contains('hidden')) {
+          document.getElementById('paste-json-input').focus();
+        }
+      });
+      document.getElementById('btn-paste-json-apply').addEventListener('click', () => {
+        const raw = (document.getElementById('paste-json-input').value || '').trim();
+        if (!raw) { showToast('Вставьте JSON-текст прогресса', 'info'); return; }
+        try {
+          const parsed = JSON.parse(raw);
+          const incoming = parsed.progress || parsed;
+          if (!incoming || typeof incoming !== 'object' || typeof incoming.items !== 'object') {
+            throw new Error('Неверный формат');
+          }
+          state.progress = Object.assign(defaultProgress(), incoming, { items: incoming.items || {} });
+          saveProgress();
+          document.getElementById('paste-json-input').value = '';
+          document.getElementById('paste-json-wrap').classList.add('hidden');
+          openStatsModal();
+          renderMenu();
+          showToast('Прогресс успешно восстановлен!', 'success');
+        } catch (err) {
+          showToast('Ошибка: некорректный JSON-текст', 'error');
+        }
+      });
+
       document.getElementById('input-import-json').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -5566,7 +7019,7 @@
 
         function finishPullCancel() {
           const sid = dragSessionId;
-          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.39, 1)';
+          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.46, 1)';
           menuCard.style.transform = `translate3d(0, ${startOffset}px, 0)`;
           setTimeout(() => {
             if (sid !== dragSessionId) return;
@@ -5587,7 +7040,7 @@
           peekBar.style.opacity = '';
           requestAnimationFrame(() => {
             if (sid !== dragSessionId || tok !== _menuSheetAnimToken) return;
-            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.39, 1)';
+            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.46, 1)';
             menuCard.style.transform = 'translate3d(0, 0, 0)';
           });
           setTimeout(() => {
@@ -5643,7 +7096,7 @@
           const pulled = Math.abs(deltaY);
           const velocity = pulled / elapsed;
           const openThreshold = Math.min(80, startOffset * 0.25);
-          if (pulled >= openThreshold || (velocity >= 0.39 && pulled >= 22)) {
+          if (pulled >= openThreshold || (velocity >= 0.46 && pulled >= 22)) {
             finishPullOpen();
           } else {
             finishPullCancel();
