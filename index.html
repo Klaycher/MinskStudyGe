@@ -366,7 +366,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.55</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.57</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -513,7 +513,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.55</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.57</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -597,6 +597,24 @@
                 class="hidden w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
                 <i data-lucide="home" class="w-4 h-4 text-amber-500"></i>
                 <span>Ярлык на экран</span>
+              </button>
+
+              <button id="btn-cache-tiles" type="button"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="download" class="w-4 h-4 text-sky-500"></i>
+                  <span id="cache-tiles-label">Сохранить карту (зум 11–14)</span>
+                </span>
+                <span id="cache-tiles-badge" class="hidden px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 tabular-nums">0%</span>
+              </button>
+
+              <button id="btn-clear-tile-cache" type="button"
+                class="hidden w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 transition font-semibold">
+                <span class="flex items-center gap-2 min-w-0">
+                  <i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">Очистить кэш карты</span>
+                </span>
+                <span id="tile-cache-size-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 tabular-nums shrink-0">0 МБ</span>
               </button>
 
               <button id="btn-check-update" type="button"
@@ -1503,12 +1521,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.55"></script>
+  <script src="./minsk-data.js?v=0.57"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.55';
+      const APP_VERSION = '0.57';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -2054,7 +2072,7 @@
         if (tileLayer) map.removeLayer(tileLayer);
         const opts = {
           maxZoom: cfg.maxZoom || 18,
-          keepBuffer: 4,
+          keepBuffer: 10,
           updateWhenIdle: false,
           updateWhenZooming: false,
           attribution: cfg.attribution || ''
@@ -6450,12 +6468,22 @@
 
       // Update sound pill inside Settings when sound toggles
       function syncSoundUI() {
-        const icon = document.getElementById('icon-sound');
-        if (icon) icon.setAttribute('data-lucide', state.prefs.sound ? 'volume-2' : 'volume-x');
+        const on = Boolean(state.prefs.sound);
+        const btn = document.getElementById('btn-sound');
+        if (btn) {
+          const oldIcon = btn.querySelector('i[data-lucide], svg.lucide');
+          if (oldIcon) {
+            const ni = document.createElement('i');
+            ni.id = 'icon-sound';
+            ni.setAttribute('data-lucide', on ? 'volume-2' : 'volume-x');
+            ni.className = 'w-4 h-4 ' + (on ? 'text-indigo-500' : 'text-slate-400');
+            oldIcon.replaceWith(ni);
+          }
+        }
         const pill = document.getElementById('sound-status-pill');
         if (pill) {
-          pill.textContent = state.prefs.sound ? 'ВКЛ' : 'ВЫКЛ';
-          pill.className = state.prefs.sound
+          pill.textContent = on ? 'ВКЛ' : 'ВЫКЛ';
+          pill.className = on
             ? 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
             : 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-500 dark:text-slate-300';
         }
@@ -6881,9 +6909,7 @@
       document.getElementById('btn-sound').addEventListener('click', () => {
         state.prefs.sound = !state.prefs.sound;
         savePrefs();
-        const icon = document.getElementById('icon-sound');
-        icon.setAttribute('data-lucide', state.prefs.sound ? 'volume-2' : 'volume-x');
-        lucide.createIcons();
+        syncSoundUI();
         if (state.prefs.sound) playTone('click');
       });
 
@@ -7700,7 +7726,7 @@
       }
 
       function triggerTgHaptic(type) {
-        if (!IS_TG || !TG.HapticFeedback) return;
+        if (!IS_TG || !TG.HapticFeedback || !state.prefs.haptics) return;
         try {
           if (type === 'correct' || type === 'win') {
             TG.HapticFeedback.notificationOccurred('success');
@@ -8092,7 +8118,174 @@ ${pageUrl}` : text)
         } catch (e) { /* graceful fallback */ }
       }
 
+      // =======================================================================
+      // SMART MAP TILE CACHE & BACKGROUND PRELOADER (Minsk zoom 11–14)
+      // =======================================================================
+      const TILE_CACHE_NAME = 'minskge-tiles-v1';
+      let isPreloadingTiles = false;
+
+      function latLngToTileXY(lat, lng, z) {
+        const n = Math.pow(2, z);
+        const x = Math.floor(((lng + 180) / 360) * n);
+        const latRad = (lat * Math.PI) / 180;
+        const y = Math.floor(((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n);
+        return { x, y };
+      }
+
+      function buildMinskTileUrls(basemapKey, maxZoomLevel) {
+        const cfg = BASEMAPS[basemapKey] || BASEMAPS.satellite;
+        const mapIsDark = (state.prefs.theme === 'dark');
+        const template = mapIsDark ? cfg.dark : cfg.light;
+        // Minsk + MKAD bounding box
+        const minLat = 53.81, maxLat = 53.98, minLng = 27.38, maxLng = 27.72;
+        const urls = [];
+        for (let z = 11; z <= maxZoomLevel; z++) {
+          const nw = latLngToTileXY(maxLat, minLng, z);
+          const se = latLngToTileXY(minLat, maxLng, z);
+          for (let x = nw.x; x <= se.x; x++) {
+            for (let y = nw.y; y <= se.y; y++) {
+              const u = template
+                .replace('{z}', String(z))
+                .replace('{y}', String(y))
+                .replace('{x}', String(x))
+                .replace('{s}', 'a');
+              urls.push(u);
+            }
+          }
+        }
+        return urls;
+      }
+
+      function formatCacheBytes(bytes) {
+        if (!bytes || bytes < 1024) return '0 КБ';
+        if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} КБ`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
+      }
+
+      async function refreshTileCacheStatusUI() {
+        const clearBtn = document.getElementById('btn-clear-tile-cache');
+        const sizePill = document.getElementById('tile-cache-size-pill');
+        if (!('caches' in window) || !clearBtn) return;
+        try {
+          const cache = await caches.open(TILE_CACHE_NAME);
+          const keys = await cache.keys();
+          clearBtn.classList.toggle('hidden', keys.length === 0);
+          if (sizePill && keys.length > 0) {
+            let totalBytes = 0;
+            let approx = false;
+            const sampleLimit = Math.min(keys.length, 60);
+            let measuredCount = 0;
+            let measuredBytes = 0;
+            for (let i = 0; i < sampleLimit; i++) {
+              try {
+                const resp = await cache.match(keys[i]);
+                if (!resp) continue;
+                if (resp.type === 'opaque') {
+                  approx = true;
+                } else {
+                  const blob = await resp.clone().blob();
+                  measuredBytes += blob.size;
+                  measuredCount += 1;
+                }
+              } catch (e) { /* ignore single entry */ }
+            }
+            if (measuredCount > 0) {
+              const avg = measuredBytes / measuredCount;
+              totalBytes = Math.round(avg * keys.length);
+              if (measuredCount < keys.length) approx = true;
+            } else {
+              // Opaque fallback estimate (~30 KB per tile)
+              totalBytes = keys.length * 30 * 1024;
+              approx = true;
+            }
+            sizePill.textContent = `${approx ? '~' : ''}${formatCacheBytes(totalBytes)} (${keys.length})`;
+          }
+        } catch (e) { /* restricted context */ }
+      }
+
+      async function preloadMinskTiles(maxZoomLevel = 13, interactive = false) {
+        if (isPreloadingTiles || !('caches' in window) || !navigator.onLine) return;
+        isPreloadingTiles = true;
+        const key = BASEMAPS[state.prefs.basemap] ? state.prefs.basemap : 'satellite';
+        const urls = buildMinskTileUrls(key, maxZoomLevel);
+        const labelEl = document.getElementById('cache-tiles-label');
+        const badgeEl = document.getElementById('cache-tiles-badge');
+        if (interactive && badgeEl) {
+          badgeEl.classList.remove('hidden');
+          badgeEl.textContent = '0%';
+        }
+        try {
+          const cache = await caches.open(TILE_CACHE_NAME);
+          let done = 0;
+          const total = urls.length;
+          const concurrency = interactive ? 6 : 3;
+          let idx = 0;
+          const worker = async () => {
+            while (idx < total) {
+              const u = urls[idx++];
+              try {
+                const existing = await cache.match(u);
+                if (!existing) {
+                  const resp = await fetch(u, { mode: 'cors' });
+                  if (resp && (resp.ok || resp.type === 'opaque')) {
+                    await cache.put(u, resp);
+                  }
+                }
+              } catch (e) { /* skip failed tile */ }
+              done += 1;
+              if (interactive && badgeEl && (done % 6 === 0 || done === total)) {
+                badgeEl.textContent = `${Math.round((done / total) * 100)}%`;
+              }
+            }
+          };
+          await Promise.all(Array.from({ length: concurrency }, worker));
+          if (interactive) {
+            if (labelEl) labelEl.textContent = 'Карта сохранена ✓';
+            showToast('Карта Минска (зум 11–14) сохранена на устройстве!', 'success');
+          }
+          await refreshTileCacheStatusUI();
+        } catch (e) {
+          if (interactive) showToast('Не удалось сохранить карту в этом браузере', 'error');
+        } finally {
+          isPreloadingTiles = false;
+        }
+      }
+
+      const btnCacheTiles = document.getElementById('btn-cache-tiles');
+      if (btnCacheTiles) {
+        if (!('caches' in window)) {
+          btnCacheTiles.classList.add('hidden');
+        } else {
+          btnCacheTiles.addEventListener('click', () => {
+            playTone('click');
+            preloadMinskTiles(14, true);
+          });
+        }
+      }
+      const btnClearTileCache = document.getElementById('btn-clear-tile-cache');
+      if (btnClearTileCache) {
+        btnClearTileCache.addEventListener('click', async () => {
+          playTone('click');
+          try {
+            await caches.delete(TILE_CACHE_NAME);
+            const labelEl = document.getElementById('cache-tiles-label');
+            const badgeEl = document.getElementById('cache-tiles-badge');
+            if (labelEl) labelEl.textContent = 'Сохранить карту (зум 11–14)';
+            if (badgeEl) badgeEl.classList.add('hidden');
+            btnClearTileCache.classList.add('hidden');
+            showToast('Кэш тайлов карты очищен', 'info');
+          } catch (e) {}
+        });
+      }
+      // Quietly preload base Minsk overview (zoom 11–13) 2.5s after launch
+      setTimeout(() => {
+        refreshTileCacheStatusUI();
+        preloadMinskTiles(13, false);
+      }, 2500);
+
       lucide.createIcons();
+      syncSoundUI();
+      syncHapticsUI();
       openMenu();
       window.__onTgSdkReady = initTelegramMiniApp;
       initTelegramMiniApp();
