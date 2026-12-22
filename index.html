@@ -339,7 +339,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.49</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.50</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -486,7 +486,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.49</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.50</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -555,6 +555,21 @@
                 class="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
                 <i data-lucide="smartphone" class="w-4 h-4 text-indigo-500"></i>
                 <span>Установить как приложение</span>
+              </button>
+
+              <button id="btn-tg-fullscreen" type="button"
+                class="hidden w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="maximize-2" class="w-4 h-4 text-sky-500"></i>
+                  <span>Полный экран (TG)</span>
+                </span>
+                <span id="tg-fs-status-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-slate-300">ВЫКЛ</span>
+              </button>
+
+              <button id="btn-tg-homescreen" type="button"
+                class="hidden w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
+                <i data-lucide="home" class="w-4 h-4 text-amber-500"></i>
+                <span>Ярлык на экран</span>
               </button>
 
               <button id="btn-check-update" type="button"
@@ -1180,6 +1195,8 @@
         Время: <strong id="sum-time" class="text-slate-800 dark:text-slate-100">00:00</strong>
       </div>
 
+      <div id="sum-challenge-vs" class="hidden mb-3 p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/55 border border-indigo-300/80 dark:border-indigo-700/70 text-center"></div>
+
       <div id="sum-new-achievements" class="hidden mb-4 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-left">
         <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">Новые достижения!</div>
         <div id="sum-ach-list" class="space-y-1 text-xs font-semibold"></div>
@@ -1194,9 +1211,19 @@
           class="w-full py-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition">
           🗺️ Разбор раунда на карте
         </button>
-        <button id="btn-sum-share" type="button"
-          class="w-full py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 text-xs font-bold transition">
-          📤 Поделиться результатом
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-sum-challenge" type="button"
+            class="w-full py-2.5 rounded-2xl bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/60 text-violet-700 dark:text-violet-300 text-xs font-bold transition">
+            ⚔️ Вызов другу
+          </button>
+          <button id="btn-sum-share" type="button"
+            class="w-full py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 text-xs font-bold transition">
+            📤 Поделиться
+          </button>
+        </div>
+        <button id="btn-sum-story" type="button"
+          class="hidden w-full py-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-500/15 to-amber-500/15 hover:from-fuchsia-500/25 hover:to-amber-500/25 border border-fuchsia-300/60 dark:border-fuchsia-700/50 text-fuchsia-700 dark:text-fuchsia-300 text-xs font-bold transition">
+          ✨ Поделиться в Stories
         </button>
         <button id="btn-sum-mistakes" type="button"
           class="hidden w-full py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 text-xs font-bold transition">
@@ -1241,6 +1268,13 @@
       </div>
 
       <div class="mb-4">
+        <div id="tg-passport-owner" class="hidden mb-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-indigo-50/90 to-sky-50/90 dark:from-indigo-950/50 dark:to-sky-950/40 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center gap-2.5">
+          <div id="tg-passport-avatar" class="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center overflow-hidden shrink-0"></div>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-300">Владелец паспорта</div>
+            <div id="tg-passport-name" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate"></div>
+          </div>
+        </div>
         <div class="flex items-center justify-between gap-2 mb-2">
           <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">🛂 Паспорт районов (80%+ для печати)</h3>
           <span id="stat-passport-count" class="text-[11px] font-extrabold text-amber-600 dark:text-amber-400">0 / 9</span>
@@ -1418,15 +1452,36 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- FRIEND CHALLENGE INVITE MODAL (startapp / #ch= deep-link)             -->
+  <!-- ===================================================================== -->
+  <div id="challenge-modal" class="hidden fixed inset-0 z-[690] flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel shadow-glass-lg rounded-3xl w-full max-w-sm p-5 sm:p-6 text-center">
+      <div class="text-4xl mb-2">⚔️</div>
+      <h2 id="ch-modal-title" class="text-lg font-extrabold leading-snug">Вызов на дуэль!</h2>
+      <p id="ch-modal-desc" class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex flex-col gap-2">
+        <button id="btn-ch-accept" type="button"
+          class="game-btn-3d border-violet-800/40 w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-500 hover:from-violet-500 hover:to-indigo-400 text-white font-bold text-sm shadow-lg transition">
+          Принять вызов 🚀
+        </button>
+        <button id="btn-ch-decline" type="button"
+          class="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">
+          Позже
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.49"></script>
+  <script src="./minsk-data.js?v=0.50"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.49';
+      const APP_VERSION = '0.50';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -3381,14 +3436,39 @@
         document.getElementById('gps-info-card').classList.add('hidden');
       }
 
-      function locateUserGps() {
-        playTone('click');
+      function getBrowserOrTgCoords(onSuccess, onError) {
+        if (IS_TG && TG.LocationManager && typeof TG.LocationManager.getLocation === 'function') {
+          try {
+            const requestLoc = () => {
+              TG.LocationManager.getLocation((loc) => {
+                if (loc && typeof loc.latitude === 'number' && typeof loc.longitude === 'number') {
+                  onSuccess({ coords: { latitude: loc.latitude, longitude: loc.longitude, accuracy: loc.horizontal_accuracy || 50 } });
+                } else if (navigator.geolocation) {
+                  navigator.geolocation.getCurrentPosition(onSuccess, onError, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+                } else {
+                  onError({ code: 1 });
+                }
+              });
+            };
+            if (!TG.LocationManager.isInited && typeof TG.LocationManager.init === 'function') {
+              TG.LocationManager.init(requestLoc);
+            } else {
+              requestLoc();
+            }
+            return;
+          } catch (e) { /* fallback to browser geolocation */ }
+        }
         if (!navigator.geolocation) {
           showToast('Геолокация не поддерживается вашим браузером', 'error');
           return;
         }
+        navigator.geolocation.getCurrentPosition(onSuccess, onError, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+      }
+
+      function locateUserGps() {
+        playTone('click');
         showToast('Определяю ваше местоположение...', 'info');
-        navigator.geolocation.getCurrentPosition(
+        getBrowserOrTgCoords(
           (pos) => {
             const lat = pos.coords.latitude;
             const lng = pos.coords.longitude;
@@ -4412,7 +4492,27 @@
       // =======================================================================
       // GAME MODES: FIND ON MAP & GUESS OBJECT (& MISTAKES)
       // =======================================================================
-      function startGameSession(playMode, isMistakesRun, customIds = null) {
+      function createSeededRng(seed) {
+        let a = (seed >>> 0) || 1;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function seededShuffle(arr, seed) {
+        const rng = createSeededRng(seed);
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function startGameSession(playMode, isMistakesRun, customIds = null, challengeInfo = null) {
         stopTimers();
         document.getElementById('menu-screen').classList.add('hidden');
         document.getElementById('summary-modal').classList.add('hidden');
@@ -4431,10 +4531,21 @@
           pool = getSelectedObjectsPool();
         }
 
+        state.activeChallenge = challengeInfo || null;
+        state.sessionSeed = (challengeInfo && challengeInfo.s)
+          ? (challengeInfo.s >>> 0)
+          : (Math.floor(Math.random() * 0x7fffffff) + 1);
         const limit = state.questionCount === 'all' ? pool.length : Math.min(Number(state.questionCount), pool.length);
-        state.queue = isMistakesRun
-          ? pool.slice(0, limit)
-          : buildSrsWeightedQueue(pool, limit);
+        if (challengeInfo && Array.isArray(challengeInfo.q) && challengeInfo.q.length) {
+          const byId = new Map(DATA.objects.map((o) => [o.id, o]));
+          state.queue = challengeInfo.q.map((id) => byId.get(id)).filter(Boolean);
+        } else if (challengeInfo && challengeInfo.s) {
+          state.queue = seededShuffle(pool, challengeInfo.s).slice(0, limit);
+        } else {
+          state.queue = isMistakesRun
+            ? pool.slice(0, limit)
+            : buildSrsWeightedQueue(pool, limit);
+        }
         state.currentIndex = 0;
         state.attemptsOnCurrent = 0;
         state.locked = false;
@@ -4461,7 +4572,11 @@
             ? linkEligible
             : DATA.objects.filter((o) => o.category === 'microdistricts' || o.category === 'squares');
           const linkLimit = state.questionCount === 'all' ? effectivePool.length : Math.min(Number(state.questionCount), effectivePool.length);
-          state.queue = buildSrsWeightedQueue(effectivePool, linkLimit);
+          if (!(challengeInfo && Array.isArray(challengeInfo.q) && challengeInfo.q.length)) {
+            state.queue = (challengeInfo && challengeInfo.s)
+              ? seededShuffle(effectivePool, challengeInfo.s).slice(0, linkLimit)
+              : buildSrsWeightedQueue(effectivePool, linkLimit);
+          }
         }
 
         const modeTitles = {
@@ -5601,6 +5716,21 @@
           timeRow.classList.add('hidden');
         }
 
+        const vsEl = document.getElementById('sum-challenge-vs');
+        if (vsEl) {
+          const ch = state.activeChallenge;
+          if (ch) {
+            const theirAcc = Number(ch.acc) || 0;
+            const won = acc > theirAcc || (acc === theirAcc && cleanCorrect > (Number(ch.cor) || 0));
+            const tie = acc === theirAcc && cleanCorrect === (Number(ch.cor) || 0);
+            const verdict = won ? '🏆 Вы победили!' : tie ? '🤝 Ничья!' : '💪 Почти! Попробуй ещё раз';
+            vsEl.innerHTML = `<div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-200 mb-1">${verdict}</div><div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Вы: <b>${cleanCorrect}/${total} (${acc}%)</b> vs ${escapeHtml(ch.n || 'Друг')}: <b>${ch.cor}/${ch.tot} (${theirAcc}%)</b></div>`;
+            vsEl.classList.remove('hidden');
+          } else {
+            vsEl.classList.add('hidden');
+          }
+        }
+
         const achWrap = document.getElementById('sum-new-achievements');
         const achList = document.getElementById('sum-ach-list');
         if (newlyUnlocked.length) {
@@ -5733,6 +5863,7 @@
         document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
         document.getElementById('stat-best-streak').textContent = String(p.bestStreak);
 
+        renderTgPassportOwner();
         const passWrap = document.getElementById('stat-district-passport');
         const passCntEl = document.getElementById('stat-passport-count');
         if (passWrap) {
@@ -6741,6 +6872,20 @@
           shareRoundResult();
         });
       }
+      const btnSumChallenge = document.getElementById('btn-sum-challenge');
+      if (btnSumChallenge) {
+        btnSumChallenge.addEventListener('click', () => {
+          playTone('click');
+          shareFriendChallenge();
+        });
+      }
+      const btnSumStory = document.getElementById('btn-sum-story');
+      if (btnSumStory) {
+        btnSumStory.addEventListener('click', () => {
+          playTone('click');
+          shareResultToTgStory();
+        });
+      }
       document.getElementById('btn-review-summary').addEventListener('click', () => {
         playTone('click');
         document.getElementById('info-card').classList.add('hidden');
@@ -7381,10 +7526,153 @@
         }
       }
 
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function getTgUserDisplay() {
+        if (!IS_TG || !TG.initDataUnsafe || !TG.initDataUnsafe.user) return null;
+        const u = TG.initDataUnsafe.user;
+        const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ').trim() || u.username || 'Игрок';
+        return { name: fullName, firstName: u.first_name || fullName, photoUrl: u.photo_url || '' };
+      }
+
+      function renderTgPassportOwner() {
+        const wrap = document.getElementById('tg-passport-owner');
+        const av = document.getElementById('tg-passport-avatar');
+        const nm = document.getElementById('tg-passport-name');
+        if (!wrap || !av || !nm) return;
+        const u = getTgUserDisplay();
+        if (!u) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        nm.textContent = u.name;
+        if (u.photoUrl) {
+          av.innerHTML = `<img src="${escapeHtml(u.photoUrl)}" alt="" class="w-full h-full object-cover" />`;
+        } else {
+          av.textContent = u.firstName.slice(0, 1).toUpperCase();
+        }
+        wrap.classList.remove('hidden');
+      }
+
+      function encodeChallengePayload(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+      }
+
+      function decodeChallengePayload(b64) {
+        try {
+          const pad = b64.replace(/-/g, '+').replace(/_/g, '/');
+          const padded = pad + '==='.slice((pad.length + 3) % 4);
+          const bin = atob(padded);
+          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          return JSON.parse(new TextDecoder().decode(bytes));
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function shareFriendChallenge() {
+        const total = state.answeredCount || state.queue.length;
+        const cleanCorrect = state.firstTryCorrectCount;
+        const acc = total > 0 ? Math.round((cleanCorrect / total) * 100) : 0;
+        const u = getTgUserDisplay();
+        const mode = state.activePlayMode || 'find';
+        const modeLabel = mode === 'geoguessr' ? 'ГеоГесср' : mode === 'links' ? 'Блиц: Связи' : mode === 'guess' ? 'Угадай объект' : 'Найди на карте';
+        const payload = {
+          m: mode,
+          s: state.sessionSeed || 1,
+          acc,
+          cor: cleanCorrect,
+          tot: total,
+          n: u ? u.firstName : 'Друг',
+          q: state.queue.map((o) => o.id).slice(0, 15)
+        };
+        const code = 'ch_' + encodeChallengePayload(payload);
+        const baseUrl = (window.location && /^https?:/.test(window.location.href)) ? window.location.href.split('#')[0].split('?')[0] : '';
+        const chUrl = baseUrl ? `${baseUrl}#${code}` : '';
+        const text = `⚔️ Вызов в MinskGe (${modeLabel})! Я набрал ${cleanCorrect}/${total} (${acc}%). Сможешь пройти те же вопросы лучше?`;
+        if (IS_TG && typeof TG.openTelegramLink === 'function' && chUrl) {
+          TG.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(chUrl)}&text=${encodeURIComponent(text)}`);
+          return;
+        }
+        if (navigator.share && chUrl) {
+          navigator.share({ title: 'Вызов в MinskGe', text, url: chUrl }).catch(() => {});
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(chUrl ? `${text}\n${chUrl}` : text)
+            .then(() => showToast('Ссылка-вызов скопирована!', 'success'))
+            .catch(() => showToast('Ссылка-вызов готова!', 'info'));
+        }
+      }
+
+      function shareResultToTgStory() {
+        if (!IS_TG || typeof TG.shareToStory !== 'function') return;
+        const acc = document.getElementById('sum-accuracy')?.textContent || '0%';
+        const correct = document.getElementById('sum-score')?.textContent || '0/0';
+        const rankInfo = getRankInfo(getPlayerXp());
+        const baseUrl = (window.location && /^https?:/.test(window.location.href)) ? window.location.href.split('#')[0].split('?')[0] : '';
+        const dirUrl = baseUrl ? baseUrl.replace(/[^/]*$/, '') : '';
+        const mediaUrl = dirUrl ? `${dirUrl}icon.svg` : 'https://telegram.org/img/t_logo.png';
+        try {
+          TG.shareToStory(mediaUrl, {
+            text: `🗺️ MinskGe: ${correct} (${acc}) • ${rankInfo.cur.emoji} ${rankInfo.cur.title}`,
+            widget_link: baseUrl ? { url: baseUrl, name: 'Играть в MinskGe' } : undefined
+          });
+        } catch (e) {
+          showToast('Stories доступны в мобильном Telegram (Premium)', 'info');
+        }
+      }
+
+      function checkIncomingChallenge() {
+        let raw = '';
+        if (IS_TG && TG.initDataUnsafe && typeof TG.initDataUnsafe.start_param === 'string' && TG.initDataUnsafe.start_param.startsWith('ch_')) {
+          raw = TG.initDataUnsafe.start_param.slice(3);
+        } else {
+          const sp = new URLSearchParams(window.location.search || '');
+          const p = sp.get('startapp') || '';
+          if (p.startsWith('ch_')) raw = p.slice(3);
+          else if ((window.location.hash || '').startsWith('#ch_')) raw = window.location.hash.slice(4);
+        }
+        if (!raw) return;
+        const ch = decodeChallengePayload(raw);
+        if (!ch || !ch.m || !ch.tot) return;
+        const modeLabel = ch.m === 'geoguessr' ? 'ГеоГесср' : ch.m === 'links' ? 'Блиц: Связи' : ch.m === 'guess' ? 'Угадай объект' : 'Найди на карте';
+        const modal = document.getElementById('challenge-modal');
+        const titleEl = document.getElementById('ch-modal-title');
+        const descEl = document.getElementById('ch-modal-desc');
+        if (!modal || !titleEl || !descEl) return;
+        titleEl.textContent = `Вызов от ${ch.n || 'друга'}!`;
+        descEl.textContent = `Режим: «${modeLabel}» (${ch.tot} вопр.). Результат соперника: ${ch.cor}/${ch.tot} (${ch.acc}%). Принять те же самые вопросы?`;
+        modal.classList.remove('hidden');
+        const btnAccept = document.getElementById('btn-ch-accept');
+        const btnDecline = document.getElementById('btn-ch-decline');
+        if (btnAccept) {
+          btnAccept.onclick = () => {
+            playTone('click');
+            modal.classList.add('hidden');
+            state.selectedMode = ch.m;
+            if (Array.isArray(ch.q) && ch.q.length) state.questionCount = String(ch.q.length);
+            startGameSession(ch.m, false, null, ch);
+          };
+        }
+        if (btnDecline) {
+          btnDecline.onclick = () => {
+            playTone('click');
+            modal.classList.add('hidden');
+          };
+        }
+      }
+
       function shareRoundResult() {
         const acc = document.getElementById('sum-accuracy')?.textContent || '0%';
         const correct = document.getElementById('sum-score')?.textContent || '0/0';
-        const rank = getRank(getTotalXp(state.progress));
+        const rank = getRankInfo(getPlayerXp()).cur;
         const mastered = DATA.objects.filter((o) => isMastered(state.progress, o.id)).length;
         const modeLabel = state.activePlayMode === 'geoguessr' ? 'ГеоГесср'
           : state.activePlayMode === 'links' ? 'Блиц: Связи'
@@ -7438,8 +7726,50 @@ ${pageUrl}` : text)
             const el = document.getElementById(id);
             if (el) obs.observe(el, { attributes: true, attributeFilter: ['class'] });
           });
+          if (TG.SettingsButton && typeof TG.SettingsButton.show === 'function') {
+            TG.SettingsButton.show();
+            TG.SettingsButton.onClick(() => {
+              playTone('click');
+              const sp = document.getElementById('settings-popover');
+              if (sp) sp.classList.toggle('hidden');
+            });
+          }
+          const btnStory = document.getElementById('btn-sum-story');
+          if (btnStory && typeof TG.shareToStory === 'function') {
+            btnStory.classList.remove('hidden');
+          }
+          const btnFs = document.getElementById('btn-tg-fullscreen');
+          const fsPill = document.getElementById('tg-fs-status-pill');
+          if (btnFs && typeof TG.requestFullscreen === 'function') {
+            btnFs.classList.remove('hidden');
+            const syncFsPill = () => {
+              const on = Boolean(TG.isFullscreen);
+              if (fsPill) {
+                fsPill.textContent = on ? 'ВКЛ' : 'ВЫКЛ';
+                fsPill.className = on
+                  ? 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                  : 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-slate-300';
+              }
+            };
+            syncFsPill();
+            if (typeof TG.onEvent === 'function') TG.onEvent('fullscreenChanged', syncFsPill);
+            btnFs.addEventListener('click', () => {
+              playTone('click');
+              if (TG.isFullscreen && typeof TG.exitFullscreen === 'function') TG.exitFullscreen();
+              else TG.requestFullscreen();
+            });
+          }
+          const btnHome = document.getElementById('btn-tg-homescreen');
+          if (btnHome && typeof TG.addToHomeScreen === 'function') {
+            btnHome.classList.remove('hidden');
+            btnHome.addEventListener('click', () => {
+              playTone('click');
+              try { TG.addToHomeScreen(); } catch (e) {}
+            });
+          }
           syncTgBackAndClosing();
           loadProgressFromTelegramCloud();
+          checkIncomingChallenge();
         } catch (e) { /* graceful fallback */ }
       }
 
@@ -7447,6 +7777,7 @@ ${pageUrl}` : text)
       openMenu();
       window.__onTgSdkReady = initTelegramMiniApp;
       initTelegramMiniApp();
+      if (!IS_TG) checkIncomingChallenge();
       if (state.progress.totalAnswered === 0 && !state.progress.seenOnboarding) {
         setTimeout(openOnboarding, 450);
       }
