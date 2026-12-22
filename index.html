@@ -91,7 +91,7 @@
     }
     .dark .glass-panel {
       background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(71, 85, 105, 0.46);
+      border: 1px solid rgba(71, 85, 105, 0.47);
     }
     body.map-moving .glass-panel {
       backdrop-filter: none !important;
@@ -115,7 +115,7 @@
       80% { transform: translateX(4px); }
     }
     .animate-shake {
-      animation: shake 0.46s ease-in-out;
+      animation: shake 0.47s ease-in-out;
     }
     @keyframes uiPopIn {
       0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); }
@@ -163,15 +163,15 @@
       animation: questionSlideIn 0.2s cubic-bezier(0.2, 0.85, 0.3, 1) both;
     }
     .animate-correct-flash {
-      animation: correctFlash 0.46s ease-out;
+      animation: correctFlash 0.47s ease-out;
     }
     .animate-heart-break {
       display: inline-block;
-      animation: heartBreak 0.46s ease-out;
+      animation: heartBreak 0.47s ease-out;
     }
     .animate-streak-bump {
       display: inline-block;
-      animation: streakBump 0.46s cubic-bezier(0.2, 0.85, 0.3, 1);
+      animation: streakBump 0.47s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
     .overlay-auto-label {
       background: rgba(255, 255, 255, 0.94) !important;
@@ -245,7 +245,7 @@
       border-color: rgba(79, 70, 229, 0.35) !important;
     }
     .dark .poly-auto-district {
-      border-color: rgba(129, 140, 248, 0.46) !important;
+      border-color: rgba(129, 140, 248, 0.47) !important;
     }
     .thin-scroll::-webkit-scrollbar {
       width: 4px;
@@ -255,7 +255,7 @@
       background: transparent;
     }
     .thin-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.46);
+      background: rgba(148, 163, 184, 0.47);
       border-radius: 9999px;
     }
     .dark .thin-scroll::-webkit-scrollbar-thumb {
@@ -281,7 +281,7 @@
       position: fixed;
       z-index: 640;
       pointer-events: none;
-      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.46, 1) forwards;
+      animation: floatScoreUp 1.15s cubic-bezier(0.22, 1, 0.47, 1) forwards;
       white-space: nowrap;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
@@ -292,7 +292,7 @@
     }
     .star-pop {
       display: inline-block;
-      animation: starPopIn 0.55s cubic-bezier(0.46, 1.56, 0.64, 1) both;
+      animation: starPopIn 0.55s cubic-bezier(0.47, 1.56, 0.64, 1) both;
     }
     @keyframes confettiFall {
       0%   { opacity: 1; transform: translate3d(0, -10px, 0) rotate(0deg); }
@@ -306,7 +306,16 @@
       border-radius: 2px;
       animation: confettiFall var(--cd, 2.2s) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
     }
+    /* Telegram Mini App safe-area support */
+    :root { --tg-top-offset: 0px; }
+    body.is-tg-miniapp #top-bar,
+    body.is-tg-miniapp #play-hud,
+    body.is-tg-miniapp #atlas-mode-bar,
+    body.is-tg-miniapp #review-map-bar {
+      margin-top: var(--tg-top-offset, 0px);
+    }
   </style>
+  <script src="https://telegram.org/js/telegram-web-app.js" async onload="window.__onTgSdkReady && window.__onTgSdkReady()"></script>
 </head>
 <body class="h-full w-full text-slate-900 dark:text-slate-100 select-none">
 
@@ -330,7 +339,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.46</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.49</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -477,7 +486,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.46</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.49</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -761,7 +770,7 @@
         <div id="menu-tab-quick" class="space-y-2.5">
           <div class="flex items-center justify-between px-0.5">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Путь новичка — жми и играй</span>
-            <span id="beginner-path-progress" class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">0 / 4</span>
+            <span id="beginner-path-progress" class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">0 / 7</span>
           </div>
           <div id="beginner-path-steps" class="space-y-1.5"></div>
 
@@ -1185,6 +1194,10 @@
           class="w-full py-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition">
           🗺️ Разбор раунда на карте
         </button>
+        <button id="btn-sum-share" type="button"
+          class="w-full py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 text-xs font-bold transition">
+          📤 Поделиться результатом
+        </button>
         <button id="btn-sum-mistakes" type="button"
           class="hidden w-full py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 text-xs font-bold transition">
           Разобрать ошибки этой сессии
@@ -1378,23 +1391,25 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 3-STEP FRIENDLY ONBOARDING MODAL (SHOWN ONCE TO NEW USERS)            -->
+  <!-- 5-STEP FRIENDLY ONBOARDING MODAL (SHOWN ONCE TO NEW USERS)            -->
   <!-- ===================================================================== -->
   <div id="onboarding-modal" class="hidden fixed inset-0 z-[680] flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm">
     <div class="glass-panel shadow-glass-lg rounded-3xl w-full max-w-sm p-5 sm:p-6 text-center">
       <div id="ob-emoji" class="text-4xl mb-2.5">🗺️</div>
-      <div class="flex items-center justify-center gap-1.5 mb-3">
-        <span id="ob-dot-0" class="w-5 h-1.5 rounded-full bg-indigo-500 transition-all"></span>
-        <span id="ob-dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 transition-all"></span>
-        <span id="ob-dot-2" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 transition-all"></span>
-      </div>
+      <div id="ob-dots" class="flex items-center justify-center gap-1.5 mb-3"></div>
       <h2 id="ob-title" class="text-lg font-extrabold leading-snug">Добро пожаловать в MinskGe!</h2>
       <p id="ob-desc" class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
       <div class="mt-5 flex flex-col gap-2">
-        <button id="btn-ob-next" type="button"
-          class="game-btn-3d border-indigo-800/40 w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-sm shadow-lg transition">
-          Далее →
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="btn-ob-prev" type="button"
+            class="hidden px-3.5 py-2.5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-zinc-900/75 hover:border-indigo-400 text-slate-600 dark:text-slate-300 font-bold text-sm transition shrink-0">
+            ←
+          </button>
+          <button id="btn-ob-next" type="button"
+            class="game-btn-3d border-indigo-800/40 flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-sm shadow-lg transition">
+            Далее →
+          </button>
+        </div>
         <button id="btn-ob-skip" type="button"
           class="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">
           Пропустить
@@ -1405,13 +1420,18 @@
 
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.46"></script>
+  <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
+  <script src="./minsk-data.js?v=0.49"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.46';
+      const APP_VERSION = '0.49';
+      let TG = null;
+      let IS_TG = false;
+      let tgInitialized = false;
+      const TG_CLOUD_PREFIX = 'minskge_p_';
+      let tgCloudTimer = null;
       let currentAppVersion = APP_VERSION;
       const DATA = window.MINSK_GEO_DATA;
       const STORAGE_KEY = 'minsk_studyge_progress_v1';
@@ -1613,6 +1633,8 @@
           totalAnswered: 0,
           completedSessions: 0,
           perfectSessions: 0,
+          completedLinks: 0,
+          completedGeoguessr: 0,
           unlockedAchievements: []
         };
       }
@@ -1632,6 +1654,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
         } catch (e) { /* sandbox fallback */ }
+        if (typeof scheduleTgCloudSave === 'function') scheduleTgCloudSave();
       }
 
       function loadPrefs() {
@@ -1776,6 +1799,7 @@
       }
 
       function playTone(type, streakStep) {
+        if (typeof triggerTgHaptic === 'function') triggerTgHaptic(type);
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
@@ -1814,7 +1838,7 @@
             g.gain.setValueAtTime(0.1, now + i * 0.08);
             g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
             o.start(now + i * 0.08);
-            o.stop(now + i * 0.08 + 0.46);
+            o.stop(now + i * 0.08 + 0.47);
           });
           return;
         } else {
@@ -1986,6 +2010,7 @@
         document.documentElement.classList.toggle('dark', uiIsDark);
         const metaTheme = document.getElementById('meta-theme-color');
         if (metaTheme) metaTheme.setAttribute('content', uiIsDark ? '#18181b' : '#4f46e5');
+        if (typeof syncTgThemeColors === 'function') syncTgThemeColors(uiIsDark);
         mountBasemapTileLayer();
         document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
           const active = btn.dataset.themeChoice === mode;
@@ -2578,7 +2603,7 @@
               color: '#0284c7',
               weight: 1,
               fillColor: '#38bdf8',
-              fillOpacity: 0.46,
+              fillOpacity: 0.47,
               interactive: false
             }).addTo(overlayGroups.waterbodies);
 
@@ -2885,22 +2910,22 @@
         if (status === 'wrong') {
           return isLine
             ? { color: '#ef4444', weight: 7, opacity: 1 }
-            : { color: '#dc2626', weight: 3, fillColor: '#ef4444', fillOpacity: 0.46, opacity: 1 };
+            : { color: '#dc2626', weight: 3, fillColor: '#ef4444', fillOpacity: 0.47, opacity: 1 };
         }
         if (status === 'highlight') {
           return isLine
             ? { color: '#ec4899', weight: 7.5, opacity: 1 }
-            : { color: '#db2777', weight: 3.5, fillColor: '#ec4899', fillOpacity: 0.46, opacity: 1 };
+            : { color: '#db2777', weight: 3.5, fillColor: '#ec4899', fillOpacity: 0.47, opacity: 1 };
         }
         if (status === 'hover') {
           return isLine
             ? { color: dark ? '#fde047' : '#d97706', weight: 7, opacity: 0.98 }
-            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.46 : 0.46, opacity: 1 };
+            : { color: regionColor, weight: 3, fillColor: regionColor, fillOpacity: dark ? 0.47 : 0.47, opacity: 1 };
         }
         if (status === 'muted') {
           return isLine
             ? { color: dark ? '#475569' : '#94a3b8', weight: 3, opacity: 0.3 }
-            : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.46 };
+            : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.47 };
         }
         if (state.screen === 'atlas' && state.atlasHeatmap) {
           const srs = getItemSrsInfo(state.progress, obj.id);
@@ -2918,7 +2943,7 @@
             color: hmColor,
             weight: obj.category === 'districts' ? 2.2 : 1.9,
             fillColor: hmColor,
-            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.46 : 0.46),
+            fillOpacity: srs.level === 'new' ? (dark ? 0.14 : 0.12) : (dark ? 0.47 : 0.47),
             opacity: srs.level === 'new' ? 0.6 : 0.92
           };
         }
@@ -2945,7 +2970,7 @@
             color: regionColor,
             weight: obj.category === 'districts' ? 2.1 : 1.85,
             fillColor: regionColor,
-            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.46 : 0.28),
+            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.47 : 0.28),
             opacity: dark ? 0.88 : 0.85
           };
         }
@@ -3325,7 +3350,7 @@
           renderer: sharedCanvas,
           stroke: false,
           fillColor: dark ? '#020617' : '#0f172a',
-          fillOpacity: dark ? 0.56 : 0.46,
+          fillOpacity: dark ? 0.56 : 0.47,
           interactive: false
         }).addTo(fogGroup);
         veil.bringToBack();
@@ -3916,7 +3941,7 @@
             menuCardEl.style.transform = 'translate3d(0, 100%, 0)';
             menuScreenEl.classList.remove('hidden');
             void menuCardEl.offsetHeight;
-            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.46, 1)';
+            menuCardEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.47, 1)';
             menuCardEl.style.transform = 'translate3d(0, 0, 0)';
             setTimeout(() => {
               if (tok !== _menuSheetAnimToken) return;
@@ -5170,7 +5195,7 @@
           piece.style.setProperty('--cx', `${(Math.random() - 0.5) * 220}px`);
           piece.style.setProperty('--cr', `${360 + Math.random() * 540}deg`);
           piece.style.setProperty('--cd', `${1.6 + Math.random() * 1.1}s`);
-          piece.style.animationDelay = `${Math.random() * 0.46}s`;
+          piece.style.animationDelay = `${Math.random() * 0.47}s`;
           document.body.appendChild(piece);
           setTimeout(() => piece.remove(), 3100);
         }
@@ -5514,6 +5539,11 @@
         const isFlawless = !outOfLives && total > 0 && mistakesCount === 0 && cleanCorrect === total;
 
         state.progress.completedSessions += 1;
+        if (state.mode === 'links') {
+          state.progress.completedLinks = (state.progress.completedLinks || 0) + 1;
+        } else if (state.mode === 'geoguessr') {
+          state.progress.completedGeoguessr = (state.progress.completedGeoguessr || 0) + 1;
+        }
         if (isFlawless && total >= 5) {
           state.progress.perfectSessions += 1;
         }
@@ -5901,7 +5931,7 @@
           const peekH = peekBar ? (peekBar.getBoundingClientRect().height || 48) : 48;
           const targetY = Math.max(40, cardH - peekH);
           card.style.willChange = 'transform';
-          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.46, 1)';
+          card.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.47, 1)';
           card.style.transform = `translate3d(0, ${targetY}px, 0)`;
           setTimeout(finish, 245);
         } else {
@@ -6047,8 +6077,8 @@
 
         function snapBack() {
           target.style.transition = keepOpaque
-            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.46, 1)'
-            : 'transform 0.22s cubic-bezier(0.22, 1, 0.46, 1), opacity 0.2s ease-out';
+            ? 'transform 0.22s cubic-bezier(0.22, 1, 0.47, 1)'
+            : 'transform 0.22s cubic-bezier(0.22, 1, 0.47, 1), opacity 0.2s ease-out';
           target.style.transform = 'translate3d(0, 0, 0)';
           if (!keepOpaque) target.style.opacity = '';
           setTimeout(() => {
@@ -6113,10 +6143,10 @@
           dragging = false;
           const elapsed = Math.max(1, Date.now() - startTime);
           const velocity = deltaY / elapsed;
-          if (deltaY >= 55 || (velocity >= 0.46 && deltaY >= 24)) {
+          if (deltaY >= 55 || (velocity >= 0.47 && deltaY >= 24)) {
             target.style.transition = keepOpaque
-              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.46, 1)'
-              : 'transform 0.2s cubic-bezier(0.22, 1, 0.46, 1), opacity 0.18s ease-out';
+              ? 'transform 0.22s cubic-bezier(0.22, 1, 0.47, 1)'
+              : 'transform 0.2s cubic-bezier(0.22, 1, 0.47, 1), opacity 0.18s ease-out';
             if (peekBarEl) {
               const cardH = target.getBoundingClientRect().height || 360;
               const peekH = peekBarEl.getBoundingClientRect().height || 48;
@@ -6165,36 +6195,76 @@
         });
       }
 
-      // 4-Step Guided Beginner Path ("Путь новичка")
+      // 7-Step Guided Beginner Path ("Путь новичка")
       const BEGINNER_STEPS = [
         {
           id: 'step_districts',
-          title: '1. 9 районов',
+          title: '1. 9 районов Минска',
           cats: ['districts'],
           tiers: [1, 2, 3],
+          mode: 'find',
+          goalText: 'Изучи все 9 районов',
           done: (p) => DATA.objects.filter((o) => o.category === 'districts').every((o) => isMastered(p, o.id))
         },
         {
-          id: 'step_main_streets',
-          title: '2. Главные улицы',
-          cats: ['streets'],
-          tiers: [1],
-          done: (p) => DATA.objects.filter((o) => o.category === 'streets' && o.tier === 1).filter((o) => isMastered(p, o.id)).length >= 10
-        },
-        {
-          id: 'step_micro',
-          title: '3. Главные микрорайоны',
+          id: 'step_micro_t1',
+          title: '2. Главные микрорайоны (1 ур.)',
           cats: ['microdistricts'],
           tiers: [1, 2, 3],
           microTiers: [1],
+          mode: 'find',
+          goalCount: 10,
           done: (p) => DATA.objects.filter((o) => o.category === 'microdistricts' && o.tier === 1).filter((o) => isMastered(p, o.id)).length >= 10
         },
         {
-          id: 'step_all_streets',
-          title: '4. Все улицы (51)',
+          id: 'step_streets_t1',
+          title: '3. Главные улицы (1 ур.)',
           cats: ['streets'],
+          tiers: [1],
+          mode: 'find',
+          goalCount: 10,
+          done: (p) => DATA.objects.filter((o) => o.category === 'streets' && o.tier === 1).filter((o) => isMastered(p, o.id)).length >= 10
+        },
+        {
+          id: 'step_squares',
+          title: '4. Площади и узлы (18)',
+          cats: ['squares'],
           tiers: [1, 2, 3],
-          done: (p) => DATA.objects.filter((o) => o.category === 'streets').filter((o) => isMastered(p, o.id)).length >= 35
+          mode: 'find',
+          goalCount: 12,
+          done: (p) => DATA.objects.filter((o) => o.category === 'squares').filter((o) => isMastered(p, o.id)).length >= 12
+        },
+        {
+          id: 'step_links',
+          title: '5. Блиц: Связи (район и метро)',
+          cats: ['microdistricts', 'squares'],
+          tiers: [1, 2, 3],
+          microTiers: [1, 2],
+          mode: 'links',
+          questionCount: '10',
+          modeTag: '🔗 Блиц',
+          done: (p) => (p.completedLinks || 0) >= 1
+        },
+        {
+          id: 'step_geoguessr',
+          title: '6. ГеоГесср: точка на карте',
+          cats: ['microdistricts', 'squares'],
+          tiers: [1, 2, 3],
+          microTiers: [1, 2],
+          mode: 'geoguessr',
+          questionCount: '10',
+          modeTag: '🎯 ГеоГесср',
+          done: (p) => (p.completedGeoguessr || 0) >= 1
+        },
+        {
+          id: 'step_all_city',
+          title: '7. Весь Минск (120 объектов)',
+          cats: ['districts', 'microdistricts', 'streets', 'squares'],
+          tiers: [1, 2, 3],
+          microTiers: [1, 2, 3],
+          mode: 'find',
+          goalCount: 80,
+          done: (p) => DATA.objects.filter((o) => isMastered(p, o.id)).length >= 80
         }
       ];
 
@@ -6220,6 +6290,19 @@
             && (o.category !== 'microdistricts' || !o.tier || (st.microTiers || [1, 2, 3]).includes(o.tier))
           );
           const stepMastered = stepObjs.filter((o) => isMastered(state.progress, o.id)).length;
+          let subText = `${stepMastered} из ${stepObjs.length} изучено`;
+          let counterText = `${stepMastered}/${stepObjs.length}`;
+          if (st.mode === 'links') {
+            const cnt = state.progress.completedLinks || 0;
+            subText = cnt > 0 ? `Пройдено раундов: ${cnt} • 10 вопросов` : 'Пройди 1 раунд (10 вопросов)';
+            counterText = `${cnt}/1`;
+          } else if (st.mode === 'geoguessr') {
+            const cnt = state.progress.completedGeoguessr || 0;
+            subText = cnt > 0 ? `Пройдено раундов: ${cnt} • 10 вопросов` : 'Поставь точку на чистой карте (10 вопросов)';
+            counterText = `${cnt}/1`;
+          } else if (st.goalCount && st.goalCount < stepObjs.length) {
+            subText = `${stepMastered} из ${stepObjs.length} изучено • цель ${st.goalCount}+`;
+          }
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `w-full px-3 py-2 rounded-2xl text-xs font-bold text-left flex items-center justify-between gap-2 border transition ${
@@ -6233,11 +6316,11 @@
             ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Готово ✓</span>'
             : isNext
               ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-600 text-white">Играть ▶</span>'
-              : `<span class="text-[10px] font-semibold text-slate-400 tabular-nums">${stepMastered}/${stepObjs.length}</span>`;
+              : `<span class="text-[10px] font-semibold text-slate-400 tabular-nums">${counterText}</span>`;
           btn.innerHTML = `
             <div class="min-w-0">
               <div class="truncate leading-tight">${st.title}</div>
-              <div class="text-[10px] font-medium opacity-70 mt-0.5">${stepMastered} из ${stepObjs.length} изучено</div>
+              <div class="text-[10px] font-medium opacity-70 mt-0.5 truncate">${subText}</div>
             </div>
             <div class="shrink-0">${badgeHtml}</div>
           `;
@@ -6246,30 +6329,42 @@
             state.selectedCategories = [...st.cats];
             state.selectedStreetTiers = [...st.tiers];
             state.selectedMicroTiers = [...(st.microTiers || [1, 2, 3])];
-            state.selectedMode = 'find';
+            if (st.questionCount) state.questionCount = st.questionCount;
+            const targetMode = st.mode || 'find';
+            state.selectedMode = targetMode;
             renderMenu();
-            startGameSession('find', false);
+            startGameSession(targetMode, false);
           });
           wrap.appendChild(btn);
         });
       }
 
-      // 3-Step Friendly Onboarding Modal
+      // 5-Step Friendly Onboarding Modal
       const ONBOARDING_SLIDES = [
         {
           emoji: '🗺️',
-          title: 'Изучай Минск на карте без подписей',
-          desc: 'Так мозг запоминает реальное расположение районов, микрорайонов и улиц, а не просто читает названия.'
+          title: 'Изучай Минск на чистой карте',
+          desc: 'В базе 120 объектов: 9 районов, 42 микрорайона и 51 улица по 3 уровням сложности, а также 18 главных площадей и узлов. Запоминай их на карте без подписей.'
         },
         {
           emoji: '🎯',
-          title: 'Начни с малого — и расти',
-          desc: 'Попробуй сначала 9 районов (это 2 минуты), затем главные проспекты и микрорайоны. За каждый ответ ты получаешь XP и новые звания.'
+          title: '5 режимов для любой цели',
+          desc: 'Классические «Найди» и «Угадай», «ГеоГесср» (ставка точки на чистой карте до 5 000 очков), «Блиц: Связи» (район и ближайшее метро) и умный повтор «Мои ошибки».'
         },
         {
           emoji: '🧭',
-          title: 'Метро и парки — твои маяки',
-          desc: 'В кнопке «Ориентиры» сверху можно включить метро, Свислочь, парки и ТЦ, а в «Настройках» — выбрать любимую тему карты и меню.'
+          title: 'Ориентиры, подложки и GPS',
+          desc: 'В «Ориентирах» доступны 11 слоёв с пресетами «Для игры» и «Полная карта», 4 подложки карты (Холст, Дороги, Топо, Спутник) и кнопка GPS «Где я сейчас?» справа на карте.'
+        },
+        {
+          emoji: '🌫️',
+          title: 'Атлас, Карта знаний и Туман войны',
+          desc: 'В Атласе видны подписи прямо внутри районов и работает быстрый поиск. Включай «Карту знаний» или «Туман войны», который рассеивается над освоенными частями Минска.'
+        },
+        {
+          emoji: '🛂',
+          title: 'Паспорт районов и разбор на карте',
+          desc: 'После каждого раунда открывай «Разбор на карте», чтобы увидеть все ответы и ошибки. Собирай XP, повышай звание и получи 9 золотых печатей в Паспорте районов!'
         }
       ];
       let obStep = 0;
@@ -6280,13 +6375,25 @@
         document.getElementById('ob-title').textContent = slide.title;
         document.getElementById('ob-desc').textContent = slide.desc;
         document.getElementById('btn-ob-next').textContent = obStep === ONBOARDING_SLIDES.length - 1 ? 'Начать с 9 районов 🚀' : 'Далее →';
-        for (let i = 0; i < 3; i++) {
-          const dot = document.getElementById(`ob-dot-${i}`);
-          if (dot) {
+        const prevBtn = document.getElementById('btn-ob-prev');
+        if (prevBtn) prevBtn.classList.toggle('hidden', obStep === 0);
+        const dotsWrap = document.getElementById('ob-dots');
+        if (dotsWrap) {
+          dotsWrap.innerHTML = '';
+          ONBOARDING_SLIDES.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `Слайд ${i + 1}`);
             dot.className = i === obStep
               ? 'w-5 h-1.5 rounded-full bg-indigo-500 transition-all'
-              : 'w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 transition-all';
-          }
+              : 'w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 hover:bg-indigo-400 transition-all';
+            dot.addEventListener('click', () => {
+              playTone('click');
+              obStep = i;
+              renderOnboardingSlide();
+            });
+            dotsWrap.appendChild(dot);
+          });
         }
       }
 
@@ -6303,11 +6410,21 @@
         if (startFirstRound) {
           state.selectedCategories = ['districts'];
           state.selectedMode = 'find';
-          updateMenuUI();
+          renderMenu();
           startGameSession('find', false);
         }
       }
 
+      const btnObPrev = document.getElementById('btn-ob-prev');
+      if (btnObPrev) {
+        btnObPrev.addEventListener('click', () => {
+          playTone('click');
+          if (obStep > 0) {
+            obStep -= 1;
+            renderOnboardingSlide();
+          }
+        });
+      }
       document.getElementById('btn-ob-next').addEventListener('click', () => {
         playTone('click');
         if (obStep < ONBOARDING_SLIDES.length - 1) {
@@ -6617,6 +6734,13 @@
         playTone('click');
         enterRoundMapReview();
       });
+      const btnSumShare = document.getElementById('btn-sum-share');
+      if (btnSumShare) {
+        btnSumShare.addEventListener('click', () => {
+          playTone('click');
+          shareRoundResult();
+        });
+      }
       document.getElementById('btn-review-summary').addEventListener('click', () => {
         playTone('click');
         document.getElementById('info-card').classList.add('hidden');
@@ -7019,7 +7143,7 @@
 
         function finishPullCancel() {
           const sid = dragSessionId;
-          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.46, 1)';
+          menuCard.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.47, 1)';
           menuCard.style.transform = `translate3d(0, ${startOffset}px, 0)`;
           setTimeout(() => {
             if (sid !== dragSessionId) return;
@@ -7040,7 +7164,7 @@
           peekBar.style.opacity = '';
           requestAnimationFrame(() => {
             if (sid !== dragSessionId || tok !== _menuSheetAnimToken) return;
-            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.46, 1)';
+            menuCard.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.47, 1)';
             menuCard.style.transform = 'translate3d(0, 0, 0)';
           });
           setTimeout(() => {
@@ -7096,7 +7220,7 @@
           const pulled = Math.abs(deltaY);
           const velocity = pulled / elapsed;
           const openThreshold = Math.min(80, startOffset * 0.25);
-          if (pulled >= openThreshold || (velocity >= 0.46 && pulled >= 22)) {
+          if (pulled >= openThreshold || (velocity >= 0.47 && pulled >= 22)) {
             finishPullOpen();
           } else {
             finishPullCancel();
@@ -7117,8 +7241,212 @@
           openMenu({ animateSlideUp: true });
         });
       })();
+      // =======================================================================
+      // TELEGRAM MINI APP INTEGRATION (NATIVE UX, CLOUD SYNC, HAPTICS, SHARE)
+      // =======================================================================
+      function detectTelegramWebApp() {
+        TG = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+        IS_TG = Boolean(TG && (TG.initData || (TG.platform && TG.platform !== 'unknown')));
+        return IS_TG;
+      }
+
+      function triggerTgHaptic(type) {
+        if (!IS_TG || !TG.HapticFeedback) return;
+        try {
+          if (type === 'correct' || type === 'win') {
+            TG.HapticFeedback.notificationOccurred('success');
+          } else if (type === 'wrong') {
+            TG.HapticFeedback.notificationOccurred('error');
+          } else {
+            TG.HapticFeedback.impactOccurred('light');
+          }
+        } catch (e) { /* ignore unsupported client */ }
+      }
+
+      function syncTgThemeColors(uiIsDark) {
+        if (!IS_TG) return;
+        try {
+          const col = uiIsDark ? '#18181b' : '#f8fafc';
+          if (typeof TG.setHeaderColor === 'function') TG.setHeaderColor(col);
+          if (typeof TG.setBackgroundColor === 'function') TG.setBackgroundColor(col);
+        } catch (e) { /* ignore */ }
+      }
+
+      function applyTgSafeArea() {
+        if (!IS_TG) return;
+        try {
+          const topSafe = (TG.safeAreaInset && TG.safeAreaInset.top) ? TG.safeAreaInset.top : 0;
+          const topContent = (TG.contentSafeAreaInset && TG.contentSafeAreaInset.top) ? TG.contentSafeAreaInset.top : 0;
+          const totalTop = Math.max(0, Math.min(110, topSafe + topContent));
+          document.documentElement.style.setProperty('--tg-top-offset', `${totalTop}px`);
+        } catch (e) { /* ignore */ }
+      }
+
+      function scheduleTgCloudSave() {
+        if (!IS_TG || !TG.CloudStorage) return;
+        clearTimeout(tgCloudTimer);
+        tgCloudTimer = setTimeout(() => {
+          try {
+            const payload = JSON.stringify(state.progress);
+            const CHUNK_SIZE = 3500;
+            const totalChunks = Math.max(1, Math.ceil(payload.length / CHUNK_SIZE));
+            if (totalChunks > 12) return;
+            TG.CloudStorage.setItem(`${TG_CLOUD_PREFIX}n`, String(totalChunks));
+            for (let i = 0; i < totalChunks; i++) {
+              TG.CloudStorage.setItem(`${TG_CLOUD_PREFIX}${i}`, payload.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE));
+            }
+          } catch (e) { /* ignore cloud quota error */ }
+        }, 700);
+      }
+
+      function loadProgressFromTelegramCloud() {
+        if (!IS_TG || !TG.CloudStorage) return;
+        try {
+          TG.CloudStorage.getItem(`${TG_CLOUD_PREFIX}n`, (err, nRaw) => {
+            if (err) return;
+            const n = parseInt(nRaw, 10);
+            if (!n || n < 1 || n > 12) {
+              if (state.progress.totalAnswered > 0) scheduleTgCloudSave();
+              return;
+            }
+            const keys = [];
+            for (let i = 0; i < n; i++) keys.push(`${TG_CLOUD_PREFIX}${i}`);
+            TG.CloudStorage.getItems(keys, (err2, vals) => {
+              if (err2 || !vals) return;
+              let raw = '';
+              for (let i = 0; i < n; i++) {
+                if (typeof vals[keys[i]] !== 'string') return;
+                raw += vals[keys[i]];
+              }
+              try {
+                const cloud = JSON.parse(raw);
+                if (!cloud || typeof cloud !== 'object') return;
+                const cloudScore = (cloud.totalAnswered || 0) + Object.keys(cloud.items || {}).length * 2;
+                const localScore = (state.progress.totalAnswered || 0) + Object.keys(state.progress.items || {}).length * 2;
+                if (cloudScore > localScore) {
+                  state.progress = Object.assign(defaultProgress(), cloud, { items: cloud.items || {} });
+                  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch (e) {}
+                  if (state.progress.uiTheme) applyTheme(state.progress.uiTheme);
+                  renderMenu();
+                  showToast('☁️ Прогресс синхронизирован с Telegram', 'success');
+                } else if (localScore > cloudScore) {
+                  scheduleTgCloudSave();
+                }
+              } catch (e) { /* invalid json */ }
+            });
+          });
+        } catch (e) { /* ignore */ }
+      }
+
+      function syncTgBackAndClosing() {
+        if (!IS_TG) return;
+        const modals = ['onboarding-modal', 'stats-modal', 'summary-modal'];
+        const hasOpenModal = modals.some((id) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+        const hasOpenPopover = ['layers-popover', 'settings-popover'].some((id) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+        const showBack = hasOpenModal || hasOpenPopover || state.screen !== 'menu';
+        try {
+          if (TG.BackButton) {
+            if (showBack) TG.BackButton.show();
+            else TG.BackButton.hide();
+          }
+          if (state.screen === 'play' && !hasOpenModal) {
+            if (typeof TG.enableClosingConfirmation === 'function') TG.enableClosingConfirmation();
+          } else {
+            if (typeof TG.disableClosingConfirmation === 'function') TG.disableClosingConfirmation();
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      function handleTgBackClick() {
+        playTone('click');
+        const ob = document.getElementById('onboarding-modal');
+        if (ob && !ob.classList.contains('hidden')) { closeOnboarding(false); syncTgBackAndClosing(); return; }
+        const st = document.getElementById('stats-modal');
+        if (st && !st.classList.contains('hidden')) { st.classList.add('hidden'); syncTgBackAndClosing(); return; }
+        const lp = document.getElementById('layers-popover');
+        if (lp && !lp.classList.contains('hidden')) { lp.classList.add('hidden'); syncTgBackAndClosing(); return; }
+        const sp = document.getElementById('settings-popover');
+        if (sp && !sp.classList.contains('hidden')) { sp.classList.add('hidden'); syncTgBackAndClosing(); return; }
+        const sm = document.getElementById('summary-modal');
+        if (sm && !sm.classList.contains('hidden')) { sm.classList.add('hidden'); openMenu(); syncTgBackAndClosing(); return; }
+        if (state.screen !== 'menu') {
+          openMenu();
+          syncTgBackAndClosing();
+        }
+      }
+
+      function shareRoundResult() {
+        const acc = document.getElementById('sum-accuracy')?.textContent || '0%';
+        const correct = document.getElementById('sum-score')?.textContent || '0/0';
+        const rank = getRank(getTotalXp(state.progress));
+        const mastered = DATA.objects.filter((o) => isMastered(state.progress, o.id)).length;
+        const modeLabel = state.activePlayMode === 'geoguessr' ? 'ГеоГесср'
+          : state.activePlayMode === 'links' ? 'Блиц: Связи'
+          : state.activePlayMode === 'guess' ? 'Угадай на карте'
+          : 'Найди на карте';
+        const text = `🗺️ MinskGe (${modeLabel}): ${correct} (${acc})!
+${rank.emoji} Звание: ${rank.title} • Изучено ${mastered}/${DATA.objects.length} объектов Минска.`;
+        const pageUrl = (window.location && /^https?:/.test(window.location.href)) ? window.location.href.split('#')[0] : '';
+        if (IS_TG && typeof TG.openTelegramLink === 'function') {
+          const shareLink = `https://t.me/share/url?url=${encodeURIComponent(pageUrl || 'https://t.me')}&text=${encodeURIComponent(text)}`;
+          TG.openTelegramLink(shareLink);
+          return;
+        }
+        if (navigator.share) {
+          navigator.share({ title: 'MinskGe — География Минска', text, url: pageUrl || undefined }).catch(() => {});
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pageUrl ? `${text}
+${pageUrl}` : text)
+            .then(() => showToast('Результат скопирован в буфер обмена!', 'success'))
+            .catch(() => showToast(text, 'info'));
+        } else {
+          showToast('Результат готов к отправке!', 'success');
+        }
+      }
+
+      function initTelegramMiniApp() {
+        if (tgInitialized || !detectTelegramWebApp()) return;
+        tgInitialized = true;
+        document.body.classList.add('is-tg-miniapp');
+        try {
+          TG.ready();
+          TG.expand();
+          if (typeof TG.disableVerticalSwipes === 'function') TG.disableVerticalSwipes();
+          applyTgSafeArea();
+          if (typeof TG.onEvent === 'function') {
+            TG.onEvent('safeAreaChanged', applyTgSafeArea);
+            TG.onEvent('contentSafeAreaChanged', applyTgSafeArea);
+          }
+          if (!state.progress.uiTheme && TG.colorScheme === 'dark') {
+            applyTheme('dark-ui');
+          } else {
+            syncTgThemeColors(state.prefs.theme === 'dark' || state.prefs.theme === 'dark-ui');
+          }
+          if (TG.BackButton && typeof TG.BackButton.onClick === 'function') {
+            TG.BackButton.onClick(handleTgBackClick);
+          }
+          const obs = new MutationObserver(() => syncTgBackAndClosing());
+          ['onboarding-modal', 'stats-modal', 'summary-modal', 'layers-popover', 'settings-popover', 'menu-panel', 'play-hud', 'atlas-mode-bar', 'review-map-bar'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+          });
+          syncTgBackAndClosing();
+          loadProgressFromTelegramCloud();
+        } catch (e) { /* graceful fallback */ }
+      }
+
       lucide.createIcons();
       openMenu();
+      window.__onTgSdkReady = initTelegramMiniApp;
+      initTelegramMiniApp();
       if (state.progress.totalAnswered === 0 && !state.progress.seenOnboarding) {
         setTimeout(openOnboarding, 450);
       }
