@@ -1,6 +1,6 @@
-// MinskGe v0.57 — Network-only for app code + persistent cache ONLY for map tiles
+// MinskGe v0.58 — Network-only for app code + persistent cache ONLY for map tiles
 const TILE_CACHE_NAME = 'minskge-tiles-v1';
-const MAX_CACHED_TILES = 850;
+const MAX_CACHED_TILES = 1200;
 
 function isMapTileUrl(url) {
   return (url.hostname === 'server.arcgisonline.com' || url.hostname === 'services.arcgisonline.com')
@@ -47,11 +47,11 @@ self.addEventListener('fetch', (event) => {
     if (req.method === 'GET' && isMapTileUrl(url)) {
       event.respondWith(
         caches.open(TILE_CACHE_NAME).then(async (cache) => {
-          const cached = await cache.match(req);
+          const cached = await cache.match(req.url, { ignoreVary: true });
           if (cached) return cached;
           const resp = await fetch(req);
           if (resp && (resp.ok || resp.type === 'opaque')) {
-            cache.put(req, resp.clone()).then(() => trimTileCache(cache)).catch(() => {});
+            cache.put(req.url, resp.clone()).then(() => trimTileCache(cache)).catch(() => {});
           }
           return resp;
         }).catch(() => fetch(req))

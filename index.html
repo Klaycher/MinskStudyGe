@@ -366,7 +366,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.57</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.58</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -513,7 +513,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.57</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.58</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -1521,12 +1521,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.57"></script>
+  <script src="./minsk-data.js?v=0.58"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.57';
+      const APP_VERSION = '0.58';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -2063,21 +2063,39 @@
 
       // Single sharedCanvas on Leaflet default overlayPane guarantees 100% click-through across all layers
 
+      let tileUnderlay = null;
       let tileLayer = null;
       function mountBasemapTileLayer() {
         const key = BASEMAPS[state.prefs.basemap] ? state.prefs.basemap : 'satellite';
         const cfg = BASEMAPS[key];
         const mapIsDark = (state.prefs.theme === 'dark');
         const url = mapIsDark ? cfg.dark : cfg.light;
+        if (tileUnderlay) map.removeLayer(tileUnderlay);
         if (tileLayer) map.removeLayer(tileLayer);
-        const opts = {
+        // Cached z=14 underlayer stretched seamlessly under z=15-16 so swipes NEVER show black squares
+        const underOpts = {
+          minZoom: 10,
+          maxNativeZoom: 14,
           maxZoom: cfg.maxZoom || 18,
-          keepBuffer: 10,
+          keepBuffer: 16,
           updateWhenIdle: false,
-          updateWhenZooming: false,
+          updateWhenZooming: true,
+          zIndex: 1
+        };
+        const opts = {
+          minZoom: 10,
+          maxZoom: cfg.maxZoom || 18,
+          keepBuffer: 12,
+          updateWhenIdle: false,
+          updateWhenZooming: true,
+          zIndex: 2,
           attribution: cfg.attribution || ''
         };
-        if (cfg.subdomains) opts.subdomains = cfg.subdomains;
+        if (cfg.subdomains) {
+          underOpts.subdomains = cfg.subdomains;
+          opts.subdomains = cfg.subdomains;
+        }
+        tileUnderlay = L.tileLayer(url, underOpts).addTo(map);
         tileLayer = L.tileLayer(url, opts).addTo(map);
       }
 
@@ -8224,7 +8242,7 @@ ${pageUrl}` : text)
             while (idx < total) {
               const u = urls[idx++];
               try {
-                const existing = await cache.match(u);
+                const existing = await cache.match(u, { ignoreVary: true });
                 if (!existing) {
                   const resp = await fetch(u, { mode: 'cors' });
                   if (resp && (resp.ok || resp.type === 'opaque')) {
