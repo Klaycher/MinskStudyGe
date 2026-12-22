@@ -245,6 +245,26 @@
     .dark .poly-auto-district {
       border-color: rgba(129, 140, 248, 0.47) !important;
     }
+    /* Smooth fade/scale animations for map labels without fighting Leaflet translate3d */
+    .poly-auto-label,
+    .street-auto-label,
+    .overlay-auto-label {
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+      will-change: opacity, scale;
+    }
+    @keyframes mapLabelPopIn {
+      0%   { opacity: 0; scale: 0.84; }
+      100% { opacity: 1; scale: 1; }
+    }
+    .leaflet-tooltip.lbl-enter {
+      animation: mapLabelPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .leaflet-tooltip.lbl-exit {
+      opacity: 0 !important;
+      scale: 0.88 !important;
+      transition: opacity 0.22s ease, scale 0.22s ease !important;
+    }
     .thin-scroll::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -346,7 +366,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.52</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.55</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -493,7 +513,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.52</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.55</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -1483,12 +1503,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.52"></script>
+  <script src="./minsk-data.js?v=0.55"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.52';
+      const APP_VERSION = '0.55';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -2293,16 +2313,284 @@
       }
 
       let labelUpdateTimer = null;
-      function scheduleOverlayLabelsUpdate() {
+      let labelLastRunTs = 0;
+
+      function smoothShowLabel(ref, marker, htmlLabel, dir, offset, className) {
+        if (ref._hideTimer) {
+          clearTimeout(ref._hideTimer);
+          ref._hideTimer = null;
+          const existingEl = marker.getTooltip() && marker.getTooltip().getElement();
+          if (existingEl && ref.isPermanentOpen && ref.lastDir === dir) {
+            existingEl.classList.remove('lbl-exit');
+            return;
+          }
+        }
+        if (!ref.isPermanentOpen || ref.lastDir !== dir) {
+          marker.unbindTooltip();
+          marker.bindTooltip(htmlLabel, {
+            permanent: true,
+            direction: dir,
+            offset: offset,
+            className: `${className} lbl-enter`
+          });
+          ref.isPermanentOpen = true;
+          ref.lastDir = dir;
+          const el = marker.getTooltip() && marker.getTooltip().getElement();
+          if (el) {
+            setTimeout(() => { el.classList.remove('lbl-enter'); }, 360);
+          }
+        }
+      }
+
+      function smoothHideLabel(ref, marker, afterMs = 220, rebindOverlayText = null) {
+        if (!ref.isPermanentOpen) {
+          if (rebindOverlayText && !marker.getTooltip()) {
+            marker.bindTooltip(rebindOverlayText, {
+              permanent: false,
+              direction: 'top',
+              offset: [0, -10],
+              className: 'overlay-auto-label'
+            });
+          }
+          return;
+        }
+        if (ref._hideTimer) return;
+        const el = marker.getTooltip() && marker.getTooltip().getElement();
+        if (el) {
+          el.classList.remove('lbl-enter');
+          el.classList.add('lbl-exit');
+          ref._hideTimer = setTimeout(() => {
+            ref._hideTimer = null;
+            marker.unbindTooltip();
+            ref.isPermanentOpen = false;
+            ref.lastDir = null;
+            if (rebindOverlayText && !marker.getTooltip()) {
+              marker.bindTooltip(rebindOverlayText, {
+                permanent: false,
+                direction: 'top',
+                offset: [0, -10],
+                className: 'overlay-auto-label'
+              });
+            }
+          }, afterMs);
+        } else {
+          marker.unbindTooltip();
+          ref.isPermanentOpen = false;
+          ref.lastDir = null;
+          if (rebindOverlayText && !marker.getTooltip()) {
+            marker.bindTooltip(rebindOverlayText, {
+              permanent: false,
+              direction: 'top',
+              offset: [0, -10],
+              className: 'overlay-auto-label'
+            });
+          }
+        }
+      }
+
+      function scheduleOverlayLabelsUpdate(immediate = false) {
+        const now = performance.now();
+        if (immediate || (now - labelLastRunTs) > 130) {
+          if (labelUpdateTimer) { clearTimeout(labelUpdateTimer); labelUpdateTimer = null; }
+          if (labelUpdateRaf) cancelAnimationFrame(labelUpdateRaf);
+          labelUpdateRaf = requestAnimationFrame(() => {
+            labelUpdateRaf = null;
+            labelLastRunTs = performance.now();
+            updateOverlayLabels();
+          });
+          return;
+        }
         if (labelUpdateTimer) clearTimeout(labelUpdateTimer);
-        if (labelUpdateRaf) cancelAnimationFrame(labelUpdateRaf);
         labelUpdateTimer = setTimeout(() => {
           labelUpdateTimer = null;
           labelUpdateRaf = requestAnimationFrame(() => {
             labelUpdateRaf = null;
+            labelLastRunTs = performance.now();
             updateOverlayLabels();
           });
-        }, 110);
+        }, 70);
+      }
+
+      function extractLineSegmentsLatLng(geom) {
+        if (!geom || !geom.coordinates) return [];
+        if (geom.type === 'LineString') {
+          return [geom.coordinates.map((c) => [c[1], c[0]])];
+        }
+        if (geom.type === 'MultiLineString') {
+          return geom.coordinates.map((seg) => seg.map((c) => [c[1], c[0]]));
+        }
+        return [];
+      }
+
+      function projectPointOnSegment(lat, lng, aLat, aLng, bLat, bLng) {
+        const dx = bLng - aLng;
+        const dy = bLat - aLat;
+        const lenSq = dx * dx + dy * dy;
+        if (lenSq < 1e-12) return [aLat, aLng];
+        let t = ((lng - aLng) * dx + (lat - aLat) * dy) / lenSq;
+        if (t < 0) t = 0;
+        else if (t > 1) t = 1;
+        return [aLat + dy * t, aLng + dx * t];
+      }
+
+      function getVisibleStreetLabelLatLng(segments, viewBounds, viewCenter) {
+        if (!segments || !segments.length) return null;
+        let best = null;
+        let bestDist = Infinity;
+        const cLat = viewCenter.lat;
+        const cLng = viewCenter.lng;
+        // Adjust longitude scale for Minsk latitude (~53.9° => cos ≈ 0.589)
+        const cosLat = 0.589;
+        for (let s = 0; s < segments.length; s++) {
+          const seg = segments[s];
+          if (seg.length === 1) {
+            const p = seg[0];
+            if (viewBounds.contains(p)) {
+              const dLat = p[0] - cLat;
+              const dLng = (p[1] - cLng) * cosLat;
+              const d = dLat * dLat + dLng * dLng;
+              if (d < bestDist) { bestDist = d; best = p; }
+            }
+            continue;
+          }
+          for (let i = 0; i + 1 < seg.length; i++) {
+            const a = seg[i];
+            const b = seg[i + 1];
+            const proj = projectPointOnSegment(cLat, cLng, a[0], a[1], b[0], b[1]);
+            // If exact projection is inside bounds, use it directly (zero snapping/jumping!)
+            if (viewBounds.contains(proj)) {
+              const dLat = proj[0] - cLat;
+              const dLng = (proj[1] - cLng) * cosLat;
+              const d = dLat * dLat + dLng * dLng;
+              if (d < bestDist) { bestDist = d; best = proj; }
+            } else {
+              // Fallback: check endpoints inside bounds
+              if (viewBounds.contains(a)) {
+                const dLat = a[0] - cLat;
+                const dLng = (a[1] - cLng) * cosLat;
+                const d = dLat * dLat + dLng * dLng;
+                if (d < bestDist) { bestDist = d; best = a; }
+              }
+              if (viewBounds.contains(b)) {
+                const dLat = b[0] - cLat;
+                const dLng = (b[1] - cLng) * cosLat;
+                const d = dLat * dLat + dLng * dLng;
+                if (d < bestDist) { bestDist = d; best = b; }
+              }
+            }
+          }
+        }
+        return best;
+      }
+
+      function getVisiblePolyLabelLatLng(obj, baseCenter, safeBounds) {
+        if (safeBounds.contains(baseCenter)) return baseCenter;
+        if (!obj || !obj.geometry || (obj.geometry.type !== 'Polygon' && obj.geometry.type !== 'MultiPolygon')) return null;
+        const sw = safeBounds.getSouthWest();
+        const ne = safeBounds.getNorthEast();
+        const steps = 6;
+        let best = null;
+        let bestDist = Infinity;
+        for (let iy = 0; iy <= steps; iy++) {
+          const lat = sw.lat + (ne.lat - sw.lat) * (iy / steps);
+          for (let ix = 0; ix <= steps; ix++) {
+            const lng = sw.lng + (ne.lng - sw.lng) * (ix / steps);
+            if (isPointInGeoJson(lat, lng, obj.geometry)) {
+              const dLat = lat - baseCenter[0];
+              const dLng = (lng - baseCenter[1]) * 0.589;
+              const d = dLat * dLat + dLng * dLng;
+              if (d < bestDist) {
+                bestDist = d;
+                best = [lat, lng];
+              }
+            }
+          }
+        }
+        return best;
+      }
+
+      let labelGlideRaf = null;
+      function glideAnchorTo(ref, targetPt, instant = false) {
+        ref.targetLatlng = targetPt;
+        if (!ref.latlng || instant || !ref.isPermanentOpen) {
+          ref.latlng = [targetPt[0], targetPt[1]];
+          ref.marker.setLatLng(ref.latlng);
+          return;
+        }
+        if (!labelGlideRaf) {
+          labelGlideRaf = requestAnimationFrame(stepLabelGlide);
+        }
+      }
+
+      function stepLabelGlide() {
+        labelGlideRaf = null;
+        let needsMore = false;
+        const alpha = 0.24;
+        const glideList = (arr) => {
+          for (let i = 0; i < arr.length; i++) {
+            const r = arr[i];
+            if (!r.targetLatlng || !r.latlng || !r.isPermanentOpen) continue;
+            const dLat = r.targetLatlng[0] - r.latlng[0];
+            const dLng = r.targetLatlng[1] - r.latlng[1];
+            if (Math.abs(dLat) > 0.000008 || Math.abs(dLng) > 0.000008) {
+              r.latlng = [r.latlng[0] + dLat * alpha, r.latlng[1] + dLng * alpha];
+              r.marker.setLatLng(r.latlng);
+              needsMore = true;
+            } else if (dLat !== 0 || dLng !== 0) {
+              r.latlng = [r.targetLatlng[0], r.targetLatlng[1]];
+              r.marker.setLatLng(r.latlng);
+            }
+          }
+        };
+        glideList(streetLabelAnchors);
+        glideList(polyLabelAnchors);
+        if (needsMore) {
+          labelGlideRaf = requestAnimationFrame(stepLabelGlide);
+        }
+      }
+
+      // Live 60fps per-frame anchor update during map panning (no 130ms stutter!)
+      let labelLivePanRaf = null;
+      function updateDynamicLabelPositionsLive() {
+        labelLivePanRaf = null;
+        if (state.screen !== 'atlas' && state.screen !== 'review') return;
+        const mapSize = map.getSize();
+        const viewBounds = map.getBounds();
+        const safeTopPx = Math.min(mapSize.y * 0.28, 128);
+        const safeBotPx = Math.max(safeTopPx + 40, mapSize.y - 76);
+        const safeLeftPx = 28;
+        const safeRightPx = Math.max(safeLeftPx + 40, mapSize.x - 58);
+        const safeBounds = L.latLngBounds(
+          map.containerPointToLatLng([safeLeftPx, safeBotPx]),
+          map.containerPointToLatLng([safeRightPx, safeTopPx])
+        );
+        const viewCenter = map.containerPointToLatLng([
+          (safeLeftPx + safeRightPx) / 2,
+          (safeTopPx + safeBotPx) / 2
+        ]);
+        for (let i = 0; i < streetLabelAnchors.length; i++) {
+          const s = streetLabelAnchors[i];
+          if (!s.isPermanentOpen) continue;
+          const pt = getVisibleStreetLabelLatLng(s.lineSegments, safeBounds, viewCenter)
+            || getVisibleStreetLabelLatLng(s.lineSegments, viewBounds, viewCenter);
+          if (pt) {
+            s.targetLatlng = pt;
+            s.latlng = pt;
+            s.marker.setLatLng(pt);
+          }
+        }
+        for (let i = 0; i < polyLabelAnchors.length; i++) {
+          const p = polyLabelAnchors[i];
+          if (!p.isPermanentOpen || p.obj.category === 'squares') continue;
+          const pt = getVisiblePolyLabelLatLng(p.obj, p.baseLatlng || p.latlng, safeBounds);
+          if (pt) glideAnchorTo(p, pt, false);
+        }
+      }
+
+      function scheduleLiveLabelPositions() {
+        if (!labelLivePanRaf) {
+          labelLivePanRaf = requestAnimationFrame(updateDynamicLabelPositionsLive);
+        }
       }
 
       function updateOverlayLabels() {
@@ -2311,7 +2599,7 @@
         const isAtlas = state.screen === 'atlas';
         const isReview = state.screen === 'review';
         const showObjectLabels = isAtlas || isReview;
-        const bounds = map.getBounds().pad(0.08);
+        const bounds = map.getBounds().pad(0.32);
         const mapSize = map.getSize();
 
         if (isPlay) {
@@ -2344,6 +2632,20 @@
         // Build unified candidate list (selected > districts > parks/water > landmarks > microdistricts/streets > metro > malls)
         const candidates = [];
 
+        const viewBounds = map.getBounds();
+        const safeTopPx = Math.min(mapSize.y * 0.28, 128);
+        const safeBotPx = Math.max(safeTopPx + 40, mapSize.y - 76);
+        const safeLeftPx = 28;
+        const safeRightPx = Math.max(safeLeftPx + 40, mapSize.x - 58);
+        const safeBounds = L.latLngBounds(
+          map.containerPointToLatLng([safeLeftPx, safeBotPx]),
+          map.containerPointToLatLng([safeRightPx, safeTopPx])
+        );
+        const viewCenter = map.containerPointToLatLng([
+          (safeLeftPx + safeRightPx) / 2,
+          (safeTopPx + safeBotPx) / 2
+        ]);
+
         polyLabelAnchors.forEach((p) => {
           const isSelected = (isAtlas && state.atlasSelectedId === p.obj.id) || (isReview && state.reviewSelectedId === p.obj.id);
           const isDist = p.obj.category === 'districts';
@@ -2352,12 +2654,16 @@
             ? (isDist ? 10.2 : 10.8)
             : (isDist ? 10.5 : (isSquare ? 12.2 : (p.obj.tier === 1 ? 11.2 : p.obj.tier === 2 ? 11.8 : 12.4)));
           const eligible = isSelected || (showObjectLabels && zoom >= minZoom);
-          if (eligible && bounds.contains(p.latlng)) {
+          const targetPt = eligible
+            ? (isSquare ? (bounds.contains(p.baseLatlng || p.latlng) ? (p.baseLatlng || p.latlng) : null) : getVisiblePolyLabelLatLng(p.obj, p.baseLatlng || p.latlng, safeBounds))
+            : null;
+          if (eligible && targetPt) {
+            glideAnchorTo(p, targetPt, !p.isPermanentOpen);
             candidates.push({
               kind: 'poly',
               ref: p,
               marker: p.marker,
-              latlng: p.latlng,
+              latlng: targetPt,
               labelText: p.labelText,
               htmlLabel: p.labelText,
               priority: isSelected ? 112 : (isDist ? 68 : (p.obj.tier === 1 ? 58 : p.obj.tier === 2 ? 48 : 40)),
@@ -2365,21 +2671,25 @@
               dirs: [{ dir: 'center', offset: [0, 0] }]
             });
           } else if (p.isPermanentOpen) {
-            p.marker.unbindTooltip();
-            p.isPermanentOpen = false;
-            p.lastDir = null;
+            smoothHideLabel(p, p.marker);
           }
         });
 
         streetLabelAnchors.forEach((s) => {
           const isSelected = (isAtlas && state.atlasSelectedId === s.obj.id) || (isReview && state.reviewSelectedId === s.obj.id);
           const eligible = isSelected || (showObjectLabels && zoom >= (isReview ? 11.4 : 12.2));
-          if (eligible && bounds.contains(s.latlng)) {
+          const dynamicPt = eligible
+            ? (getVisibleStreetLabelLatLng(s.lineSegments, safeBounds, viewCenter)
+              || getVisibleStreetLabelLatLng(s.lineSegments, viewBounds, viewCenter)
+              || (bounds.contains(s.baseLatlng || s.latlng) ? (s.baseLatlng || s.latlng) : null))
+            : null;
+          if (eligible && dynamicPt) {
+            glideAnchorTo(s, dynamicPt, true);
             candidates.push({
               kind: 'street',
               ref: s,
               marker: s.marker,
-              latlng: s.latlng,
+              latlng: dynamicPt,
               labelText: s.labelText,
               htmlLabel: `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:9999px;background:${s.color};flex-shrink:0;"></span><span>${s.labelText}</span></span>`,
               priority: isSelected ? 110 : 56,
@@ -2390,9 +2700,7 @@
               ]
             });
           } else if (s.isPermanentOpen) {
-            s.marker.unbindTooltip();
-            s.isPermanentOpen = false;
-            s.lastDir = null;
+            smoothHideLabel(s, s.marker);
           }
         });
 
@@ -2453,8 +2761,11 @@
           const w = Math.max(52, Math.round(c.labelText.length * 6.5 + (c.kind === 'street' ? 28 : 16)));
           const h = 22;
 
+          const dirsOrdered = (c.ref.isPermanentOpen && c.ref.lastDir)
+            ? [...c.dirs].sort((a, b) => (a.dir === c.ref.lastDir ? -1 : b.dir === c.ref.lastDir ? 1 : 0))
+            : c.dirs;
           let chosen = null;
-          for (const opt of c.dirs) {
+          for (const opt of dirsOrdered) {
             let x1, y1, x2, y2;
             if (opt.dir === 'top') {
               x1 = pt.x - w / 2;
@@ -2478,7 +2789,10 @@
               y2 = pt.y + h / 2;
             }
             // Keep cleanly inside visible viewport (below top bar)
-            if (x1 < 6 || x2 > mapSize.x - 6 || y1 < topSafe || y2 > mapSize.y - 24) continue;
+            const marginX = c.ref.isPermanentOpen ? 160 : 6;
+            const marginTop = c.ref.isPermanentOpen ? -60 : topSafe;
+            const marginBot = c.ref.isPermanentOpen ? 80 : -24;
+            if (x1 < -marginX || x2 > mapSize.x + marginX || y1 < marginTop || y2 > mapSize.y + marginBot) continue;
 
             const box = { x1: x1 - pad, y1: y1 - pad, x2: x2 + pad, y2: y2 + pad };
             const collides = placedRects.some((r) => rectsOverlap(box, r));
@@ -2490,31 +2804,9 @@
           }
 
           if (chosen) {
-            if (!c.ref.isPermanentOpen || c.ref.lastDir !== chosen.dir) {
-              c.marker.unbindTooltip();
-              c.marker.bindTooltip(c.htmlLabel, {
-                permanent: true,
-                direction: chosen.dir,
-                offset: chosen.offset,
-                className: c.className
-              });
-              c.ref.isPermanentOpen = true;
-              c.ref.lastDir = chosen.dir;
-            }
+            smoothShowLabel(c.ref, c.marker, c.htmlLabel, chosen.dir, chosen.offset, c.className);
           } else {
-            if (c.ref.isPermanentOpen) {
-              c.marker.unbindTooltip();
-              c.ref.isPermanentOpen = false;
-              c.ref.lastDir = null;
-            }
-            if (c.kind === 'overlay' && !c.marker.getTooltip()) {
-              c.marker.bindTooltip(c.labelText, {
-                permanent: false,
-                direction: 'top',
-                offset: [0, -10],
-                className: 'overlay-auto-label'
-              });
-            }
+            smoothHideLabel(c.ref, c.marker, 220, c.kind === 'overlay' ? c.labelText : null);
           }
         });
       }
@@ -3208,6 +3500,8 @@
               obj,
               marker: anchor,
               latlng: midPt,
+              baseLatlng: midPt,
+              lineSegments: extractLineSegmentsLatLng(obj.geometry),
               labelText: obj.name,
               color: getStreetColor(obj.id, dark),
               isPermanentOpen: false,
@@ -3228,6 +3522,7 @@
               obj,
               marker: pAnchor,
               latlng: centerPt,
+              baseLatlng: centerPt,
               labelText: obj.name,
               isPermanentOpen: false,
               lastDir: null
@@ -6991,7 +7286,8 @@
       });
 
       // Resize handler for Leaflet map
-      map.on('zoomend moveend', scheduleOverlayLabelsUpdate);
+      map.on('move', () => { scheduleLiveLabelPositions(); scheduleOverlayLabelsUpdate(false); });
+      map.on('zoomend moveend', () => scheduleOverlayLabelsUpdate(true));
       window.addEventListener('resize', () => {
         map.invalidateSize();
       });
