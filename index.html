@@ -306,13 +306,22 @@
       border-radius: 2px;
       animation: confettiFall var(--cd, 2.2s) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
     }
-    /* Telegram Mini App safe-area support */
-    :root { --tg-top-offset: 0px; }
-    body.is-tg-miniapp #top-bar,
-    body.is-tg-miniapp #play-hud,
-    body.is-tg-miniapp #atlas-mode-bar,
-    body.is-tg-miniapp #review-map-bar {
-      margin-top: var(--tg-top-offset, 0px);
+    /* Telegram Mini App safe-area support (single offset on #top-bar only!) */
+    :root { --tg-top-offset: 0px; --tg-bottom-offset: 0px; }
+    body.is-tg-miniapp #top-bar {
+      padding-top: calc(0.5rem + var(--tg-top-offset, 0px));
+    }
+    body.is-tg-miniapp #toast {
+      top: calc(6.5rem + var(--tg-top-offset, 0px));
+    }
+    body.is-tg-miniapp #menu-peek-bar {
+      padding-bottom: max(0.5rem, var(--tg-bottom-offset, 0px));
+    }
+    body.is-tg-miniapp #menu-card {
+      padding-bottom: var(--tg-bottom-offset, 0px);
+    }
+    body.is-tg-miniapp #btn-basemap {
+      margin-top: 0.25rem;
     }
   </style>
   <script src="https://telegram.org/js/telegram-web-app.js" async onload="window.__onTgSdkReady && window.__onTgSdkReady()"></script>
@@ -339,7 +348,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.50</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.51</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -486,7 +495,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.50</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.51</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -1476,12 +1485,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.50"></script>
+  <script src="./minsk-data.js?v=0.51"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.50';
+      const APP_VERSION = '0.51';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -7422,8 +7431,12 @@
         try {
           const topSafe = (TG.safeAreaInset && TG.safeAreaInset.top) ? TG.safeAreaInset.top : 0;
           const topContent = (TG.contentSafeAreaInset && TG.contentSafeAreaInset.top) ? TG.contentSafeAreaInset.top : 0;
-          const totalTop = Math.max(0, Math.min(110, topSafe + topContent));
+          const botSafe = (TG.safeAreaInset && TG.safeAreaInset.bottom) ? TG.safeAreaInset.bottom : 0;
+          const botContent = (TG.contentSafeAreaInset && TG.contentSafeAreaInset.bottom) ? TG.contentSafeAreaInset.bottom : 0;
+          const totalTop = Math.max(0, Math.min(120, topSafe + topContent));
+          const totalBot = Math.max(0, Math.min(60, botSafe + botContent));
           document.documentElement.style.setProperty('--tg-top-offset', `${totalTop}px`);
+          document.documentElement.style.setProperty('--tg-bottom-offset', `${totalBot}px`);
         } catch (e) { /* ignore */ }
       }
 
@@ -7710,8 +7723,8 @@ ${pageUrl}` : text)
           if (typeof TG.disableVerticalSwipes === 'function') TG.disableVerticalSwipes();
           applyTgSafeArea();
           if (typeof TG.onEvent === 'function') {
-            TG.onEvent('safeAreaChanged', applyTgSafeArea);
-            TG.onEvent('contentSafeAreaChanged', applyTgSafeArea);
+            TG.onEvent('safeAreaChanged', () => { applyTgSafeArea(); setTimeout(() => map.invalidateSize(), 120); });
+            TG.onEvent('contentSafeAreaChanged', () => { applyTgSafeArea(); setTimeout(() => map.invalidateSize(), 120); });
           }
           if (!state.progress.uiTheme && TG.colorScheme === 'dark') {
             applyTheme('dark-ui');
@@ -7750,13 +7763,24 @@ ${pageUrl}` : text)
                   ? 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
                   : 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-slate-300';
               }
+              applyTgSafeArea();
             };
-            syncFsPill();
             if (typeof TG.onEvent === 'function') TG.onEvent('fullscreenChanged', syncFsPill);
+            if (state.progress.tgFullscreen !== false && !TG.isFullscreen) {
+              try { TG.requestFullscreen(); } catch (e) {}
+            }
+            syncFsPill();
             btnFs.addEventListener('click', () => {
               playTone('click');
-              if (TG.isFullscreen && typeof TG.exitFullscreen === 'function') TG.exitFullscreen();
-              else TG.requestFullscreen();
+              if (TG.isFullscreen && typeof TG.exitFullscreen === 'function') {
+                state.progress.tgFullscreen = false;
+                saveProgress();
+                TG.exitFullscreen();
+              } else {
+                state.progress.tgFullscreen = true;
+                saveProgress();
+                TG.requestFullscreen();
+              }
             });
           }
           const btnHome = document.getElementById('btn-tg-homescreen');
