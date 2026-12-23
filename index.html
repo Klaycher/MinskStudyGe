@@ -268,34 +268,107 @@
       scale: 0.88 !important;
       transition: opacity 0.22s ease, scale 0.22s ease !important;
     }
-    /* v0.65 Visual Polish: Accent Themes, Stamped Passport, Tactile Micro-interactions */
+    /* v0.68 Visual Polish: Full-App Accent Themes, Stamped Passport, Tactile Micro-interactions */
     :root, [data-accent="indigo"] {
       --accent-main: #4f46e5;
-      --accent-hover: #4338ca;
+      --accent-hover: #6366f1;
+      --accent-grad-end: #38bdf8;
       --accent-soft: rgba(79, 70, 229, 0.14);
+      --accent-soft-dark: rgba(49, 46, 129, 0.55);
+      --accent-text: #4f46e5;
+      --accent-text-dark: #a5b4fc;
+      --accent-border: rgba(129, 140, 248, 0.55);
       --accent-glow: rgba(79, 70, 229, 0.35);
     }
     [data-accent="emerald"] {
       --accent-main: #059669;
-      --accent-hover: #047857;
+      --accent-hover: #10b981;
+      --accent-grad-end: #2dd4bf;
       --accent-soft: rgba(5, 150, 105, 0.15);
+      --accent-soft-dark: rgba(6, 78, 59, 0.62);
+      --accent-text: #047857;
+      --accent-text-dark: #6ee7b7;
+      --accent-border: rgba(52, 211, 153, 0.55);
       --accent-glow: rgba(5, 150, 105, 0.38);
     }
     [data-accent="sky"] {
       --accent-main: #0284c7;
-      --accent-hover: #0369a1;
+      --accent-hover: #0ea5e9;
+      --accent-grad-end: #38bdf8;
       --accent-soft: rgba(2, 132, 199, 0.15);
+      --accent-soft-dark: rgba(12, 74, 110, 0.62);
+      --accent-text: #0369a1;
+      --accent-text-dark: #7dd3fc;
+      --accent-border: rgba(56, 189, 248, 0.55);
       --accent-glow: rgba(2, 132, 199, 0.38);
     }
     [data-accent="amber"] {
       --accent-main: #d97706;
-      --accent-hover: #b45309;
-      --accent-soft: rgba(217, 119, 6, 0.15);
+      --accent-hover: #f59e0b;
+      --accent-grad-end: #fbbf24;
+      --accent-soft: rgba(217, 119, 6, 0.16);
+      --accent-soft-dark: rgba(120, 53, 15, 0.62);
+      --accent-text: #b45309;
+      --accent-text-dark: #fcd34d;
+      --accent-border: rgba(251, 191, 36, 0.58);
       --accent-glow: rgba(217, 119, 6, 0.38);
     }
-    /* Apply accent seamlessly to primary CTAs & active badges */
+    /* Apply chosen accent globally across buttons, tabs, badges, borders & progress bars (excluding swatch dots) */
+    [data-accent]:not([data-accent="indigo"]) .bg-indigo-600:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .bg-indigo-500:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .links-dock-filter.bg-violet-600 {
+      background-color: var(--accent-main) !important;
+    }
+    [data-accent]:not([data-accent="indigo"]) .hover\:bg-indigo-500:hover:not(.accent-choice-btn *) {
+      background-color: var(--accent-hover) !important;
+    }
+    [data-accent]:not([data-accent="indigo"]) .bg-indigo-100:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .bg-indigo-50:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .bg-indigo-50\/90:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .bg-indigo-50\/70:not(.accent-choice-btn *) {
+      background-color: var(--accent-soft) !important;
+    }
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:bg-indigo-950:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:bg-indigo-950\/60:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:bg-indigo-950\/50:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:bg-indigo-950\/40:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:bg-indigo-900\/40:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:bg-indigo-900\/50:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:bg-indigo-500\/20:not(.accent-choice-btn *) {
+      background-color: var(--accent-soft-dark) !important;
+    }
+    [data-accent]:not([data-accent="indigo"]) .text-indigo-600:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .text-indigo-700:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .text-indigo-500:not(.accent-choice-btn *) {
+      color: var(--accent-text) !important;
+    }
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:text-indigo-300:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:text-indigo-400:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:text-indigo-200:not(.accent-choice-btn *) {
+      color: var(--accent-text-dark) !important;
+    }
+    [data-accent]:not([data-accent="indigo"]) .border-indigo-400:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .border-indigo-500:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .border-indigo-300:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .border-indigo-400\/50:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]) .border-indigo-500\/50:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:border-indigo-500\/50:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:border-indigo-400\/50:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:border-indigo-500\/40:not(.accent-choice-btn *),
+    [data-accent]:not([data-accent="indigo"]).dark .dark\:border-indigo-700\/60:not(.accent-choice-btn *) {
+      border-color: var(--accent-border) !important;
+    }
+    [data-accent]:not([data-accent="indigo"]) #btn-home > span:first-child,
+    [data-accent]:not([data-accent="indigo"]) #hud-progress-bar,
+    [data-accent]:not([data-accent="indigo"]) #menu-xp-bar,
+    [data-accent]:not([data-accent="indigo"]) #sum-acc-bar {
+      background: linear-gradient(90deg, var(--accent-main), var(--accent-grad-end)) !important;
+    }
+    [data-accent]:not([data-accent="indigo"]) input[type="checkbox"].accent-indigo-600 {
+      accent-color: var(--accent-main) !important;
+    }
     #btn-play, #btn-ob-next, #btn-sum-retry, #btn-ch-accept,
-    .atlas-cat-btn.bg-indigo-600, .menu-tab-btn.bg-indigo-600,
+    .atlas-mode-btn.bg-indigo-600, .atlas-cat-btn.bg-indigo-600, .menu-tab-btn.bg-indigo-600,
     .theme-choice-btn.bg-indigo-600, .basemap-choice-btn.bg-indigo-600,
     .mapcolor-choice-btn.bg-indigo-600 {
       background: var(--accent-main) !important;
@@ -489,6 +562,87 @@
     body.is-tg-miniapp #btn-basemap {
       margin-top: 0.25rem;
     }
+    /* v0.68 Visual Polish: Top Map Vignette, Scroll Edge Fade, Hot Streak Glow, Medal Achievements */
+    #map-top-vignette {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 86px;
+      pointer-events: none;
+      z-index: 410;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.44) 0%, rgba(2, 6, 23, 0.16) 54%, rgba(2, 6, 23, 0) 100%);
+    }
+    .scroll-fade-x {
+      -webkit-mask-image: linear-gradient(to right, transparent 0px, #000 10px, #000 calc(100% - 16px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0px, #000 10px, #000 calc(100% - 16px), transparent 100%);
+    }
+    #prompt-card.hot-streak {
+      border-color: rgba(245, 158, 11, 0.72) !important;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 10px 28px -8px rgba(245, 158, 11, 0.42) !important;
+    }
+    .hot-streak-badge {
+      padding: 1px 6px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.22));
+      color: #f59e0b !important;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.38);
+      animation: hotFlamePulse 1.4s ease-in-out infinite;
+    }
+    @keyframes hotFlamePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .ach-medal-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(248, 250, 252, 0.72);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .dark .ach-medal-card {
+      background: rgba(30, 41, 59, 0.48);
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+    .ach-medal-card.unlocked {
+      background: linear-gradient(155deg, rgba(254, 243, 199, 0.85), rgba(253, 230, 138, 0.35));
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 6px 18px -10px rgba(245, 158, 11, 0.45);
+    }
+    .dark .ach-medal-card.unlocked {
+      background: linear-gradient(155deg, rgba(120, 53, 15, 0.34), rgba(69, 26, 3, 0.26));
+      border-color: rgba(251, 191, 36, 0.48);
+    }
+    .ach-medal-disc {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .ach-medal-card.unlocked .ach-medal-disc {
+      background: radial-gradient(circle at 30% 25%, #fde68a 0%, #f59e0b 58%, #b45309 100%);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 2.5px rgba(255, 255, 255, 0.52), 0 6px 14px -4px rgba(217, 119, 6, 0.65);
+    }
+    .ach-medal-card.locked .ach-medal-disc {
+      background: rgba(148, 163, 184, 0.16);
+      border: 1.5px dashed rgba(148, 163, 184, 0.45);
+      color: rgba(148, 163, 184, 0.78);
+    }
+    .dark .ach-medal-card.locked .ach-medal-disc {
+      background: rgba(15, 23, 42, 0.5);
+      border-color: rgba(148, 163, 184, 0.32);
+      color: rgba(148, 163, 184, 0.58);
+    }
   </style>
   <script src="https://telegram.org/js/telegram-web-app.js" async onload="window.__onTgSdkReady && window.__onTgSdkReady()"></script>
 </head>
@@ -496,6 +650,7 @@
 
   <!-- Fullscreen Interactive Leaflet Map -->
   <div id="map" role="application" aria-label="Интерактивная карта Минска"></div>
+  <div id="map-top-vignette" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
   <!-- TOP SLIM FLOATING BAR                                                 -->
@@ -514,7 +669,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.65</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.68</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -661,7 +816,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.65</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.68</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -840,19 +995,19 @@
 
     <!-- Atlas Live Mode Switcher (switch Districts / Microdistricts / Streets / All + Tiers right inside Atlas) -->
     <div id="atlas-mode-bar" class="hidden pointer-events-none self-center flex flex-col items-center gap-1 max-w-[calc(100vw-5.75rem)] sm:max-w-none">
-      <div class="pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar">
+      <div class="pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar scroll-fade-x pr-3 sm:pr-1">
         <button type="button" data-atlas-mode="districts" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Районы</button>
         <button type="button" data-atlas-mode="microdistricts" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition"><span class="sm:hidden">Микрор-ны</span><span class="hidden sm:inline">Микрорайоны</span></button>
         <button type="button" data-atlas-mode="streets" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Улицы</button>
         <button type="button" data-atlas-mode="squares" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Площади</button>
         <button type="button" data-atlas-mode="all" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Все</button>
       </div>
-      <div id="atlas-street-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar">
+      <div id="atlas-street-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar scroll-fade-x pr-3 sm:pr-1">
         <button type="button" data-atlas-tier="1" class="atlas-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">1 ур. · Главные</button>
         <button type="button" data-atlas-tier="2" class="atlas-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">2 ур. · Важные</button>
         <button type="button" data-atlas-tier="3" class="atlas-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">3 ур. · Районные</button>
       </div>
-      <div id="atlas-micro-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar">
+      <div id="atlas-micro-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar scroll-fade-x pr-3 sm:pr-1">
         <button type="button" data-atlas-micro-tier="1" class="atlas-micro-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">1 ур. · Главные</button>
         <button type="button" data-atlas-micro-tier="2" class="atlas-micro-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">2 ур. · Важные</button>
         <button type="button" data-atlas-micro-tier="3" class="atlas-micro-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">3 ур. · Районные</button>
@@ -894,14 +1049,14 @@
               <i data-lucide="clock" class="w-3 h-3 text-slate-400"></i>
               <span id="hud-timer-val">00:00</span>
             </div>
-            <div class="flex items-center gap-0.5 text-amber-500" title="Серия верных ответов">
+            <div id="hud-streak-wrap" class="flex items-center gap-0.5 text-amber-500 transition" title="Серия верных ответов">
               <i data-lucide="flame" class="w-3 h-3"></i>
               <span id="hud-streak-val" class="tabular-nums">0</span>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between gap-2">
-          <h2 id="hud-question-text" class="text-sm sm:text-base font-extrabold tracking-tight leading-snug text-left truncate">
+          <h2 id="hud-question-text" class="text-sm sm:text-base font-extrabold tracking-tight leading-snug text-left break-words">
             Найдите объект
           </h2>
           <div class="flex items-center gap-1 shrink-0">
@@ -1217,11 +1372,12 @@
   <!-- ===================================================================== -->
   <!-- COMPACT FLOATING INFO CARD (ATLAS & FEEDBACK AFTER MISS)              -->
   <!-- ===================================================================== -->
-  <div id="info-card" class="hidden fixed bottom-0 left-0 right-0 sm:bottom-4 sm:right-3 sm:left-auto sm:w-88 sm:max-w-[360px] z-[510] glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-2xl p-4 safe-bottom transition">
+  <div id="info-card" class="hidden fixed bottom-0 left-0 right-0 sm:bottom-4 sm:right-3 sm:left-auto sm:w-88 sm:max-w-[360px] z-[510] glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-2xl p-4 pt-5 safe-bottom transition overflow-hidden">
+    <div id="info-card-accent" class="absolute top-0 left-0 right-0 h-1 bg-indigo-500 transition-colors"></div>
     <div class="flex items-start justify-between gap-2 mb-1.5">
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
-          <span id="info-cat-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300"></span>
+          <span id="info-cat-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300"></span>
           <span id="info-status-badge" class="hidden px-2 py-0.5 rounded-md text-[10px] font-bold"></span>
         </div>
         <h3 id="info-title" class="text-base font-bold leading-snug truncate"></h3>
@@ -1338,16 +1494,16 @@
   <!-- LINKS (CONNECTIONS BLITZ) BOTTOM DOCK -->
   <div id="links-dock" class="hidden fixed bottom-0 left-0 right-0 sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:w-full sm:max-w-lg z-[500]">
     <div class="glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-2xl p-3.5 safe-bottom space-y-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 min-w-0">
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
           <span id="links-type-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 shrink-0">🗺️ Район</span>
-          <span id="links-question-prompt" class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">В каком районе находится?</span>
+          <div class="inline-flex rounded-xl bg-slate-100/90 dark:bg-slate-800/90 p-0.5 text-[10px] font-bold shrink-0">
+            <button type="button" data-links-filter="all" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Все</button>
+            <button type="button" data-links-filter="districts" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Районы</button>
+            <button type="button" data-links-filter="metro" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Метро</button>
+          </div>
         </div>
-        <div class="inline-flex rounded-xl bg-slate-100/90 dark:bg-slate-800/90 p-0.5 text-[10px] font-bold shrink-0">
-          <button type="button" data-links-filter="all" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Все</button>
-          <button type="button" data-links-filter="districts" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Районы</button>
-          <button type="button" data-links-filter="metro" class="links-dock-filter px-2 py-0.5 rounded-lg transition">Метро</button>
-        </div>
+        <div id="links-question-prompt" class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 leading-snug">В каком районе находится?</div>
       </div>
       <div id="links-choices" class="grid grid-cols-2 gap-1.5 sm:gap-2"></div>
       <div id="links-feedback" class="hidden pt-1 flex items-center justify-between gap-2.5 border-t border-slate-200/70 dark:border-slate-700/70">
@@ -1517,7 +1673,7 @@
 
       <div class="mb-4">
         <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Достижения</h3>
-        <div id="stat-achievements" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div id="stat-achievements" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
       <!-- Backup: Export / Import Progress JSON -->
@@ -1704,12 +1860,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.65"></script>
+  <script src="./minsk-data.js?v=0.68"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.65';
+      const APP_VERSION = '0.68';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -3522,6 +3678,25 @@
             ? { color: dark ? '#475569' : '#94a3b8', weight: 3, opacity: 0.3 }
             : { color: dark ? '#475569' : '#94a3b8', weight: 1, fillColor: dark ? '#334155' : '#cbd5e1', fillOpacity: 0.1, opacity: 0.47 };
         }
+        if (status === 'dimmed') {
+          if (isLine) {
+            return {
+              color: getStreetColor(obj.id, dark),
+              weight: obj.tier === 1 ? 4.4 : obj.tier === 2 ? 3.0 : 2.0,
+              opacity: 0.28,
+              lineCap: 'round',
+              lineJoin: 'round'
+            };
+          }
+          const dimCol = (isRegion && state.prefs.multicolorMap) ? regionColor : base;
+          return {
+            color: dimCol,
+            weight: 1.3,
+            fillColor: dimCol,
+            fillOpacity: 0.07,
+            opacity: 0.28
+          };
+        }
         if (state.screen === 'atlas' && state.atlasHeatmap) {
           const srs = getItemSrsInfo(state.progress, obj.id);
           const hmColor = srs.level === 'mastered'
@@ -3821,8 +3996,8 @@
         const isActive = status === 'highlight' || status === 'correct' || status === 'wrong' || status === 'hover';
         const tier = obj.tier || 2;
         const pad = isActive ? 2.2 : (tier === 1 ? 2.0 : tier === 2 ? 1.6 : 1.4);
-        const opacity = status === 'muted'
-          ? 0.2
+        const opacity = (status === 'muted' || status === 'dimmed')
+          ? 0.18
           : isActive
             ? 0.92
             : (tier === 1 ? 0.88 : tier === 2 ? 0.84 : 0.80);
@@ -3841,9 +4016,9 @@
           radius: isActive ? 5.5 : (tier === 1 ? 4.0 : tier === 2 ? 3.1 : 2.5),
           color: darkVec ? '#0f172a' : '#ffffff',
           weight: isActive ? 1.8 : (tier === 1 ? 1.4 : tier === 2 ? 1.2 : 1.1),
-          opacity: status === 'muted' ? 0.25 : 0.9,
+          opacity: (status === 'muted' || status === 'dimmed') ? 0.22 : 0.9,
           fillColor: visualColor,
-          fillOpacity: status === 'muted' ? 0.25 : 1
+          fillOpacity: (status === 'muted' || status === 'dimmed') ? 0.25 : 1
         };
       }
 
@@ -4594,7 +4769,7 @@
       // =======================================================================
       let _menuSheetAnimToken = 0;
       function openMenu(opts = {}) {
-        if (typeof menuDriftPaused !== 'undefined') menuDriftPaused = false;
+        if (typeof restartMenuDrift === 'function') restartMenuDrift(850);
         const preserveDragTransition = Boolean(opts && opts.preserveDragTransition);
         const animateSlideUp = Boolean(opts && opts.animateSlideUp);
         stopTimers();
@@ -5023,11 +5198,10 @@
 
       function selectAtlasObject(id) {
         playTone('click');
-        if (state.atlasSelectedId && layerRegistry.has(state.atlasSelectedId)) {
-          setObjectStatus(state.atlasSelectedId, 'default');
-        }
         state.atlasSelectedId = id;
-        setObjectStatus(id, 'highlight');
+        layerRegistry.forEach((entry, entryId) => {
+          setObjectStatus(entryId, entryId === id ? 'highlight' : 'dimmed');
+        });
         showInfoCard(id, { isAtlas: true });
         flyToObject(id, 180);
         renderAtlasList();
@@ -5039,7 +5213,16 @@
         const obj = DATA.objects.find((o) => o.id === id);
         if (!obj) return;
 
-        document.getElementById('info-cat-badge').textContent = (obj.category === 'streets' || obj.category === 'microdistricts') && obj.tier ? `${getCategoryName(obj.category)} • ${obj.tier} ур.` : getCategoryName(obj.category);
+        const catEmojiMap = { districts: '🗺️', microdistricts: '🏘️', streets: '🛣️', squares: '🏛️' };
+        const objAccentColor = (obj.geometry.type === 'LineString' || obj.geometry.type === 'MultiLineString')
+          ? getStreetColor(obj.id, state.prefs.theme === 'dark')
+          : ((obj.category === 'districts' || obj.category === 'microdistricts') && state.prefs.multicolorMap
+              ? (state.sessionColorMap.get(obj.id) || getCategoryBaseColor(obj.category))
+              : getCategoryBaseColor(obj.category));
+        const infoAccentEl = document.getElementById('info-card-accent');
+        if (infoAccentEl) infoAccentEl.style.background = objAccentColor;
+        const catText = (obj.category === 'streets' || obj.category === 'microdistricts') && obj.tier ? `${getCategoryName(obj.category)} • ${obj.tier} ур.` : getCategoryName(obj.category);
+        document.getElementById('info-cat-badge').textContent = `${catEmojiMap[obj.category] || '📍'} ${catText}`;
         document.getElementById('info-title').textContent = obj.name;
         document.getElementById('info-district').textContent = obj.district;
         document.getElementById('info-metro').textContent = obj.metro;
@@ -5147,6 +5330,7 @@
         state.sessionBestStreak = 0;
         state.sessionXp = 0;
         state.sessionStartRankTitle = getRankInfo(getPlayerXp()).cur.title;
+        state.sessionStartStamps = countEarnedPassportStamps(state.progress);
         state.correctCount = 0;
         state.firstTryCorrectCount = 0;
         state.answeredCount = 0;
@@ -5323,7 +5507,12 @@
         }
         prevHudLives = state.lives;
         const streakEl = document.getElementById('hud-streak-val');
+        const streakWrap = document.getElementById('hud-streak-wrap');
+        const promptCard = document.getElementById('prompt-card');
         streakEl.textContent = String(state.streak);
+        const isHot = state.streak >= 5;
+        if (streakWrap) streakWrap.classList.toggle('hot-streak-badge', isHot);
+        if (promptCard) promptCard.classList.toggle('hot-streak', isHot);
         if (state.streak > prevHudStreak && state.streak > 0) {
           streakEl.classList.remove('animate-streak-bump');
           void streakEl.offsetWidth;
@@ -6280,10 +6469,15 @@
         const rkEl = document.getElementById('sum-rank-label');
         if (xpEl) animateNumber(xpEl, 0, state.sessionXp, 550, (v) => `+${v} XP`);
         if (rkEl) rkEl.textContent = `${rankInfo.cur.emoji} ${rankInfo.cur.title}`;
+        const newStampsCount = Math.max(0, countEarnedPassportStamps(state.progress) - (state.sessionStartStamps || 0));
         const rankUpEl = document.getElementById('sum-rank-up-banner');
         if (rankUpEl) {
-          if (state.sessionStartRankTitle && rankInfo.cur.title !== state.sessionStartRankTitle) {
-            rankUpEl.textContent = `🎉 Новое звание: ${rankInfo.cur.emoji} ${rankInfo.cur.title}!`;
+          const gotNewRank = state.sessionStartRankTitle && rankInfo.cur.title !== state.sessionStartRankTitle;
+          if (gotNewRank || newStampsCount > 0) {
+            const parts = [];
+            if (gotNewRank) parts.push(`🎉 Новое звание: ${rankInfo.cur.emoji} ${rankInfo.cur.title}!`);
+            if (newStampsCount > 0) parts.push(`🛂 Новая печать в Паспорте районов (+${newStampsCount})!`);
+            rankUpEl.textContent = parts.join(' • ');
             rankUpEl.classList.remove('hidden');
             launchConfettiBurst();
           } else {
@@ -6317,8 +6511,8 @@
           requestAnimationFrame(() => { setTimeout(() => { accBar.style.width = `${acc}%`; }, 60); });
         }
         if (!outOfLives && acc >= 70) triggerHaptic('win');
-        document.getElementById('sum-score').textContent = `${cleanCorrect}/${total}`;
-        document.getElementById('sum-streak').textContent = String(state.sessionBestStreak);
+        animateNumber(document.getElementById('sum-score'), 0, cleanCorrect, 550, (v) => `${v}/${total}`);
+        animateNumber(document.getElementById('sum-streak'), 0, state.sessionBestStreak, 500, (v) => String(v));
 
         const timeRow = document.getElementById('sum-time-row');
         if (state.useTimer) {
@@ -6466,6 +6660,41 @@
       // =======================================================================
       // STATS MODAL
       // =======================================================================
+      function countEarnedPassportStamps(p) {
+        let count = 0;
+        ALL_MINSK_DISTRICTS.forEach((distName) => {
+          const distObjs = DATA.objects.filter((o) =>
+            o.name === distName || extractAllDistricts(o.district).includes(distName)
+          );
+          const mast = distObjs.filter((o) => isMastered(p, o.id)).length;
+          if (distObjs.length && Math.round((mast / distObjs.length) * 100) >= 80) count += 1;
+        });
+        return count;
+      }
+
+      function getAchievementProgress(id, p) {
+        if (id === 'first_steps') return { cur: Math.min(1, p.completedSessions || 0), max: 1 };
+        if (id === 'center_expert') {
+          const req = ['dist_central', 'str_nezavisimosti', 'str_pobediteley', 'str_nemiga'];
+          return { cur: req.filter((x) => isMastered(p, x)).length, max: req.length };
+        }
+        if (id === 'flawless' || id === 'flawless_round') return { cur: Math.min(1, p.perfectSessions || 0), max: 1 };
+        if (id === 'mkad_conqueror') {
+          const dists = DATA.objects.filter((o) => o.category === 'districts');
+          const cur = (isMastered(p, 'str_mkad') ? 1 : 0) + dists.filter((o) => isMastered(p, o.id)).length;
+          return { cur, max: dists.length + 1 };
+        }
+        if (id === 'streak_10') return { cur: Math.min(10, p.bestStreak || 0), max: 10 };
+        if (id === 'minsk_master') {
+          const target = Math.ceil(DATA.objects.length * 0.8);
+          const cur = DATA.objects.filter((o) => isMastered(p, o.id)).length;
+          return { cur: Math.min(target, cur), max: target };
+        }
+        if (id === 'night_owl') return { cur: Math.min(1, p.nightSessions || 0), max: 1 };
+        if (id === 'daily_goal_done') return { cur: Math.min(10, (p.dailyGoalCompletions || 0) >= 1 ? 10 : (p.todayCount || 0)), max: 10 };
+        return { cur: 0, max: 1 };
+      }
+
       function openStatsModal() {
         const p = state.progress;
         const overallPct = getOverallMasteryPct();
@@ -6553,7 +6782,7 @@
           catWrap.innerHTML += `
             <div class="p-2.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
               <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1">
-                <span class="truncate">${cat.name}</span>
+                <span class="truncate">${({ districts: 'Районы Минска', microdistricts: 'Микрорайоны', streets: 'Улицы и проспекты', squares: 'Площади и узлы' })[cat.id] || cat.name}</span>
                 <div class="flex items-center gap-2 shrink-0">
                   <span class="text-slate-500 dark:text-slate-400 tabular-nums">${mastered} / ${objs.length} (${pct}%)</span>
                   <button type="button" data-train-cat="${cat.id}" data-train-tier=""
@@ -6586,21 +6815,25 @@
         achWrap.innerHTML = '';
         ACHIEVEMENTS.forEach((ach) => {
           const unlocked = p.unlockedAchievements.includes(ach.id);
+          const prog = getAchievementProgress(ach.id, p);
+          const pct = prog.max > 0 ? Math.min(100, Math.round((prog.cur / prog.max) * 100)) : (unlocked ? 100 : 0);
           achWrap.innerHTML += `
-            <div class="p-2.5 rounded-2xl border flex items-start gap-2.5 ${
-              unlocked
-                ? 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-300/80 dark:border-amber-700/60'
-                : 'bg-slate-100/60 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-700/50 opacity-60'
-            }">
-              <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                unlocked ? 'bg-amber-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-400'
-              }">
-                <i data-lucide="${ach.icon}" class="w-4 h-4"></i>
+            <div class="ach-medal-card ${unlocked ? 'unlocked' : 'locked'}">
+              <div class="ach-medal-disc">
+                <i data-lucide="${ach.icon}" class="w-5 h-5"></i>
               </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold leading-tight">${ach.title}</div>
-                <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${ach.desc}</div>
+              <div class="w-full min-w-0">
+                <div class="text-[11px] font-extrabold leading-tight ${unlocked ? 'text-amber-900 dark:text-amber-100' : 'text-slate-700 dark:text-slate-200'}">${ach.title}</div>
+                <div class="text-[9.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${ach.desc}</div>
               </div>
+              ${unlocked
+                ? `<span class="mt-auto px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-800 dark:text-amber-200">Получено</span>`
+                : `<div class="w-full mt-auto pt-1">
+                    <div class="h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-700/80 overflow-hidden">
+                      <div class="h-full rounded-full bg-indigo-500 transition-all" style="width:${pct}%"></div>
+                    </div>
+                    <div class="text-[9px] font-bold text-slate-400 tabular-nums mt-0.5">${prog.cur} / ${prog.max}</div>
+                  </div>`}
             </div>
           `;
         });
@@ -7366,9 +7599,10 @@
         document.getElementById('info-card').classList.add('hidden');
         syncMenuPeekBar();
         if (state.screen === 'atlas' && state.atlasSelectedId) {
-          setObjectStatus(state.atlasSelectedId, 'default');
           state.atlasSelectedId = null;
+          layerRegistry.forEach((entry, entryId) => setObjectStatus(entryId, 'default'));
           renderAtlasList();
+          scheduleOverlayLabelsUpdate();
         }
       });
       document.getElementById('btn-atlas-prev').addEventListener('click', () => {
@@ -8568,7 +8802,7 @@ ${pageUrl}` : text)
         preloadMinskTiles(13, false);
       }, 2500);
 
-      // v0.65 Accent Theme Selector & Subtle Menu Camera Drift
+      // v0.68 Accent Theme Selector & Subtle Menu Camera Drift
       function applyAccentTheme(accent) {
         const valid = ['indigo', 'emerald', 'sky', 'amber'].includes(accent) ? accent : 'indigo';
         document.documentElement.setAttribute('data-accent', valid);
@@ -8592,35 +8826,58 @@ ${pageUrl}` : text)
       });
       applyAccentTheme(state.progress.accentTheme || 'indigo');
 
-      // Gentle alive background pan when idling on Main Menu (only pauses when user drags the map!)
+      // Continuous 60/120fps GPU-composited orbital glide around central Minsk (zero pauses)
+      const MENU_DRIFT_POINTS = [
+        [53.922, 27.560],
+        [53.917, 27.578],
+        [53.906, 27.586],
+        [53.895, 27.578],
+        [53.890, 27.560],
+        [53.895, 27.542],
+        [53.906, 27.534],
+        [53.917, 27.542]
+      ];
       let menuDriftPaused = false;
-      let menuDriftPhase = 0;
-      let menuDriftAccX = 0;
-      let menuDriftAccY = 0;
-      let menuDriftLastTs = 0;
-      map.on('dragstart', () => { menuDriftPaused = true; });
-      function stepMenuDrift(ts) {
-        if (menuDriftLastTs && !menuDriftPaused && state.screen === 'menu' && !document.hidden) {
-          const menuEl = document.getElementById('menu-screen');
-          if (menuEl && !menuEl.classList.contains('hidden')) {
-            const dt = Math.min(0.05, (ts - menuDriftLastTs) / 1000);
-            menuDriftPhase += dt * 0.26;
-            // Smooth gentle orbital camera glide (~14 px/sec) over Minsk
-            menuDriftAccX += Math.cos(menuDriftPhase) * 14 * dt;
-            menuDriftAccY += Math.sin(menuDriftPhase * 0.75) * 9 * dt;
-            const px = Math.trunc(menuDriftAccX);
-            const py = Math.trunc(menuDriftAccY);
-            if (px !== 0 || py !== 0) {
-              menuDriftAccX -= px;
-              menuDriftAccY -= py;
-              map.panBy([px, py], { animate: false, noMoveStart: true });
-            }
-          }
+      let menuDriftIdx = 0;
+      let menuDriftTimer = null;
+
+      function stopMenuDrift() {
+        if (menuDriftTimer) {
+          clearTimeout(menuDriftTimer);
+          menuDriftTimer = null;
         }
-        menuDriftLastTs = ts;
-        requestAnimationFrame(stepMenuDrift);
       }
-      requestAnimationFrame(stepMenuDrift);
+
+      function runMenuDriftLeg() {
+        stopMenuDrift();
+        if (menuDriftPaused || state.screen !== 'menu' || document.hidden) return;
+        const menuEl = document.getElementById('menu-screen');
+        if (!menuEl || menuEl.classList.contains('hidden')) return;
+        const target = MENU_DRIFT_POINTS[menuDriftIdx % MENU_DRIFT_POINTS.length];
+        menuDriftIdx = (menuDriftIdx + 1) % MENU_DRIFT_POINTS.length;
+        const legSec = 6.5;
+        // easeLinearity: 1 keeps constant linear velocity so camera never decelerates or pauses at waypoints
+        map.panTo(target, { animate: true, duration: legSec, easeLinearity: 1, noMoveStart: true });
+        menuDriftTimer = setTimeout(runMenuDriftLeg, Math.round(legSec * 1000) - 35);
+      }
+
+      function restartMenuDrift(delayMs = 850) {
+        menuDriftPaused = false;
+        stopMenuDrift();
+        menuDriftTimer = setTimeout(runMenuDriftLeg, delayMs);
+      }
+
+      map.on('dragstart', () => {
+        menuDriftPaused = true;
+        stopMenuDrift();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopMenuDrift();
+        } else if (!menuDriftPaused && state.screen === 'menu') {
+          restartMenuDrift(600);
+        }
+      });
 
       lucide.createIcons();
       syncSoundUI();
