@@ -251,6 +251,9 @@
     .overlay-auto-label {
       transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       transform-origin: center center;
+    }
+    .leaflet-tooltip.lbl-enter,
+    .leaflet-tooltip.lbl-exit {
       will-change: opacity, scale;
     }
     @keyframes mapLabelPopIn {
@@ -264,6 +267,151 @@
       opacity: 0 !important;
       scale: 0.88 !important;
       transition: opacity 0.22s ease, scale 0.22s ease !important;
+    }
+    /* v0.65 Visual Polish: Accent Themes, Stamped Passport, Tactile Micro-interactions */
+    :root, [data-accent="indigo"] {
+      --accent-main: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.14);
+      --accent-glow: rgba(79, 70, 229, 0.35);
+    }
+    [data-accent="emerald"] {
+      --accent-main: #059669;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.15);
+      --accent-glow: rgba(5, 150, 105, 0.38);
+    }
+    [data-accent="sky"] {
+      --accent-main: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.15);
+      --accent-glow: rgba(2, 132, 199, 0.38);
+    }
+    [data-accent="amber"] {
+      --accent-main: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.15);
+      --accent-glow: rgba(217, 119, 6, 0.38);
+    }
+    /* Apply accent seamlessly to primary CTAs & active badges */
+    #btn-play, #btn-ob-next, #btn-sum-retry, #btn-ch-accept,
+    .atlas-cat-btn.bg-indigo-600, .menu-tab-btn.bg-indigo-600,
+    .theme-choice-btn.bg-indigo-600, .basemap-choice-btn.bg-indigo-600,
+    .mapcolor-choice-btn.bg-indigo-600 {
+      background: var(--accent-main) !important;
+      box-shadow: 0 4px 14px var(--accent-glow) !important;
+    }
+    /* Tactile button press */
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    /* Subtle shake animation on wrong answer */
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-wrong {
+      animation: shakeWrong 0.38s ease;
+    }
+    /* Collectible Passport Booklet & Embossed Visa-Style Stamps */
+    .passport-booklet {
+      position: relative;
+      border-radius: 1.25rem;
+      padding: 0.75rem;
+      background: linear-gradient(145deg, rgba(248, 250, 252, 0.95), rgba(238, 242, 255, 0.88));
+      border: 1.5px solid rgba(180, 140, 60, 0.42);
+      box-shadow: inset 0 0 0 3px rgba(180, 140, 60, 0.10), 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .dark .passport-booklet {
+      background: linear-gradient(145deg, rgba(22, 28, 45, 0.96), rgba(15, 23, 42, 0.92));
+      border-color: rgba(245, 158, 11, 0.34);
+      box-shadow: inset 0 0 0 3px rgba(245, 158, 11, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .passport-slot {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 0.5rem 0.3rem 0.45rem;
+      border-radius: 0.95rem;
+      border: 1px dashed rgba(148, 163, 184, 0.42);
+      background: rgba(255, 255, 255, 0.55);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dark .passport-slot {
+      border-color: rgba(148, 163, 184, 0.24);
+      background: rgba(30, 41, 59, 0.45);
+    }
+    .passport-slot:hover {
+      border-color: var(--accent-main);
+    }
+    .passport-card-stamped {
+      border-style: solid !important;
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.94), rgba(253, 230, 138, 0.74)) !important;
+      border-color: rgba(217, 119, 6, 0.78) !important;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.22) !important;
+    }
+    .dark .passport-card-stamped {
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.52), rgba(146, 64, 14, 0.32)) !important;
+      border-color: rgba(245, 158, 11, 0.7) !important;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.22) !important;
+    }
+    .passport-stamp-empty {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(148, 163, 184, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0.2rem 0 0.3rem;
+      color: rgba(148, 163, 184, 0.72);
+    }
+    .passport-stamp-seal {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      border: 2px double rgba(180, 83, 9, 0.92);
+      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.75), rgba(217, 119, 6, 0.22));
+      box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.4), 0 2px 8px rgba(217, 119, 6, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0.15rem 0 0.25rem;
+      transform: rotate(-11deg);
+      color: #92400e;
+    }
+    .dark .passport-stamp-seal {
+      border-color: rgba(251, 191, 36, 0.92);
+      background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.38), rgba(180, 83, 9, 0.22));
+      color: #fde68a;
+    }
+    /* Crisp halo & accent glow on selected map labels */
+    .poly-auto-label {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+    }
+    .street-auto-label {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+    }
+    .leaflet-tooltip.lbl-selected {
+      font-size: 12px !important;
+      padding: 3.5px 10px !important;
+      border-color: var(--accent-main) !important;
+      box-shadow: 0 0 0 2px var(--accent-glow), 0 4px 16px rgba(0, 0, 0, 0.42) !important;
+      z-index: 650 !important;
+    }
+    /* Calm top-bar glass look on idle buttons */
+    #top-bar button:not(.bg-indigo-600):not(.bg-amber-500):not(.bg-teal-500):not(.bg-emerald-600) {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
     .thin-scroll::-webkit-scrollbar {
       width: 4px;
@@ -358,7 +506,7 @@
       <div class="pointer-events-auto flex items-center gap-1.5 min-w-0">
         <button id="btn-back-menu" type="button" title="Вернуться в главное меню"
           class="hidden glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-2 text-xs font-bold items-center gap-1.5 hover:bg-white dark:hover:bg-zinc-800 transition active:scale-95 shrink-0 text-slate-800 dark:text-slate-100">
-          <i data-lucide="arrow-left" class="w-4 h-4 text-indigo-500"></i>
+          <i data-lucide="arrow-left" class="w-4 h-4 text-slate-700 dark:text-slate-200"></i>
           <span>Меню</span>
         </button>
 
@@ -366,7 +514,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.58</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.65</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -374,17 +522,17 @@
         <!-- Atlas List Toggle (works on both mobile & desktop so map stays clean) -->
         <button id="btn-atlas-drawer" type="button" title="Список объектов"
           class="hidden glass-panel shadow-glass rounded-2xl p-2 sm:px-3 sm:py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 shrink-0">
-          <i data-lucide="search" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-indigo-500"></i>
+          <i data-lucide="search" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-700 dark:text-slate-200"></i>
           <span class="hidden sm:inline">Список</span>
         </button>
         <button id="btn-atlas-heatmap-top" type="button" title="Карта знаний"
           class="hidden glass-panel shadow-glass rounded-2xl p-2 sm:px-3 sm:py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 shrink-0">
-          <i data-lucide="flame" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-500"></i>
+          <i data-lucide="flame" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-700 dark:text-slate-200"></i>
           <span class="hidden sm:inline">Карта знаний</span>
         </button>
         <button id="btn-atlas-fog" type="button" title="Туман войны (открывает усвоенные районы)"
           class="hidden glass-panel shadow-glass rounded-2xl p-2 sm:px-3 sm:py-2 text-xs font-semibold items-center gap-1.5 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 shrink-0">
-          <i data-lucide="cloud-fog" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-cyan-500"></i>
+          <i data-lucide="cloud-fog" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-700 dark:text-slate-200"></i>
           <span class="hidden sm:inline">Туман</span>
         </button>
       </div>
@@ -399,7 +547,7 @@
         <div class="relative">
           <button id="btn-layers" type="button" title="Слои-ориентиры (Метро, Свислочь, МКАД)"
             class="relative glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95 flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-4 h-4 text-sky-500"></i>
+            <i data-lucide="layers" class="w-4 h-4 text-slate-700 dark:text-slate-200"></i>
             <span class="hidden md:inline text-xs font-semibold">Ориентиры</span>
             <span id="layers-active-badge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-sky-500 text-white text-[10px] font-extrabold leading-4 text-center tabular-nums">0</span>
           </button>
@@ -513,7 +661,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.58</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.65</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -533,6 +681,33 @@
                 <span>🌙</span>
                 <span>Ночная</span>
               </button>
+            </div>
+
+            <!-- Accent Color Selector -->
+            <div class="pt-1 border-t border-slate-200/70 dark:border-white/10 space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Цвет акцента</div>
+              <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-zinc-900/90 border border-slate-200/70 dark:border-white/10">
+                <button type="button" data-accent-choice="indigo" title="Индиго"
+                  class="accent-choice-btn py-1.5 rounded-lg text-[10px] font-bold transition flex flex-col items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-indigo-600 shadow-sm"></span>
+                  <span>Индиго</span>
+                </button>
+                <button type="button" data-accent-choice="emerald" title="Изумруд"
+                  class="accent-choice-btn py-1.5 rounded-lg text-[10px] font-bold transition flex flex-col items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-emerald-600 shadow-sm"></span>
+                  <span>Изумруд</span>
+                </button>
+                <button type="button" data-accent-choice="sky" title="Небо"
+                  class="accent-choice-btn py-1.5 rounded-lg text-[10px] font-bold transition flex flex-col items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-sky-600 shadow-sm"></span>
+                  <span>Небо</span>
+                </button>
+                <button type="button" data-accent-choice="amber" title="Янтарь"
+                  class="accent-choice-btn py-1.5 rounded-lg text-[10px] font-bold transition flex flex-col items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-amber-500 shadow-sm"></span>
+                  <span>Янтарь</span>
+                </button>
+              </div>
             </div>
 
             <!-- Region Color Mode Selector -->
@@ -1220,6 +1395,7 @@
         <span class="opacity-50">•</span>
         <span id="sum-rank-label">🧳 Турист у Вокзала</span>
       </div>
+      <div id="sum-rank-up-banner" class="hidden mt-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-400/20 to-amber-500/20 border border-amber-400/80 dark:border-amber-500/70 text-xs font-extrabold text-amber-800 dark:text-amber-200 shadow-sm"></div>
 
       <div class="grid grid-cols-3 gap-2 my-4">
         <div class="p-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80">
@@ -1234,6 +1410,9 @@
           <div id="sum-streak" class="text-lg font-extrabold text-amber-500">0</div>
           <div class="text-[10px] text-slate-500 dark:text-slate-400">Макс. серия</div>
         </div>
+      </div>
+      <div class="mb-3 h-2 w-full rounded-full bg-slate-200/80 dark:bg-slate-800/90 overflow-hidden">
+        <div id="sum-acc-bar" class="h-full rounded-full transition-all duration-700 ease-out" style="width:0%; background: linear-gradient(90deg, var(--accent-main), #10b981);"></div>
       </div>
 
       <div id="sum-time-row" class="hidden text-xs text-slate-500 dark:text-slate-400 mb-3">
@@ -1312,19 +1491,23 @@
         </div>
       </div>
 
-      <div class="mb-4">
-        <div id="tg-passport-owner" class="hidden mb-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-indigo-50/90 to-sky-50/90 dark:from-indigo-950/50 dark:to-sky-950/40 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center gap-2.5">
-          <div id="tg-passport-avatar" class="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center overflow-hidden shrink-0"></div>
+      <div class="mb-4 passport-booklet">
+        <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-amber-500/25">
           <div class="min-w-0">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-300">Владелец паспорта</div>
+            <div class="text-[9px] font-extrabold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-400">BY • МИНСК • СЕРИЯ MG-09</div>
+            <h3 class="text-xs font-extrabold tracking-tight text-slate-800 dark:text-amber-100">🛂 Паспорт знатока районов</h3>
+          </div>
+          <span id="stat-passport-count" class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-[11px] font-extrabold text-amber-700 dark:text-amber-300 shrink-0 tabular-nums">0 / 9</span>
+        </div>
+        <div id="tg-passport-owner" class="hidden mb-2.5 p-2 rounded-xl bg-white/60 dark:bg-slate-900/50 border border-amber-500/20 flex items-center gap-2">
+          <div id="tg-passport-avatar" class="w-8 h-8 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center overflow-hidden shrink-0"></div>
+          <div class="min-w-0">
+            <div class="text-[9px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Владелец паспорта</div>
             <div id="tg-passport-name" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate"></div>
           </div>
         </div>
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">🛂 Паспорт районов (80%+ для печати)</h3>
-          <span id="stat-passport-count" class="text-[11px] font-extrabold text-amber-600 dark:text-amber-400">0 / 9</span>
-        </div>
-        <div id="stat-district-passport" class="grid grid-cols-3 gap-1.5"></div>
+        <div id="stat-district-passport" class="grid grid-cols-3 gap-2"></div>
+        <div class="mt-2 text-[10px] text-center text-slate-500 dark:text-slate-400">Нажмите на любой район, чтобы тренировать его • печать от 80%</div>
       </div>
 
       <div class="mb-4">
@@ -1521,12 +1704,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.58"></script>
+  <script src="./minsk-data.js?v=0.65"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.58';
+      const APP_VERSION = '0.65';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -2059,35 +2242,51 @@
       map.on('moveend zoomend', () => {
         document.body.classList.remove('map-moving');
         syncZoomScopedOverlays();
+        syncTileUnderlayVisibility();
       });
 
       // Single sharedCanvas on Leaflet default overlayPane guarantees 100% click-through across all layers
 
+      const IS_LOW_END_DEVICE = Boolean(
+        (navigator.deviceMemory && navigator.deviceMemory <= 4)
+        || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+      );
       let tileUnderlay = null;
       let tileLayer = null;
+
+      function syncTileUnderlayVisibility() {
+        if (!tileUnderlay) return;
+        const needUnderlay = map.getZoom() >= 15;
+        if (needUnderlay && !map.hasLayer(tileUnderlay)) {
+          tileUnderlay.addTo(map);
+        } else if (!needUnderlay && map.hasLayer(tileUnderlay)) {
+          map.removeLayer(tileUnderlay);
+        }
+      }
+
       function mountBasemapTileLayer() {
         const key = BASEMAPS[state.prefs.basemap] ? state.prefs.basemap : 'satellite';
         const cfg = BASEMAPS[key];
         const mapIsDark = (state.prefs.theme === 'dark');
         const url = mapIsDark ? cfg.dark : cfg.light;
-        if (tileUnderlay) map.removeLayer(tileUnderlay);
-        if (tileLayer) map.removeLayer(tileLayer);
-        // Cached z=14 underlayer stretched seamlessly under z=15-16 so swipes NEVER show black squares
+        if (tileUnderlay && map.hasLayer(tileUnderlay)) map.removeLayer(tileUnderlay);
+        if (tileLayer && map.hasLayer(tileLayer)) map.removeLayer(tileLayer);
+        // Adaptive buffer: lighter on low-RAM/older phones, larger on fast phones
         const underOpts = {
           minZoom: 10,
           maxNativeZoom: 14,
           maxZoom: cfg.maxZoom || 18,
-          keepBuffer: 16,
-          updateWhenIdle: false,
-          updateWhenZooming: true,
+          keepBuffer: IS_LOW_END_DEVICE ? 6 : 10,
+          updateWhenIdle: IS_LOW_END_DEVICE,
+          updateWhenZooming: !IS_LOW_END_DEVICE,
           zIndex: 1
         };
         const opts = {
           minZoom: 10,
           maxZoom: cfg.maxZoom || 18,
-          keepBuffer: 12,
+          keepBuffer: IS_LOW_END_DEVICE ? 5 : 10,
           updateWhenIdle: false,
-          updateWhenZooming: true,
+          updateWhenZooming: !IS_LOW_END_DEVICE,
           zIndex: 2,
           attribution: cfg.attribution || ''
         };
@@ -2095,8 +2294,9 @@
           underOpts.subdomains = cfg.subdomains;
           opts.subdomains = cfg.subdomains;
         }
-        tileUnderlay = L.tileLayer(url, underOpts).addTo(map);
+        tileUnderlay = L.tileLayer(url, underOpts);
         tileLayer = L.tileLayer(url, opts).addTo(map);
+        syncTileUnderlayVisibility();
       }
 
       function syncBasemapUI() {
@@ -2118,6 +2318,7 @@
         saveProgress();
         mountBasemapTileLayer();
         syncBasemapUI();
+        if (typeof refreshActiveLayerStyles === 'function') refreshActiveLayerStyles();
       }
 
       function applyTheme(theme) {
@@ -2361,7 +2562,7 @@
             return;
           }
         }
-        if (!ref.isPermanentOpen || ref.lastDir !== dir) {
+        if (!ref.isPermanentOpen || ref.lastDir !== dir || ref.lastCls !== className) {
           marker.unbindTooltip();
           marker.bindTooltip(htmlLabel, {
             permanent: true,
@@ -2371,6 +2572,7 @@
           });
           ref.isPermanentOpen = true;
           ref.lastDir = dir;
+          ref.lastCls = className;
           const el = marker.getTooltip() && marker.getTooltip().getElement();
           if (el) {
             setTimeout(() => { el.classList.remove('lbl-enter'); }, 360);
@@ -2695,15 +2897,17 @@
             : null;
           if (eligible && targetPt) {
             glideAnchorTo(p, targetPt, !p.isPermanentOpen);
+            const dotCol = getObjectStyle(p.obj).color || '#6366f1';
+            const polyCls = (isDist ? 'poly-auto-label poly-auto-district' : 'poly-auto-label') + (isSelected ? ' lbl-selected' : '');
             candidates.push({
               kind: 'poly',
               ref: p,
               marker: p.marker,
               latlng: targetPt,
               labelText: p.labelText,
-              htmlLabel: p.labelText,
+              htmlLabel: `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:6.5px;height:6.5px;border-radius:9999px;background:${dotCol};flex-shrink:0;"></span><span>${p.labelText}</span></span>`,
               priority: isSelected ? 112 : (isDist ? 68 : (p.obj.tier === 1 ? 58 : p.obj.tier === 2 ? 48 : 40)),
-              className: isDist ? 'poly-auto-label poly-auto-district' : 'poly-auto-label',
+              className: polyCls,
               dirs: [{ dir: 'center', offset: [0, 0] }]
             });
           } else if (p.isPermanentOpen) {
@@ -2729,7 +2933,7 @@
               labelText: s.labelText,
               htmlLabel: `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:9999px;background:${s.color};flex-shrink:0;"></span><span>${s.labelText}</span></span>`,
               priority: isSelected ? 110 : 56,
-              className: 'street-auto-label',
+              className: isSelected ? 'street-auto-label lbl-selected' : 'street-auto-label',
               dirs: [
                 { dir: 'top', offset: [0, -14] },
                 { dir: 'bottom', offset: [0, 14] }
@@ -3354,23 +3558,35 @@
             : { color: dark ? '#475569' : '#64748b', weight: 1.2, fillColor: dark ? '#0f172a' : '#334155', fillOpacity: 0.56, opacity: 0.55 };
         }
         if (isLine) {
-          return { color: getStreetColor(obj.id, dark), weight: 4, opacity: 0.88, lineCap: 'butt', lineJoin: 'round' };
+          return {
+            color: getStreetColor(obj.id, dark),
+            weight: obj.tier === 1 ? 5.4 : obj.tier === 2 ? 3.6 : 2.4,
+            opacity: obj.tier === 1 ? 0.98 : obj.tier === 2 ? 0.92 : 0.88,
+            lineCap: 'round',
+            lineJoin: 'round'
+          };
         }
+        const polyTierWeight = obj.category === 'districts'
+          ? 2.4
+          : (obj.tier === 1 ? 2.1 : obj.tier === 2 ? 1.7 : 1.35);
+        const polyTierOpacity = obj.category === 'districts'
+          ? 0.94
+          : (obj.tier === 1 ? 0.92 : obj.tier === 2 ? 0.84 : 0.74);
         if (isRegion && state.prefs.multicolorMap) {
           return {
             color: regionColor,
-            weight: obj.category === 'districts' ? 2.1 : 1.85,
+            weight: polyTierWeight,
             fillColor: regionColor,
-            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (dark ? 0.47 : 0.28),
-            opacity: dark ? 0.88 : 0.85
+            fillOpacity: obj.category === 'districts' ? (dark ? 0.28 : 0.24) : (obj.tier === 1 ? 0.30 : obj.tier === 2 ? 0.24 : 0.19),
+            opacity: polyTierOpacity
           };
         }
         return {
           color: base,
-          weight: obj.category === 'districts' ? 2 : 1.75,
+          weight: polyTierWeight,
           fillColor: base,
-          fillOpacity: obj.category === 'districts' ? (dark ? 0.16 : 0.14) : (dark ? 0.22 : 0.2),
-          opacity: dark ? 0.8 : 0.75
+          fillOpacity: obj.category === 'districts' ? (dark ? 0.16 : 0.14) : (obj.tier === 1 ? 0.24 : 0.18),
+          opacity: polyTierOpacity
         };
       }
 
@@ -3482,34 +3698,27 @@
           const dark = state.prefs.theme === 'dark';
 
           if (isLine) {
-            // Crisp contrasting casing under street so overlapping/adjacent streets stay visually distinct
-            casingLayer = L.polyline(latlngs, {
+            const lineStyle = getObjectStyle(obj, defaultStatus);
+            const casingStyle = getStreetCasingStyle(obj, defaultStatus, lineStyle.weight);
+            casingLayer = L.polyline(latlngs, Object.assign({
               renderer: sharedCanvas,
-              color: dark ? '#0f172a' : '#ffffff',
-              weight: 6.5,
-              opacity: defaultStatus === 'muted' ? 0.25 : 0.9,
-              lineCap: 'butt',
+              lineCap: 'round',
               lineJoin: 'round',
               interactive: false
-            }).addTo(activeObjectsGroup);
+            }, casingStyle)).addTo(activeObjectsGroup);
 
-            visualLayer = L.polyline(latlngs, Object.assign({ renderer: sharedCanvas, interactive: false }, getObjectStyle(obj, defaultStatus)));
+            visualLayer = L.polyline(latlngs, Object.assign({ renderer: sharedCanvas, interactive: false }, lineStyle));
             visualLayer.addTo(activeObjectsGroup);
 
-            // Visible boundary nodes showing exactly where each street starts and ends
+            // Proportional boundary nodes showing where each street starts and ends
             if (obj.id !== 'str_mkad') {
               const endpoints = getStreetEndpoints(obj.geometry);
-              const sColor = getStreetColor(obj.id, dark);
+              const capStyle = getStreetEndMarkerStyle(obj, defaultStatus, lineStyle.color);
               endpoints.forEach((pt) => {
-                const cap = L.circleMarker(pt, {
+                const cap = L.circleMarker(pt, Object.assign({
                   renderer: sharedCanvas,
-                  radius: 4.5,
-                  color: dark ? '#0f172a' : '#ffffff',
-                  weight: 2,
-                  fillColor: sColor,
-                  fillOpacity: defaultStatus === 'muted' ? 0.3 : 1,
                   interactive: false
-                }).addTo(activeObjectsGroup);
+                }, capStyle)).addTo(activeObjectsGroup);
                 endMarkers.push(cap);
               });
             }
@@ -3544,7 +3753,16 @@
               lastDir: null
             });
           } else {
-            visualLayer = L.polygon(latlngs, Object.assign({ renderer: sharedCanvas, interactive }, getObjectStyle(obj, defaultStatus)));
+            const polyStyle = getObjectStyle(obj, defaultStatus);
+            casingLayer = L.polygon(latlngs, {
+              renderer: sharedCanvas,
+              color: '#020617',
+              weight: (polyStyle.weight || 2) + 2.4,
+              opacity: 0.44,
+              fill: false,
+              interactive: false
+            }).addTo(activeObjectsGroup);
+            visualLayer = L.polygon(latlngs, Object.assign({ renderer: sharedCanvas, interactive }, polyStyle));
             visualLayer.addTo(activeObjectsGroup);
             const centerPt = getPolygonCenterLatLng(obj.geometry);
             const pAnchor = L.circleMarker(centerPt, {
@@ -3594,25 +3812,60 @@
         scheduleOverlayLabelsUpdate();
       }
 
+      function isDarkVectorMap() {
+        return state.prefs.theme === 'dark' && state.prefs.basemap !== 'satellite';
+      }
+
+      function getStreetCasingStyle(obj, status, visualWeight) {
+        const darkVec = isDarkVectorMap();
+        const isActive = status === 'highlight' || status === 'correct' || status === 'wrong' || status === 'hover';
+        const tier = obj.tier || 2;
+        const pad = isActive ? 2.2 : (tier === 1 ? 2.0 : tier === 2 ? 1.6 : 1.4);
+        const opacity = status === 'muted'
+          ? 0.2
+          : isActive
+            ? 0.92
+            : (tier === 1 ? 0.88 : tier === 2 ? 0.84 : 0.80);
+        return {
+          color: darkVec ? '#0f172a' : '#ffffff',
+          weight: (visualWeight || 3.6) + pad,
+          opacity
+        };
+      }
+
+      function getStreetEndMarkerStyle(obj, status, visualColor) {
+        const darkVec = isDarkVectorMap();
+        const isActive = status === 'highlight' || status === 'correct' || status === 'wrong';
+        const tier = obj.tier || 2;
+        return {
+          radius: isActive ? 5.5 : (tier === 1 ? 4.0 : tier === 2 ? 3.1 : 2.5),
+          color: darkVec ? '#0f172a' : '#ffffff',
+          weight: isActive ? 1.8 : (tier === 1 ? 1.4 : tier === 2 ? 1.2 : 1.1),
+          opacity: status === 'muted' ? 0.25 : 0.9,
+          fillColor: visualColor,
+          fillOpacity: status === 'muted' ? 0.25 : 1
+        };
+      }
+
       function syncStreetDecorations(entry) {
-        const dark = state.prefs.theme === 'dark';
+        const isLine = entry.obj.geometry.type === 'LineString' || entry.obj.geometry.type === 'MultiLineString';
         const st = getObjectStyle(entry.obj, entry.status);
         if (entry.casingLayer) {
-          entry.casingLayer.setStyle({
-            color: dark ? '#0f172a' : '#ffffff',
-            weight: (st.weight || 4.5) + 3,
-            opacity: entry.status === 'muted' ? 0.2 : 0.92
-          });
-        }
-        if (entry.endMarkers && entry.endMarkers.length) {
-          const isActive = entry.status === 'highlight' || entry.status === 'correct' || entry.status === 'wrong';
-          entry.endMarkers.forEach((cap) => {
-            cap.setStyle({
-              color: dark ? '#0f172a' : '#ffffff',
-              fillColor: st.color,
-              fillOpacity: entry.status === 'muted' ? 0.25 : 1,
-              radius: isActive ? 6 : 4.5
+          if (isLine) {
+            entry.casingLayer.setStyle(getStreetCasingStyle(entry.obj, entry.status, st.weight));
+          } else {
+            entry.casingLayer.setStyle({
+              color: '#020617',
+              weight: (st.weight || 2) + 2.4,
+              opacity: entry.status === 'muted' ? 0.16 : 0.44
             });
+          }
+        }
+        if (isLine && entry.endMarkers && entry.endMarkers.length) {
+          const isActive = entry.status === 'highlight' || entry.status === 'correct' || entry.status === 'wrong';
+          const capStyle = getStreetEndMarkerStyle(entry.obj, entry.status, st.color);
+          entry.endMarkers.forEach((cap) => {
+            cap.setStyle(capStyle);
             if (isActive) cap.bringToFront();
           });
         }
@@ -4341,6 +4594,7 @@
       // =======================================================================
       let _menuSheetAnimToken = 0;
       function openMenu(opts = {}) {
+        if (typeof menuDriftPaused !== 'undefined') menuDriftPaused = false;
         const preserveDragTransition = Boolean(opts && opts.preserveDragTransition);
         const animateSlideUp = Boolean(opts && opts.animateSlideUp);
         stopTimers();
@@ -4892,6 +5146,7 @@
         state.streak = 0;
         state.sessionBestStreak = 0;
         state.sessionXp = 0;
+        state.sessionStartRankTitle = getRankInfo(getPlayerXp()).cur.title;
         state.correctCount = 0;
         state.firstTryCorrectCount = 0;
         state.answeredCount = 0;
@@ -5342,6 +5597,7 @@
 
       function renderLinksDock(current) {
         linksVisualGroup.clearLayers();
+            const ld = document.getElementById('links-dock'); if (ld) { ld.classList.remove('shake-wrong'); void ld.offsetWidth; ld.classList.add('shake-wrong'); }
         const fbWrap = document.getElementById('links-feedback');
         if (fbWrap) fbWrap.classList.add('hidden');
         syncLinksDockFilterUI();
@@ -5916,6 +6172,8 @@
         } else {
           playTone('wrong');
           triggerHaptic('bad');
+          const gd = document.getElementById('guess-dock');
+          if (gd) { gd.classList.remove('shake-wrong'); void gd.offsetWidth; gd.classList.add('shake-wrong'); }
           spawnMapRipple(current.id, '#ef4444');
           setObjectStatus(current.id, 'wrong');
           fb.className = 'mt-2 p-2.5 rounded-xl text-xs flex items-center justify-between gap-2 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800';
@@ -6022,6 +6280,16 @@
         const rkEl = document.getElementById('sum-rank-label');
         if (xpEl) animateNumber(xpEl, 0, state.sessionXp, 550, (v) => `+${v} XP`);
         if (rkEl) rkEl.textContent = `${rankInfo.cur.emoji} ${rankInfo.cur.title}`;
+        const rankUpEl = document.getElementById('sum-rank-up-banner');
+        if (rankUpEl) {
+          if (state.sessionStartRankTitle && rankInfo.cur.title !== state.sessionStartRankTitle) {
+            rankUpEl.textContent = `🎉 Новое звание: ${rankInfo.cur.emoji} ${rankInfo.cur.title}!`;
+            rankUpEl.classList.remove('hidden');
+            launchConfettiBurst();
+          } else {
+            rankUpEl.classList.add('hidden');
+          }
+        }
 
         document.getElementById('summary-title').textContent = outOfLives
           ? 'Жизни закончились'
@@ -6043,6 +6311,11 @@
         }
 
         animateNumber(document.getElementById('sum-accuracy'), 0, acc, 550, (v) => `${v}%`);
+        const accBar = document.getElementById('sum-acc-bar');
+        if (accBar) {
+          accBar.style.width = '0%';
+          requestAnimationFrame(() => { setTimeout(() => { accBar.style.width = `${acc}%`; }, 60); });
+        }
         if (!outOfLives && acc >= 70) triggerHaptic('win');
         document.getElementById('sum-score').textContent = `${cleanCorrect}/${total}`;
         document.getElementById('sum-streak').textContent = String(state.sessionBestStreak);
@@ -6220,23 +6493,17 @@
             const card = document.createElement('button');
             card.type = 'button';
             card.title = `Тренировать объекты: ${distName}`;
-            card.className = `p-2 rounded-2xl border text-left transition active:scale-95 ${
-              stamped
-                ? 'bg-gradient-to-br from-amber-50 to-yellow-100/80 dark:from-amber-950/60 dark:to-yellow-900/40 border-amber-400/90 dark:border-amber-600/80 shadow-sm'
-                : 'bg-slate-50/90 dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400'
-            }`;
+            const tilt = ((ALL_MINSK_DISTRICTS.indexOf(distName) % 3) - 1) * 7;
+            card.className = `passport-slot active:scale-95 ${stamped ? 'passport-card-stamped' : ''}`;
             card.innerHTML = `
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[11px] font-extrabold truncate ${stamped ? 'text-amber-800 dark:text-amber-200' : 'text-slate-700 dark:text-slate-200'}">${shortName}</span>
-                <span class="text-xs shrink-0">${stamped ? '🏅' : '⬜'}</span>
-              </div>
-              <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-1">
+              <div class="w-full text-[10px] font-extrabold leading-tight tracking-tight break-words ${stamped ? 'text-amber-900 dark:text-amber-100' : 'text-slate-700 dark:text-slate-200'}">${shortName}</div>
+              ${stamped
+                ? `<div class="passport-stamp-seal" style="transform:rotate(${tilt - 6}deg)"><span class="text-sm leading-none">★</span><span class="text-[7px] font-black uppercase tracking-wider leading-none mt-0.5">МИНСК</span></div>`
+                : `<div class="passport-stamp-empty"><span class="text-[11px] font-extrabold tabular-nums">${pct}%</span><span class="text-[7px] uppercase tracking-wider opacity-75">печать</span></div>`}
+              <div class="w-full h-1 rounded-full bg-slate-200/80 dark:bg-slate-700/80 overflow-hidden">
                 <div class="h-full rounded-full ${stamped ? 'bg-amber-500' : 'bg-indigo-500'}" style="width:${pct}%"></div>
               </div>
-              <div class="flex items-center justify-between text-[9.5px] font-bold ${stamped ? 'text-amber-700 dark:text-amber-300' : 'text-slate-400'} tabular-nums">
-                <span>${mast}/${distObjs.length}</span>
-                <span>${pct}%</span>
-              </div>
+              <div class="text-[9px] font-bold mt-0.5 ${stamped ? 'text-amber-800 dark:text-amber-300' : 'text-slate-400'} tabular-nums">${mast} / ${distObjs.length}</div>
             `;
             card.addEventListener('click', () => {
               playTone('click');
@@ -8300,6 +8567,60 @@ ${pageUrl}` : text)
         refreshTileCacheStatusUI();
         preloadMinskTiles(13, false);
       }, 2500);
+
+      // v0.65 Accent Theme Selector & Subtle Menu Camera Drift
+      function applyAccentTheme(accent) {
+        const valid = ['indigo', 'emerald', 'sky', 'amber'].includes(accent) ? accent : 'indigo';
+        document.documentElement.setAttribute('data-accent', valid);
+        state.progress.accentTheme = valid;
+        document.querySelectorAll('.accent-choice-btn').forEach((btn) => {
+          const active = btn.dataset.accentChoice === valid;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('dark:bg-zinc-800', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('ring-1', active);
+          btn.classList.toggle('ring-slate-300', active);
+          btn.classList.toggle('dark:ring-white/20', active);
+        });
+      }
+      document.querySelectorAll('.accent-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          applyAccentTheme(btn.dataset.accentChoice);
+          saveProgress();
+        });
+      });
+      applyAccentTheme(state.progress.accentTheme || 'indigo');
+
+      // Gentle alive background pan when idling on Main Menu (only pauses when user drags the map!)
+      let menuDriftPaused = false;
+      let menuDriftPhase = 0;
+      let menuDriftAccX = 0;
+      let menuDriftAccY = 0;
+      let menuDriftLastTs = 0;
+      map.on('dragstart', () => { menuDriftPaused = true; });
+      function stepMenuDrift(ts) {
+        if (menuDriftLastTs && !menuDriftPaused && state.screen === 'menu' && !document.hidden) {
+          const menuEl = document.getElementById('menu-screen');
+          if (menuEl && !menuEl.classList.contains('hidden')) {
+            const dt = Math.min(0.05, (ts - menuDriftLastTs) / 1000);
+            menuDriftPhase += dt * 0.26;
+            // Smooth gentle orbital camera glide (~14 px/sec) over Minsk
+            menuDriftAccX += Math.cos(menuDriftPhase) * 14 * dt;
+            menuDriftAccY += Math.sin(menuDriftPhase * 0.75) * 9 * dt;
+            const px = Math.trunc(menuDriftAccX);
+            const py = Math.trunc(menuDriftAccY);
+            if (px !== 0 || py !== 0) {
+              menuDriftAccX -= px;
+              menuDriftAccY -= py;
+              map.panBy([px, py], { animate: false, noMoveStart: true });
+            }
+          }
+        }
+        menuDriftLastTs = ts;
+        requestAnimationFrame(stepMenuDrift);
+      }
+      requestAnimationFrame(stepMenuDrift);
 
       lucide.createIcons();
       syncSoundUI();
