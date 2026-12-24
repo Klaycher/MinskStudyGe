@@ -65,7 +65,7 @@
       padding-top: calc(0.625rem + var(--sat));
     }
     .safe-bottom {
-      padding-bottom: calc(0.75rem + var(--sab));
+      padding-bottom: calc(0.78rem + var(--sab));
     }
     .leaflet-control-attribution {
       display: none !important;
@@ -268,7 +268,7 @@
       scale: 0.88 !important;
       transition: opacity 0.22s ease, scale 0.22s ease !important;
     }
-    /* v0.73 Visual Polish: Full-App Accent Themes, Stamped Passport, Tactile Micro-interactions */
+    /* v0.78 Visual Polish: Full-App Accent Themes, Stamped Passport, Tactile Micro-interactions */
     :root, [data-accent="indigo"] {
       --accent-main: #4f46e5;
       --accent-hover: #6366f1;
@@ -393,7 +393,7 @@
     .passport-booklet {
       position: relative;
       border-radius: 1.25rem;
-      padding: 0.75rem;
+      padding: 0.78rem;
       background: linear-gradient(145deg, rgba(248, 250, 252, 0.95), rgba(238, 242, 255, 0.88));
       border: 1.5px solid rgba(180, 140, 60, 0.42);
       box-shadow: inset 0 0 0 3px rgba(180, 140, 60, 0.10), 0 6px 20px rgba(15, 23, 42, 0.08);
@@ -426,7 +426,7 @@
     }
     .passport-card-stamped {
       border-style: solid !important;
-      background: linear-gradient(135deg, rgba(254, 243, 199, 0.94), rgba(253, 230, 138, 0.74)) !important;
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.94), rgba(253, 230, 138, 0.78)) !important;
       border-color: rgba(217, 119, 6, 0.78) !important;
       box-shadow: 0 4px 14px rgba(217, 119, 6, 0.22) !important;
     }
@@ -445,7 +445,7 @@
       align-items: center;
       justify-content: center;
       margin: 0.2rem 0 0.3rem;
-      color: rgba(148, 163, 184, 0.73);
+      color: rgba(148, 163, 184, 0.78);
     }
     .passport-stamp-seal {
       position: relative;
@@ -453,7 +453,7 @@
       height: 46px;
       border-radius: 9999px;
       border: 2px double rgba(180, 83, 9, 0.92);
-      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.75), rgba(217, 119, 6, 0.22));
+      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.78), rgba(217, 119, 6, 0.22));
       box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.4), 0 2px 8px rgba(217, 119, 6, 0.3);
       display: flex;
       flex-direction: column;
@@ -511,7 +511,7 @@
       border-bottom-width: 2px;
     }
     @keyframes floatScoreUp {
-      0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.78); }
       18%  { opacity: 1; transform: translate(-50%, -10px) scale(1.06); }
       75%  { opacity: 1; transform: translate(-50%, -34px) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -50px) scale(0.95); }
@@ -554,7 +554,7 @@
       top: calc(6.5rem + var(--tg-top-offset, 0px));
     }
     body.is-tg-miniapp #btn-menu-peek {
-      padding-bottom: max(0.75rem, var(--tg-bottom-offset, 0px));
+      padding-bottom: max(0.78rem, var(--tg-bottom-offset, 0px));
     }
     body.is-tg-miniapp #menu-card {
       padding-bottom: var(--tg-bottom-offset, 0px);
@@ -562,7 +562,7 @@
     body.is-tg-miniapp #btn-basemap {
       margin-top: 0.25rem;
     }
-    /* v0.73 Visual Polish: Top Map Vignette, Scroll Edge Fade, Hot Streak Glow, Medal Achievements */
+    /* v0.78 Visual Polish: Top Map Vignette, Scroll Edge Fade, Hot Streak Glow, Medal Achievements */
     #map-top-vignette {
       position: fixed;
       top: 0;
@@ -578,7 +578,7 @@
       mask-image: linear-gradient(to right, transparent 0px, #000 10px, #000 calc(100% - 16px), transparent 100%);
     }
     #prompt-card.hot-streak {
-      border-color: rgba(245, 158, 11, 0.73) !important;
+      border-color: rgba(245, 158, 11, 0.78) !important;
       box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 10px 28px -8px rgba(245, 158, 11, 0.42) !important;
     }
     .hot-streak-badge {
@@ -602,7 +602,7 @@
       padding: 12px 10px;
       border-radius: 18px;
       border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(248, 250, 252, 0.73);
+      background: rgba(248, 250, 252, 0.78);
       transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
     .dark .ach-medal-card {
@@ -669,7 +669,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.73</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.78</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -805,6 +805,13 @@
           </div>
         </div>
 
+        <!-- AI Guide Mini-Chat Button -->
+        <button id="btn-ai-guide-top" type="button" title="Спросить ИИ-гида по Минску"
+          class="glass-panel shadow-glass rounded-2xl p-2 sm:px-2.5 sm:py-2 hover:bg-white dark:hover:bg-zinc-800 transition active:scale-95 flex items-center gap-1.5 border border-indigo-400/40">
+          <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i>
+          <span class="hidden sm:inline text-xs font-bold text-indigo-600 dark:text-indigo-300">Гид</span>
+        </button>
+
         <!-- Unified Settings Popover (Theme 3-way, Sound, PWA, Update, Onboarding) -->
         <div class="relative">
           <button id="btn-settings" type="button" title="Настройки, тема и помощь"
@@ -816,7 +823,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.73</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.78</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -947,11 +954,18 @@
                 <span id="tile-cache-size-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 tabular-nums shrink-0">0 МБ</span>
               </button>
 
+              <label class="flex items-center justify-between gap-2 px-2.5 py-2 mb-1.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-400/40 cursor-pointer">
+                <span class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-100">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                  <span>Виртуальный ИИ-тренер</span>
+                </span>
+                <input id="toggle-ai-enabled" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded cursor-pointer shrink-0" />
+              </label>
               <details id="ai-settings-details" class="rounded-xl bg-slate-100/70 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10 overflow-hidden">
                 <summary class="cursor-pointer list-none flex items-center justify-between gap-2 px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-white/10 transition font-semibold">
                   <span class="flex items-center gap-2">
                     <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i>
-                    <span>ИИ-тренер (Gemini)</span>
+                    <span>Подключение ИИ</span>
                   </span>
                   <span id="ai-status-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-slate-300">ВЫКЛ</span>
                 </summary>
@@ -1027,7 +1041,15 @@
         <button type="button" data-atlas-mode="microdistricts" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition"><span class="sm:hidden">Микрор-ны</span><span class="hidden sm:inline">Микрорайоны</span></button>
         <button type="button" data-atlas-mode="streets" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Улицы</button>
         <button type="button" data-atlas-mode="squares" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Площади</button>
+        <button id="btn-atlas-ai-tour" type="button" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/40 hover:bg-indigo-600/25">✨ Экскурсия</button>
         <button type="button" data-atlas-mode="all" class="atlas-mode-btn px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition">Все</button>
+      </div>
+      <div id="atlas-tour-picker" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-1.5 max-w-[94vw] sm:max-w-xl">
+        <div class="flex items-center justify-between gap-2 px-1.5 pb-1">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">✨ Выберите район для ИИ-экскурсии</span>
+          <button id="btn-close-tour-picker" type="button" class="text-[10px] font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white px-1">✕</button>
+        </div>
+        <div id="atlas-tour-districts" class="flex flex-wrap gap-1"></div>
       </div>
       <div id="atlas-street-tiers-bar" class="hidden pointer-events-auto glass-panel shadow-glass rounded-2xl p-0.5 sm:p-1 inline-flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar scroll-fade-x pr-3 sm:pr-1">
         <button type="button" data-atlas-tier="1" class="atlas-tier-btn px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-[11px] font-bold whitespace-nowrap transition">1 ур. · Главные</button>
@@ -1430,6 +1452,11 @@
         <span id="info-srs-accuracy" class="font-semibold"></span>
         <span id="info-srs-next" class="text-[10px] text-slate-500 dark:text-slate-400"></span>
       </div>
+      <div id="info-miss-diff-wrap" class="hidden pt-1.5 mt-1.5 border-t border-rose-300/60 dark:border-rose-700/50">
+        <div class="p-2 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-300/50 dark:border-rose-700/50 text-[11px] leading-snug text-rose-800 dark:text-rose-200">
+          <span class="font-extrabold">✨ Как отличить:</span> <span id="info-miss-diff-text">Анализирую пару…</span>
+        </div>
+      </div>
       <p id="info-fact" class="pt-1.5 mt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-xs leading-relaxed text-slate-700 dark:text-slate-200"></p>
       <div id="info-mnemonic-wrap" class="pt-2 mt-1.5 border-t border-slate-200/70 dark:border-slate-700/70">
         <div class="flex items-center justify-between gap-2">
@@ -1585,6 +1612,75 @@
   <div id="toast" class="hidden fixed top-28 sm:top-24 left-1/2 -translate-x-1/2 z-[900] px-4 py-2 rounded-2xl shadow-glass-lg text-xs sm:text-sm font-bold pointer-events-none transition max-w-[90vw] text-center"></div>
 
   <!-- ===================================================================== -->
+  <!-- ATLAS AI TOUR FLOATING DOCK                                           -->
+  <!-- ===================================================================== -->
+  <div id="atlas-tour-dock" class="hidden fixed bottom-0 left-0 right-0 sm:bottom-4 sm:left-1/2 sm:-translate-x-1/2 sm:w-[440px] sm:max-w-[92vw] z-[520] glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-2xl p-4 safe-bottom border border-indigo-400/40">
+    <div class="flex items-start justify-between gap-2 mb-1.5">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5 mb-0.5">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 text-white">✨ ИИ-экскурсия</span>
+          <span id="tour-step-badge" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300">1 / 5</span>
+        </div>
+        <h3 id="tour-stop-title" class="text-sm sm:text-base font-extrabold leading-snug truncate text-slate-900 dark:text-white">Загрузка маршрута…</h3>
+      </div>
+      <button id="btn-tour-close" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition shrink-0">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <p id="tour-stop-text" class="text-xs leading-relaxed text-slate-700 dark:text-slate-200 mb-3 min-h-[36px]"></p>
+    <div class="flex items-center justify-between gap-2">
+      <button id="btn-tour-prev" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">← Назад</button>
+      <button id="btn-tour-quiz" type="button" class="hidden flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition">🎯 Закрепить в викторине</button>
+      <button id="btn-tour-next" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white transition">Дальше →</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- AI GUIDE MINI-CHAT MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="ai-guide-modal" class="hidden fixed inset-0 z-[660] flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/45 dark:bg-slate-950/70 backdrop-blur-sm">
+    <div class="glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md h-[82dvh] sm:h-[600px] max-h-[88dvh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <h2 class="text-sm font-extrabold leading-tight truncate">Гид по Минску</h2>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Объясню город и соберу тренировку</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btn-ai-guide-clear" type="button" title="Очистить чат" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-ai-guide-close" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ai-guide-presets" class="px-3 py-2 border-b border-slate-200/50 dark:border-white/10 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" data-guide-q="Что мне лучше повторить сегодня?" class="guide-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30 hover:opacity-90 transition">Что повторить сегодня?</button>
+        <button type="button" data-guide-q="Собери тренировку по северу Минска" class="guide-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30 hover:opacity-90 transition">Тренировка по северу</button>
+        <button type="button" data-guide-q="Как легко запомнить главные проспекты Минска?" class="guide-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30 hover:opacity-90 transition">Проспекты Минска</button>
+        <button type="button" data-guide-q="Собери раунд из моих самых сложных мест" class="guide-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30 hover:opacity-90 transition">Раунд по сложным</button>
+      </div>
+
+      <div id="ai-guide-messages" class="flex-1 overflow-y-auto thin-scroll p-3 space-y-2.5 text-xs"></div>
+
+      <form id="ai-guide-form" class="p-3 border-t border-slate-200/70 dark:border-white/10 flex items-center gap-2 shrink-0 safe-bottom">
+        <input id="ai-guide-input" type="text" placeholder="Спросите про Минск или попросите раунд…" autocomplete="off"
+          class="flex-1 px-3 py-2 rounded-xl bg-white/90 dark:bg-zinc-900/90 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button id="btn-ai-guide-send" type="submit"
+          class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shrink-0">
+          Отправить
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- SESSION SUMMARY MODAL                                                 -->
   <!-- ===================================================================== -->
   <div id="summary-modal" class="hidden fixed inset-0 z-[650] flex items-center justify-center p-4 bg-slate-900/40 dark:bg-slate-950/70 backdrop-blur-sm">
@@ -1622,6 +1718,13 @@
       </div>
 
       <div id="sum-challenge-vs" class="hidden mb-3 p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/55 border border-indigo-300/80 dark:border-indigo-700/70 text-center"></div>
+
+      <div id="summary-ai-wrap" class="hidden mb-3 p-3 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/45 border border-indigo-400/40 text-left">
+        <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300 mb-1">
+          <span>✨ Комментарий тренера</span>
+        </div>
+        <div id="summary-ai-text" class="text-xs leading-relaxed text-slate-700 dark:text-slate-200"></div>
+      </div>
 
       <div id="sum-new-achievements" class="hidden mb-4 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-left">
         <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">Новые достижения!</div>
@@ -1978,12 +2081,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.73"></script>
+  <script src="./minsk-data.js?v=0.78"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.73';
+      const APP_VERSION = '0.78';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -2431,7 +2534,8 @@
           showExits: savedPrefs.showExits !== undefined ? savedPrefs.showExits : false,
           guessInputMode: savedPrefs.guessInputMode || 'mc',
           multicolorMap: true,
-          haptics: true
+          haptics: true,
+          aiEnabled: savedPrefs.aiEnabled !== undefined ? Boolean(savedPrefs.aiEnabled) : true
         },
         selectedCategories: ['districts'],
 
@@ -3436,7 +3540,7 @@
             renderer: sharedCanvas,
             color: line.color,
             weight: 3,
-            opacity: 0.73,
+            opacity: 0.78,
             interactive: false
           }).addTo(overlayGroups.metro);
 
@@ -3510,7 +3614,7 @@
             renderer: sharedCanvas,
             color: '#475569',
             weight: 2.2,
-            opacity: 0.73,
+            opacity: 0.78,
             dashArray: '6 4',
             interactive: false
           }).addTo(overlayGroups.railways);
@@ -3864,7 +3968,7 @@
           : (obj.tier === 1 ? 2.1 : obj.tier === 2 ? 1.7 : 1.35);
         const polyTierOpacity = obj.category === 'districts'
           ? 0.94
-          : (obj.tier === 1 ? 0.92 : obj.tier === 2 ? 0.84 : 0.74);
+          : (obj.tier === 1 ? 0.92 : obj.tier === 2 ? 0.84 : 0.78);
         if (isRegion && state.prefs.multicolorMap) {
           return {
             color: regionColor,
@@ -4431,7 +4535,7 @@
 
             document.getElementById('info-card').classList.add('hidden');
             document.getElementById('gps-info-card').classList.remove('hidden');
-            map.flyTo([lat, lng], distToCenter < 25000 ? 14 : 11.5, { duration: 0.75 });
+            map.flyTo([lat, lng], distToCenter < 25000 ? 14 : 11.5, { duration: 0.78 });
             lucide.createIcons();
           },
           (err) => {
@@ -4935,6 +5039,7 @@
         document.getElementById('btn-home').classList.remove('hidden', 'sm:flex');
         document.getElementById('btn-home').classList.add('flex');
         document.getElementById('atlas-mode-bar').classList.add('hidden');
+        if (typeof closeAtlasTour === 'function') closeAtlasTour();
         document.getElementById('review-map-bar').classList.add('hidden');
         document.getElementById('atlas-panel').classList.add('hidden');
         syncMenuPeekBar();
@@ -5327,7 +5432,7 @@
         scheduleOverlayLabelsUpdate();
       }
 
-      function showInfoCard(id, { isAtlas = false, isAfterMiss = false } = {}) {
+      function showInfoCard(id, { isAtlas = false, isAfterMiss = false, missedClickedId = null } = {}) {
         hideOverlayInfoCard();
         const obj = DATA.objects.find((o) => o.id === id);
         if (!obj) return;
@@ -5379,6 +5484,7 @@
 
         state.currentInfoObjectId = id;
         if (typeof syncInfoCardMnemonic === 'function') syncInfoCardMnemonic(id);
+        if (typeof triggerMissSpatialDiff === 'function') triggerMissSpatialDiff(id, isAfterMiss ? missedClickedId : null);
         document.getElementById('info-atlas-nav').classList.toggle('hidden', !isAtlas);
         document.getElementById('btn-next-after-miss').classList.toggle('hidden', !isAfterMiss);
         document.getElementById('btn-close-info').classList.toggle('hidden', isAfterMiss);
@@ -5498,6 +5604,7 @@
         document.getElementById('btn-home').classList.add('hidden', 'sm:flex');
         document.getElementById('btn-home').classList.remove('flex');
         document.getElementById('atlas-mode-bar').classList.add('hidden');
+        if (typeof closeAtlasTour === 'function') closeAtlasTour();
         document.getElementById('review-map-bar').classList.add('hidden');
         document.getElementById('hud-center').classList.remove('hidden');
         document.getElementById('hud-stats').classList.remove('hidden');
@@ -5664,6 +5771,7 @@
         state.attemptsOnCurrent = 0;
         state.locked = false;
         state.questionShownAt = Date.now();
+        state.hintStep = 0;
 
         document.getElementById('hud-progress').textContent = `${state.currentIndex + 1} / ${state.queue.length}`;
         const pBar = document.getElementById('hud-progress-bar');
@@ -6393,7 +6501,7 @@
           spawnMapRipple(current.id, '#10b981');
           spawnFloatingBadge(current.id, `✓ ${current.name}`, 'good');
           showToast(`Вы нажали: ${clickedObj ? clickedObj.name : 'другой объект'}`, 'error');
-          showInfoCard(current.id, { isAfterMiss: true });
+          showInfoCard(current.id, { isAfterMiss: true, missedClickedId: clickedId });
         }
       }
 
@@ -6704,6 +6812,17 @@
         document.getElementById('summary-modal').classList.remove('hidden');
         lucide.createIcons();
         if (typeof maybeAutoAnalyzeWeakSpots === 'function') setTimeout(maybeAutoAnalyzeWeakSpots, 800);
+        if (typeof generateRoundSummaryCommentary === 'function') {
+          generateRoundSummaryCommentary({
+            mode: state.activePlayMode,
+            total,
+            cleanCorrect,
+            mistakesCount,
+            acc,
+            bestStreak: state.sessionBestStreak,
+            mistakeIds: state.sessionMistakeIds.slice()
+          });
+        }
       }
 
       function enterRoundMapReview() {
@@ -6715,6 +6834,7 @@
         document.getElementById('geoguessr-dock').classList.add('hidden');
         document.getElementById('links-dock').classList.add('hidden');
         document.getElementById('atlas-mode-bar').classList.add('hidden');
+        if (typeof closeAtlasTour === 'function') closeAtlasTour();
         document.getElementById('atlas-panel').classList.add('hidden');
         document.getElementById('info-card').classList.add('hidden');
 
@@ -7784,12 +7904,18 @@
         if (!current) return;
         playTone('click');
         const el = document.getElementById('hud-hint-text');
-        if (state.activePlayMode === 'riddles') {
-          el.textContent = `Подсказка: район — ${current.district}, метро — ${current.metro}`;
+        state.hintStep = (state.hintStep || 0) + 1;
+        el.classList.remove('hidden');
+        if (state.hintStep === 1) {
+          el.textContent = `Подсказка 1/2: район — ${current.district} (нажмите 💡 ещё раз для более точной)`;
+          if (typeof enhanceStep1HintWithAi === 'function') enhanceStep1HintWithAi(current, el);
         } else {
-          el.textContent = `Подсказка: ${current.fact}`;
+          if (state.activePlayMode === 'riddles') {
+            el.textContent = `Подсказка 2/2: район — ${current.district}, метро — ${current.metro}`;
+          } else {
+            el.textContent = `Подсказка 2/2: метро ${current.metro} • ${current.fact}`;
+          }
         }
-        el.classList.toggle('hidden');
       });
       document.getElementById('btn-reveal').addEventListener('click', revealCurrentFindAnswer);
       document.getElementById('btn-next-after-miss').addEventListener('click', () => {
@@ -8963,7 +9089,7 @@ ${pageUrl}` : text)
         preloadMinskTiles(13, false);
       }, 2500);
 
-      // v0.73 Accent Theme Selector & Subtle Menu Camera Drift
+      // v0.78 Accent Theme Selector & Subtle Menu Camera Drift
       function applyAccentTheme(accent) {
         const valid = ['indigo', 'emerald', 'sky', 'amber'].includes(accent) ? accent : 'indigo';
         document.documentElement.setAttribute('data-accent', valid);
@@ -9041,7 +9167,7 @@ ${pageUrl}` : text)
       });
 
       // =======================================================================
-      // AI SUITE (GEMINI) v0.73:
+      // AI SUITE (GEMINI) v0.78:
       // 1) Confusion pairs + response speed & staleness telemetry
       // 2) Session-to-session progress memory
       // 3) AI-curated personal mini-round (ROUND_IDS)
@@ -9238,8 +9364,18 @@ ${pageUrl}` : text)
         renderCachedAiCoach();
       }
 
+      function sanitizeAiDisplayText(rawText) {
+        return String(rawText || '')
+          .replace(/\n?\s*(?:ROUND_IDS|РАУНД)\s*:[^\n]*/ig, '')
+          .replace(/\s*\(\s*`?(?:dist|mic|str|sq)_[a-zA-Z0-9_-]+`?\s*\)/g, '')
+          .replace(/`(?:dist|mic|str|sq)_[a-zA-Z0-9_-]+`/g, '')
+          .replace(/\b(?:dist|mic|str|sq)_[a-zA-Z0-9_-]+\b/g, '')
+          .replace(/[ \t]{2,}/g, ' ')
+          .trim();
+      }
+
       function formatAiCoachHtml(rawText) {
-        const safe = escapeHtml(String(rawText || '').trim());
+        const safe = escapeHtml(sanitizeAiDisplayText(rawText));
         return safe
           .replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-900 dark:text-white">$1</strong>')
           .split(/\n{2,}/)
@@ -9302,7 +9438,7 @@ ${pageUrl}` : text)
         });
 
         const weak = scored
-          .filter((x) => x.wrong > 0 || x.acc < 0.75)
+          .filter((x) => x.wrong > 0 || x.acc < 0.78)
           .sort((a, b) => (b.wrong - a.wrong) || (a.acc - b.acc))
           .slice(0, 10);
 
@@ -9365,7 +9501,16 @@ ${pageUrl}` : text)
             body: JSON.stringify({ prompt })
           });
           const data = await resp.json().catch(() => ({}));
-          if (!resp.ok) throw new Error(data.error || `Ошибка сервера (${resp.status})`);
+          if (!resp.ok) {
+            const rawErr = String(data.error || '');
+            if (/high demand|overloaded|503|temporarily/i.test(rawErr) || resp.status === 503) {
+              throw new Error('Сервер ИИ сейчас временно перегружен — попробуйте через пару секунд.');
+            }
+            if (resp.status === 429) {
+              throw new Error('Слишком много запросов подряд — подождите несколько секунд.');
+            }
+            throw new Error(rawErr || `Ошибка сервера (${resp.status})`);
+          }
           if (!data.text) throw new Error('Сервер вернул пустой ответ');
           return data.text;
         }
@@ -9505,7 +9650,7 @@ ${pageUrl}` : text)
             '1. **Прогресс и главная зона роста** — 1–2 предложения: отметь рост с прошлого раза (если есть) и главный пробел сейчас.',
             '2. **Как перестать путать** — 2–3 короткие запоминалки с ориентирами Минска (метро, Свислочь, проспекты), особенно для пар, которые игрок путает между собой.',
             '3. **План на следующий раунд** — 1 конкретная рекомендация, что запустить прямо сейчас (учитывая и неуверенные/забытые места).',
-            candLines ? `В самом конце с новой строки добавь служебную строку строго в формате: ROUND_IDS: id1, id2, ... (выбери 6–10 лучших ID для персональной тренировки строго из этого списка: ${candLines}).` : ''
+            candLines ? `ВАЖНО: в тексте пунктов пиши ТОЛЬКО обычные русские названия (никогда не вставляй коды вроде mic_... или dist_...). Только в самом конце с новой строки добавь служебную строку: ROUND_IDS: id1, id2, ... (выбери 6–10 ID из списка: ${candLines}).` : ''
           ].filter(Boolean).join('\n');
         }
 
@@ -9784,6 +9929,536 @@ ${pageUrl}` : text)
           showToast(`Персональный ИИ-раунд (${ids.length} об.)`, 'info');
         });
       }
+      // =======================================================================
+      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.78)
+      // =======================================================================
+      const AI_DIFFS_KEY = 'minskge_ai_diffs_v1';
+      let aiDiffsMemCache = null;
+      let aiGuideHistory = [];
+      let aiGuideInFlight = false;
+      let atlasTourStops = [];
+      let atlasTourIndex = 0;
+
+      function isAiEnabled() {
+        return state.prefs.aiEnabled !== false;
+      }
+
+      function applyAiEnabledUI() {
+        const enabled = isAiEnabled();
+        const tgl = document.getElementById('toggle-ai-enabled');
+        if (tgl) tgl.checked = enabled;
+        const det = document.getElementById('ai-settings-details');
+        if (det) det.classList.toggle('hidden', !enabled);
+        const guideTop = document.getElementById('btn-ai-guide-top');
+        if (guideTop) guideTop.classList.toggle('hidden', !enabled);
+        const coachCard = document.getElementById('ai-coach-card');
+        if (coachCard) coachCard.classList.toggle('hidden', !enabled);
+        const mnemWrap = document.getElementById('info-mnemonic-wrap');
+        if (mnemWrap) mnemWrap.classList.toggle('hidden', !enabled);
+        const diffWrap = document.getElementById('info-miss-diff-wrap');
+        if (diffWrap && !enabled) diffWrap.classList.add('hidden');
+        const sumAi = document.getElementById('summary-ai-wrap');
+        if (sumAi && !enabled) sumAi.classList.add('hidden');
+        const tourBtn = document.getElementById('btn-atlas-ai-tour');
+        if (tourBtn) tourBtn.classList.toggle('hidden', !enabled);
+        const riddlesBtn = document.querySelector('.mode-btn[data-mode="riddles"]');
+        if (riddlesBtn) riddlesBtn.classList.toggle('hidden', !enabled);
+        if (!enabled) {
+          if (state.selectedMode === 'riddles') {
+            state.selectedMode = 'find';
+            if (typeof updateMenuUI === 'function') updateMenuUI();
+          }
+          closeAtlasTour();
+          const gm = document.getElementById('ai-guide-modal');
+          if (gm) gm.classList.add('hidden');
+        }
+      }
+
+      // Guard requestGeminiCoachText & maybeAutoAnalyzeWeakSpots when AI is toggled OFF
+      const _origRequestGeminiCoachText = requestGeminiCoachText;
+      requestGeminiCoachText = async function(prompt, maxTokens = 750) {
+        if (!isAiEnabled()) throw new Error('ИИ-тренер выключен в настройках');
+        return _origRequestGeminiCoachText(prompt, maxTokens);
+      };
+      const _origMaybeAutoAnalyze = maybeAutoAnalyzeWeakSpots;
+      maybeAutoAnalyzeWeakSpots = function() {
+        if (!isAiEnabled()) return;
+        return _origMaybeAutoAnalyze();
+      };
+
+      const toggleAiEl = document.getElementById('toggle-ai-enabled');
+      if (toggleAiEl) {
+        toggleAiEl.addEventListener('change', (e) => {
+          playTone('click');
+          state.prefs.aiEnabled = Boolean(e.target.checked);
+          savePrefs();
+          applyAiEnabledUI();
+          showToast(state.prefs.aiEnabled ? 'Виртуальный ИИ-тренер включён' : 'ИИ-тренер выключен', 'info');
+          if (state.prefs.aiEnabled) maybeAutoAnalyzeWeakSpots();
+        });
+      }
+
+      // --- STAGE 1A: Instant Miss Spatial Diff ---
+      function loadAiDiffs() {
+        if (aiDiffsMemCache) return aiDiffsMemCache;
+        try {
+          const raw = localStorage.getItem(AI_DIFFS_KEY);
+          if (raw) aiDiffsMemCache = JSON.parse(raw) || {};
+        } catch (e) {}
+        if (!aiDiffsMemCache) aiDiffsMemCache = {};
+        return aiDiffsMemCache;
+      }
+
+      function saveAiDiff(pairKey, text) {
+        const cache = loadAiDiffs();
+        cache[pairKey] = String(text || '').trim();
+        try { localStorage.setItem(AI_DIFFS_KEY, JSON.stringify(cache)); } catch (e) {}
+      }
+
+      async function triggerMissSpatialDiff(targetId, wrongClickedId) {
+        const wrap = document.getElementById('info-miss-diff-wrap');
+        const txtEl = document.getElementById('info-miss-diff-text');
+        if (!wrap || !txtEl) return;
+        if (!isAiEnabled() || !targetId || !wrongClickedId || targetId === wrongClickedId) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        const targetObj = DATA.objects.find((o) => o.id === targetId);
+        const wrongObj = DATA.objects.find((o) => o.id === wrongClickedId);
+        if (!targetObj || !wrongObj) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        const pairKey = `${targetId}__${wrongClickedId}`;
+        const cached = loadAiDiffs()[pairKey];
+        wrap.classList.remove('hidden');
+        if (cached) {
+          txtEl.textContent = cached;
+          return;
+        }
+        txtEl.textContent = 'Подбираю короткий ориентир…';
+        const prompt = [
+          'Ты дружелюбный гид по Минску. Игрок искал на карте один объект, но по ошибке нажал на другой.',
+          `Нужно было найти: ${targetObj.name} (${getCategoryName(targetObj.category)}, район: ${targetObj.district}, метро: ${targetObj.metro}).`,
+          `Игрок нажал на: ${wrongObj.name} (${getCategoryName(wrongObj.category)}, район: ${wrongObj.district}, метро: ${wrongObj.metro}).`,
+          'Объясни ровно в ОДНОМ коротком предложении (до 22 слов, на русском, без вводных слов), как пространственно отличить эти два места на карте Минска (стороны света, Свислочь, проспекты или метро).'
+        ].join('\n');
+        try {
+          const text = await requestGeminiCoachText(prompt, 120);
+          const clean = String(text || '').replace(/\n+/g, ' ').trim();
+          if (clean) {
+            saveAiDiff(pairKey, clean);
+            if (state.currentInfoObjectId === targetId) txtEl.textContent = clean;
+          }
+        } catch (e) {
+          if (state.currentInfoObjectId === targetId) wrap.classList.add('hidden');
+        }
+      }
+
+      // --- STAGE 1B: Subtle Step-1 AI Hint Enhancement ---
+      async function enhanceStep1HintWithAi(obj, el) {
+        if (!isAiEnabled() || !obj || !el) return;
+        const prompt = `Ты гид по Минску. Дай ОДНУ очень короткую мягкую подсказку (до 15 слов, на русском, БЕЗ названия объекта «${obj.name}» и без слова «Подсказка»), где на карте Минска искать это место (сторона города, река, крупный ориентир). Район: ${obj.district}, метро: ${obj.metro}.`;
+        try {
+          const text = await requestGeminiCoachText(prompt, 90);
+          const clean = String(text || '').replace(/\n+/g, ' ').trim();
+          const cur = state.queue[state.currentIndex];
+          if (clean && cur && cur.id === obj.id && state.hintStep === 1 && !el.classList.contains('hidden')) {
+            el.textContent = `✨ Подсказка 1/2: ${clean}`;
+          }
+        } catch (e) {}
+      }
+
+      // --- STAGE 1C: Live Round Summary Commentary ---
+      async function generateRoundSummaryCommentary(info) {
+        const wrap = document.getElementById('summary-ai-wrap');
+        const txtEl = document.getElementById('summary-ai-text');
+        if (!wrap || !txtEl) return;
+        if (!isAiEnabled() || !info || info.total < 3) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        txtEl.textContent = 'Тренер оценивает раунд…';
+        const missedNames = (info.mistakeIds || [])
+          .slice(0, 4)
+          .map((id) => DATA.objects.find((o) => o.id === id)?.name)
+          .filter(Boolean);
+        const prompt = [
+          'Ты дружелюбный тренер по географии Минска. Прокомментируй только что сыгранный раунд ровно в 1–2 коротких живых предложениях (до 32 слов, на русском, без списков и заголовков).',
+          `Итоги раунда: верно с 1-й попытки ${info.cleanCorrect} из ${info.total} (точность ${info.acc}%), лучшая серия: ${info.bestStreak}.`,
+          missedNames.length ? `Ошибки были на: ${missedNames.join(', ')}.` : 'Раунд пройден идеально без ошибок!'
+        ].join('\n');
+        try {
+          const text = await requestGeminiCoachText(prompt, 140);
+          const clean = String(text || '').trim();
+          if (clean) txtEl.innerHTML = formatAiCoachHtml(clean);
+          else wrap.classList.add('hidden');
+        } catch (e) {
+          wrap.classList.add('hidden');
+        }
+      }
+
+      // --- STAGE 2: AI Guide Mini-Chat with Round Launcher ---
+      function renderAiGuideMessages() {
+        const box = document.getElementById('ai-guide-messages');
+        if (!box) return;
+        if (!aiGuideHistory.length) {
+          box.innerHTML = `
+            <div class="p-3 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-400/30 text-slate-700 dark:text-slate-200 leading-relaxed">
+              Привет! Я твой гид по Минску. Спроси, как запомнить любой район или улицу, или напиши <b>«Собери тренировку по…»</b> — и я подготовлю персональный раунд на карте.
+            </div>`;
+          return;
+        }
+        box.innerHTML = '';
+        aiGuideHistory.forEach((msg) => {
+          const row = document.createElement('div');
+          row.className = msg.role === 'user' ? 'flex justify-end' : 'flex justify-start';
+          const bubble = document.createElement('div');
+          bubble.className = msg.role === 'user'
+            ? 'max-w-[85%] px-3 py-2 rounded-2xl rounded-br-md bg-indigo-600 text-white leading-relaxed'
+            : 'max-w-[90%] px-3 py-2 rounded-2xl rounded-bl-md bg-white/90 dark:bg-zinc-900/90 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 leading-relaxed space-y-2';
+          bubble.innerHTML = msg.role === 'user' ? escapeHtml(msg.text) : formatAiCoachHtml(msg.text);
+          if (msg.role === 'ai' && Array.isArray(msg.roundIds) && msg.roundIds.length) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mt-1.5 w-full py-1.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5';
+            btn.textContent = `🎯 Запустить этот раунд (${msg.roundIds.length})`;
+            btn.addEventListener('click', () => {
+              playTone('click');
+              document.getElementById('ai-guide-modal').classList.add('hidden');
+              startGameSession('find', false, msg.roundIds.slice(), null, 'Раунд от ИИ-гида');
+              showToast(`Запущен раунд от гида (${msg.roundIds.length} об.)`, 'info');
+            });
+            bubble.appendChild(btn);
+          }
+          row.appendChild(bubble);
+          box.appendChild(row);
+        });
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function findObjectsForGuideQuery(queryText) {
+        const q = String(queryText || '').toLowerCase();
+        const words = q.split(/[^а-яёa-z0-9]+/i).filter((w) => w.length >= 3);
+        const scored = DATA.objects.map((o) => {
+          const hay = `${o.name} ${o.district} ${o.metro} ${o.fact} ${getCategoryName(o.category)}`.toLowerCase();
+          let score = 0;
+          words.forEach((w) => {
+            const stem = w.length >= 5 ? w.slice(0, -2) : w;
+            if (hay.includes(stem)) score += 2;
+            if (o.name.toLowerCase().includes(stem)) score += 3;
+          });
+          return { obj: o, score };
+        }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+        return scored.slice(0, 14).map((x) => x.obj);
+      }
+
+      function matchRussianNamesToIds(namesLine) {
+        const parts = String(namesLine || '').split(/[,;•\n]+/).map((s) => s.trim().toLowerCase()).filter((s) => s.length >= 3);
+        const ids = [];
+        parts.forEach((p) => {
+          const cleanP = p.replace(/^[\d\.\-\)\s«"]+|[»"\.]+$/g, '').trim();
+          if (!cleanP) return;
+          const exact = DATA.objects.find((o) => o.name.toLowerCase() === cleanP);
+          const partial = exact || DATA.objects.find((o) => o.name.toLowerCase().includes(cleanP) || cleanP.includes(o.name.toLowerCase()));
+          if (partial && !ids.includes(partial.id)) ids.push(partial.id);
+        });
+        return ids.slice(0, 10);
+      }
+
+      async function sendAiGuideMessage(userText) {
+        const cleanQ = String(userText || '').trim();
+        if (!cleanQ || aiGuideInFlight) return;
+        if (!isAiEnabled()) {
+          showToast('Включите ИИ-тренера в настройках', 'info');
+          return;
+        }
+        aiGuideHistory.push({ role: 'user', text: cleanQ });
+        aiGuideHistory.push({ role: 'ai', text: '✨ Думаю…', pending: true });
+        renderAiGuideMessages();
+
+        aiGuideInFlight = true;
+        const sendBtn = document.getElementById('btn-ai-guide-send');
+        if (sendBtn) sendBtn.disabled = true;
+
+        const summary = collectWeakSpotsSummary();
+        const weakNames = summary.weak.slice(0, 6).map((w) => w.obj.name).join(', ') || 'пока нет';
+        const lastAiMsg = [...aiGuideHistory].reverse().find((m) => m.role === 'ai' && !m.pending);
+        const contextText = lastAiMsg ? `${cleanQ} ${lastAiMsg.text}` : cleanQ;
+        const matchedDirect = findObjectsForGuideQuery(cleanQ);
+        const matchedObjs = matchedDirect.length >= 3 ? matchedDirect : findObjectsForGuideQuery(contextText);
+        const matchedStr = matchedObjs.length
+          ? matchedObjs.map((o) => `${o.name} (${o.district}, метро: ${o.metro})`).join('; ')
+          : '';
+        const wantsRound = /(?:тренир|тренер|раунд|запуск|запуст|поехал|погнал|начин|начн|старт|давай|сыгра|поигра|играт|квиз|викторин|тест|провер|повтор|попрактик|слаб|собери|подбери|погоняй|маршрут|изучим|поучим|учить|готов|вперёд|вперед)/i.test(cleanQ)
+          || /^(?:го|ок|да|ага|угу|жми|пошли)[!.\s]*$/i.test(cleanQ);
+        const nowTime = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+        const prevTurns = aiGuideHistory
+          .filter((m) => !m.pending)
+          .slice(-5, -1)
+          .map((m) => `${m.role === 'user' ? 'Игрок' : 'Гид'}: ${String(m.text || '').slice(0, 180)}`)
+          .join('\n');
+
+        const prompt = [
+          'Ты дружелюбный гид по Минску в приложении MinskGe. Отвечай СТРОГО на сообщение игрока ниже, прямо по делу, живо и коротко (до 95 слов, на русском языке).',
+          'ПРАВИЛА: Не начинай с «Привет! Добро пожаловать» и не перечисляй статистику, если не спрашивали. НИКОГДА не пиши технические коды (вроде mic_..., dist_..., str_...). Не притворяйся, что уже отметил точку на карте сам — вместо этого используй строку РАУНД ниже, чтобы под твоим ответом появилась реальная кнопка запуска.',
+          `Текущее время в Минске: ${nowTime}.`,
+          prevTurns ? `Предыдущие сообщения:\n${prevTurns}` : '',
+          `СООБЩЕНИЕ ИГРОКА: ${cleanQ}`,
+          matchedStr ? `Подходящие места из базы игры: ${matchedStr}.` : '',
+          `Если игрок просит или соглашается запустить тренировку, игру, тест, маршрут или повторение (например «запускай», «поехали», «давай», «собери», «потренируй») — ОБЯЗАТЕЛЬНО добавь в самом конце с новой строки: РАУНД: Название 1, Название 2, ... (5–8 обычных русских названий мест Минска из базы игры). Слабые места игрока: ${weakNames}.`
+        ].filter(Boolean).join('\n');
+
+        try {
+          const raw = await requestGeminiCoachText(prompt, 480);
+          let replyText = String(raw || '').trim();
+          let roundIds = [];
+          const m = replyText.match(/(?:РАУНД|ROUND_IDS)\s*:\s*([^\n]+)/i);
+          if (m) {
+            roundIds = matchRussianNamesToIds(m[1]);
+            replyText = replyText.replace(/\n?\s*(?:РАУНД|ROUND_IDS)\s*:[^\n]*/ig, '').trim();
+          }
+          if (wantsRound && roundIds.length < 3) {
+            const fallbackPool = matchedObjs.length >= 3
+              ? matchedObjs.slice(0, 8).map((o) => o.id)
+              : summary.candidates.slice(0, 8).map((o) => o.id);
+            if (fallbackPool.length >= 3) roundIds = fallbackPool;
+          }
+          replyText = sanitizeAiDisplayText(replyText);
+          aiGuideHistory.pop();
+          aiGuideHistory.push({ role: 'ai', text: replyText || 'Готово!', roundIds });
+        } catch (err) {
+          aiGuideHistory.pop();
+          aiGuideHistory.push({ role: 'ai', text: `Не удалось получить ответ: ${err.message || 'ошибка связи'}` });
+        } finally {
+          aiGuideInFlight = false;
+          if (sendBtn) sendBtn.disabled = false;
+          renderAiGuideMessages();
+        }
+      }
+
+      const btnGuideTop = document.getElementById('btn-ai-guide-top');
+      if (btnGuideTop) {
+        btnGuideTop.addEventListener('click', () => {
+          playTone('click');
+          renderAiGuideMessages();
+          document.getElementById('ai-guide-modal').classList.remove('hidden');
+        });
+      }
+      const btnGuideClose = document.getElementById('btn-ai-guide-close');
+      if (btnGuideClose) {
+        btnGuideClose.addEventListener('click', () => {
+          playTone('click');
+          document.getElementById('ai-guide-modal').classList.add('hidden');
+        });
+      }
+      const btnGuideClear = document.getElementById('btn-ai-guide-clear');
+      if (btnGuideClear) {
+        btnGuideClear.addEventListener('click', () => {
+          playTone('click');
+          aiGuideHistory = [];
+          renderAiGuideMessages();
+        });
+      }
+      const guideForm = document.getElementById('ai-guide-form');
+      if (guideForm) {
+        guideForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('ai-guide-input');
+          if (!inp) return;
+          const val = inp.value.trim();
+          if (!val) return;
+          inp.value = '';
+          sendAiGuideMessage(val);
+        });
+      }
+      document.querySelectorAll('.guide-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          sendAiGuideMessage(btn.dataset.guideQ || btn.textContent);
+        });
+      });
+
+      // --- STAGE 3: Atlas AI Walking Tour ---
+      function closeAtlasTour() {
+        const dock = document.getElementById('atlas-tour-dock');
+        const picker = document.getElementById('atlas-tour-picker');
+        if (dock) dock.classList.add('hidden');
+        if (picker) picker.classList.add('hidden');
+        atlasTourStops = [];
+        atlasTourIndex = 0;
+      }
+
+      function renderAtlasTourStop() {
+        if (!atlasTourStops.length) return;
+        const stop = atlasTourStops[atlasTourIndex];
+        if (!stop || !stop.obj) return;
+        document.getElementById('info-card').classList.add('hidden');
+        const dock = document.getElementById('atlas-tour-dock');
+        if (dock) dock.classList.remove('hidden');
+        const tourCatEmoji = { districts: '🗺️', microdistricts: '🏘️', streets: '🛣️', squares: '🏛️' };
+        document.getElementById('tour-step-badge').textContent = `${atlasTourIndex + 1} / ${atlasTourStops.length} • ${tourCatEmoji[stop.obj.category] || '📍'} ${getCategoryName(stop.obj.category)}`;
+        document.getElementById('tour-stop-title').textContent = stop.obj.name;
+        document.getElementById('tour-stop-text').textContent = stop.story;
+
+        const prevBtn = document.getElementById('btn-tour-prev');
+        const nextBtn = document.getElementById('btn-tour-next');
+        const quizBtn = document.getElementById('btn-tour-quiz');
+        const isLast = atlasTourIndex >= atlasTourStops.length - 1;
+        if (prevBtn) prevBtn.disabled = atlasTourIndex === 0;
+        if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+        if (quizBtn) quizBtn.classList.toggle('hidden', !isLast);
+
+        // Highlight stop on map & fly smoothly
+        layerRegistry.forEach((entry, id) => {
+          setObjectStatus(id, id === stop.obj.id ? 'correct' : 'dimmed');
+        });
+        flyToObject(stop.obj.id, 180);
+      }
+
+      async function startAtlasDistrictTour(distName) {
+        const picker = document.getElementById('atlas-tour-picker');
+        if (picker) picker.classList.add('hidden');
+        const objs = DATA.objects.filter((o) => o.name === distName || extractAllDistricts(o.district).includes(distName));
+        if (!objs.length) return;
+        // Pick a balanced tour across ALL categories in the district (up to 7 stops):
+        // 1 district overview + up to 2 microdistricts + up to 2 streets + up to 2 squares
+        const picked = [];
+        const addFrom = (cat, maxN) => {
+          const pool = shuffle(objs.filter((o) => o.category === cat && !picked.includes(o)));
+          pool.slice(0, maxN).forEach((o) => picked.push(o));
+        };
+        addFrom('districts', 1);
+        addFrom('squares', 2);
+        addFrom('streets', 2);
+        addFrom('microdistricts', 2);
+        // Fill remaining slots up to 7 round-robin across streets, microdistricts, squares
+        const fillOrder = ['streets', 'microdistricts', 'squares'];
+        let guard = 0;
+        while (picked.length < Math.min(7, objs.length) && guard < 12) {
+          guard += 1;
+          let added = false;
+          for (const cat of fillOrder) {
+            if (picked.length >= 7) break;
+            const cand = objs.find((o) => o.category === cat && !picked.includes(o));
+            if (cand) {
+              picked.push(cand);
+              added = true;
+            }
+          }
+          if (!added) break;
+        }
+
+        // Make sure all tour objects are rendered on the Atlas map
+        renderObjectsOnMap(picked, { interactive: true, defaultStatus: 'dimmed' });
+        const dock = document.getElementById('atlas-tour-dock');
+        if (dock) dock.classList.remove('hidden');
+        document.getElementById('info-card').classList.add('hidden');
+        document.getElementById('tour-step-badge').textContent = '…';
+        document.getElementById('tour-stop-title').textContent = `Экскурсия: ${distName}`;
+        document.getElementById('tour-stop-text').textContent = '✨ ИИ-гид составляет связный маршрут прогулки…';
+        document.getElementById('btn-tour-next').classList.add('hidden');
+        document.getElementById('btn-tour-quiz').classList.add('hidden');
+
+        const listStr = picked.map((o, i) => `${i + 1}. [${o.id}] ${o.name} (${getCategoryName(o.category)}, метро: ${o.metro}, факт: ${o.fact})`).join('\n');
+        const prompt = [
+          `Ты увлекательный экскурсовод по Минску. Проведи короткую связную виртуальную прогулку по району «${distName}» ровно по этим ${picked.length} точкам по порядку.`,
+          'Для каждой точки напиши 1–2 живых предложения (до 28 слов) на русском, связывая их в единый маршрут прогулки.',
+          'Формат ответа строго по строкам: ID | текст рассказа (без лишних вступлений).',
+          listStr
+        ].join('\n');
+
+        const storyMap = {};
+        try {
+          const raw = await requestGeminiCoachText(prompt, 700);
+          String(raw || '').split('\n').forEach((line) => {
+            const m = line.match(/^\s*(?:\d+[\.\)]\s*)?\[?([a-zA-Z0-9_-]+)\]?\s*[|:\-—]\s*(.+)$/);
+            if (m && m[2].trim().length > 10) storyMap[m[1].trim()] = m[2].trim();
+          });
+        } catch (e) {}
+
+        atlasTourStops = picked.map((o) => ({
+          obj: o,
+          story: storyMap[o.id] || `${o.fact} Ближайшее метро: ${o.metro}.`
+        }));
+        atlasTourIndex = 0;
+        renderAtlasTourStop();
+      }
+
+      const btnAtlasTour = document.getElementById('btn-atlas-ai-tour');
+      if (btnAtlasTour) {
+        btnAtlasTour.addEventListener('click', () => {
+          playTone('click');
+          const picker = document.getElementById('atlas-tour-picker');
+          const listEl = document.getElementById('atlas-tour-districts');
+          if (!picker || !listEl) return;
+          if (!listEl.childElementCount) {
+            ALL_MINSK_DISTRICTS.forEach((d) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/90 dark:bg-zinc-900/90 border border-slate-200 dark:border-white/10 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition';
+              b.textContent = d.replace(' район', '');
+              b.addEventListener('click', () => {
+                playTone('click');
+                startAtlasDistrictTour(d);
+              });
+              listEl.appendChild(b);
+            });
+          }
+          picker.classList.toggle('hidden');
+        });
+      }
+      const btnCloseTourPicker = document.getElementById('btn-close-tour-picker');
+      if (btnCloseTourPicker) {
+        btnCloseTourPicker.addEventListener('click', () => {
+          document.getElementById('atlas-tour-picker')?.classList.add('hidden');
+        });
+      }
+      const btnTourClose = document.getElementById('btn-tour-close');
+      if (btnTourClose) {
+        btnTourClose.addEventListener('click', () => {
+          playTone('click');
+          closeAtlasTour();
+          if (state.screen === 'atlas' && typeof applyAtlasCategoryFilter === 'function') {
+            applyAtlasCategoryFilter(state.atlasFilterCat || 'all');
+          }
+        });
+      }
+      const btnTourPrev = document.getElementById('btn-tour-prev');
+      if (btnTourPrev) {
+        btnTourPrev.addEventListener('click', () => {
+          if (atlasTourIndex > 0) {
+            playTone('click');
+            atlasTourIndex -= 1;
+            renderAtlasTourStop();
+          }
+        });
+      }
+      const btnTourNext = document.getElementById('btn-tour-next');
+      if (btnTourNext) {
+        btnTourNext.addEventListener('click', () => {
+          if (atlasTourIndex < atlasTourStops.length - 1) {
+            playTone('click');
+            atlasTourIndex += 1;
+            renderAtlasTourStop();
+          }
+        });
+      }
+      const btnTourQuiz = document.getElementById('btn-tour-quiz');
+      if (btnTourQuiz) {
+        btnTourQuiz.addEventListener('click', () => {
+          playTone('click');
+          const ids = atlasTourStops.map((s) => s.obj.id);
+          closeAtlasTour();
+          if (ids.length) {
+            startGameSession('find', false, ids, null, 'Закрепление экскурсии');
+          }
+        });
+      }
+
+      applyAiEnabledUI();
       syncAiConfigUI();
       setTimeout(() => { maybeAutoAnalyzeWeakSpots(); }, 3000);
 
