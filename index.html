@@ -268,7 +268,7 @@
       scale: 0.88 !important;
       transition: opacity 0.22s ease, scale 0.22s ease !important;
     }
-    /* v0.68 Visual Polish: Full-App Accent Themes, Stamped Passport, Tactile Micro-interactions */
+    /* v0.73 Visual Polish: Full-App Accent Themes, Stamped Passport, Tactile Micro-interactions */
     :root, [data-accent="indigo"] {
       --accent-main: #4f46e5;
       --accent-hover: #6366f1;
@@ -445,7 +445,7 @@
       align-items: center;
       justify-content: center;
       margin: 0.2rem 0 0.3rem;
-      color: rgba(148, 163, 184, 0.72);
+      color: rgba(148, 163, 184, 0.73);
     }
     .passport-stamp-seal {
       position: relative;
@@ -562,7 +562,7 @@
     body.is-tg-miniapp #btn-basemap {
       margin-top: 0.25rem;
     }
-    /* v0.68 Visual Polish: Top Map Vignette, Scroll Edge Fade, Hot Streak Glow, Medal Achievements */
+    /* v0.73 Visual Polish: Top Map Vignette, Scroll Edge Fade, Hot Streak Glow, Medal Achievements */
     #map-top-vignette {
       position: fixed;
       top: 0;
@@ -578,7 +578,7 @@
       mask-image: linear-gradient(to right, transparent 0px, #000 10px, #000 calc(100% - 16px), transparent 100%);
     }
     #prompt-card.hot-streak {
-      border-color: rgba(245, 158, 11, 0.72) !important;
+      border-color: rgba(245, 158, 11, 0.73) !important;
       box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 10px 28px -8px rgba(245, 158, 11, 0.42) !important;
     }
     .hot-streak-badge {
@@ -602,7 +602,7 @@
       padding: 12px 10px;
       border-radius: 18px;
       border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(248, 250, 252, 0.72);
+      background: rgba(248, 250, 252, 0.73);
       transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
     .dark .ach-medal-card {
@@ -669,7 +669,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.68</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.73</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -816,7 +816,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.68</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.73</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -946,6 +946,33 @@
                 </span>
                 <span id="tile-cache-size-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 tabular-nums shrink-0">0 МБ</span>
               </button>
+
+              <details id="ai-settings-details" class="rounded-xl bg-slate-100/70 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10 overflow-hidden">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-2 px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-white/10 transition font-semibold">
+                  <span class="flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i>
+                    <span>ИИ-тренер (Gemini)</span>
+                  </span>
+                  <span id="ai-status-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-slate-300">ВЫКЛ</span>
+                </summary>
+                <div class="px-2.5 pb-2.5 pt-1 space-y-2 border-t border-slate-200/60 dark:border-white/10">
+                  <div>
+                    <label for="input-ai-proxy-url" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">Адрес Cloudflare (для всех)</label>
+                    <input id="input-ai-proxy-url" type="url" placeholder="https://....workers.dev"
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <label for="input-ai-api-key" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">Или личный ключ Gemini</label>
+                    <input id="input-ai-api-key" type="password" autocomplete="off" placeholder="AIza..."
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <div class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Хранится только на этом устройстве.</div>
+                  </div>
+                  <button id="btn-save-ai-config" type="button"
+                    class="w-full py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">
+                    Сохранить
+                  </button>
+                </div>
+              </details>
 
               <button id="btn-check-update" type="button"
                 class="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-100/80 dark:hover:bg-white/10 transition font-semibold">
@@ -1225,6 +1252,9 @@
                 <span>Ошибки</span>
                 <span id="mistakes-count-badge" class="px-1 rounded-full text-[9px] font-extrabold bg-rose-500 text-white leading-tight">0</span>
               </button>
+              <button type="button" data-mode="riddles" class="mode-btn col-span-3 py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                <span>✨ ИИ-загадки — угадай место по описанию</span>
+              </button>
             </div>
           </div>
 
@@ -1401,6 +1431,22 @@
         <span id="info-srs-next" class="text-[10px] text-slate-500 dark:text-slate-400"></span>
       </div>
       <p id="info-fact" class="pt-1.5 mt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-xs leading-relaxed text-slate-700 dark:text-slate-200"></p>
+      <div id="info-mnemonic-wrap" class="pt-2 mt-1.5 border-t border-slate-200/70 dark:border-slate-700/70">
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-info-mnemonic" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-400/40 hover:opacity-90 transition">
+            <span>✨ Как запомнить?</span>
+          </button>
+          <button id="btn-info-mnemonic-refresh" type="button" title="Придумать другую запоминалку"
+            class="hidden px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            ↻ Другая
+          </button>
+        </div>
+        <div id="info-mnemonic-loading" class="hidden mt-1.5 text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 animate-pulse">
+          ✨ Подбираю запоминалку по Минску…
+        </div>
+        <div id="info-mnemonic-box" class="hidden mt-1.5 p-2 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-400/30 text-[11px] leading-relaxed text-slate-700 dark:text-slate-200"></div>
+      </div>
     </div>
 
     <div id="info-actions" class="mt-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">
@@ -1536,7 +1582,7 @@
   </div>
 
   <!-- Feedback Toast -->
-  <div id="toast" class="hidden fixed top-28 sm:top-24 left-1/2 -translate-x-1/2 z-[620] px-4 py-2 rounded-2xl shadow-glass-lg text-xs sm:text-sm font-bold pointer-events-none transition max-w-[90vw] text-center"></div>
+  <div id="toast" class="hidden fixed top-28 sm:top-24 left-1/2 -translate-x-1/2 z-[900] px-4 py-2 rounded-2xl shadow-glass-lg text-xs sm:text-sm font-bold pointer-events-none transition max-w-[90vw] text-center"></div>
 
   <!-- ===================================================================== -->
   <!-- SESSION SUMMARY MODAL                                                 -->
@@ -1644,6 +1690,78 @@
         <div class="p-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 text-center">
           <div id="stat-best-streak" class="text-base sm:text-lg font-extrabold text-amber-500">0</div>
           <div class="text-[10px] text-slate-500 dark:text-slate-400">Лучшая серия</div>
+        </div>
+      </div>
+
+      <!-- AI Coach: Auto-Analyzing, Collapsed by Default, Expand on Tap -->
+      <div id="ai-coach-card" class="mb-4 p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-400/50 dark:border-indigo-500/40 transition">
+        <div id="ai-coach-header" role="button" tabindex="0" class="flex items-center justify-between gap-2 cursor-pointer select-none">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 leading-tight truncate">ИИ-тренер по Минску</span>
+                <span id="ai-coach-new-dot" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500 text-white leading-none shrink-0">Новый</span>
+              </div>
+              <div id="ai-coach-subtitle" class="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">Нажмите, чтобы открыть разбор</div>
+            </div>
+          </div>
+          <button id="btn-ai-coach-toggle" type="button"
+            class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/85 dark:bg-slate-800/90 text-indigo-600 dark:text-indigo-300 border border-indigo-400/40 hover:opacity-90 transition shrink-0 flex items-center gap-1">
+            <span id="ai-coach-toggle-label">Открыть</span>
+            <i id="ai-coach-toggle-icon" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
+          </button>
+        </div>
+
+        <div id="ai-coach-body" class="hidden mt-2.5 pt-2.5 border-t border-indigo-400/20 dark:border-indigo-500/20">
+          <div id="ai-coach-setup" class="hidden mb-2.5 p-2.5 rounded-xl bg-white/85 dark:bg-slate-900/75 border border-slate-200/70 dark:border-slate-700/60 space-y-2">
+            <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
+              Адрес посредника <b>Cloudflare</b> или личный ключ <b>Gemini</b>:
+            </div>
+            <input id="input-ai-quick-proxy" type="url" placeholder="Адрес Cloudflare (https://....workers.dev)"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="input-ai-quick-key" type="password" autocomplete="off" placeholder="Или личный ключ Gemini (AIza...)"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <div class="flex gap-1.5">
+              <button id="btn-ai-quick-save" type="button"
+                class="flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+                Сохранить и разобрать
+              </button>
+              <button id="btn-ai-quick-cancel" type="button"
+                class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">
+                Отмена
+              </button>
+            </div>
+          </div>
+
+          <div id="ai-coach-loading" class="hidden py-3 text-center text-xs font-semibold text-indigo-600 dark:text-indigo-300 animate-pulse">
+            ✨ Изучаю ваши ответы и подбираю ориентиры…
+          </div>
+
+          <div id="ai-coach-output" class="hidden mb-2.5 p-2.5 rounded-xl bg-white/85 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/60 text-xs leading-relaxed text-slate-700 dark:text-slate-200 space-y-1.5"></div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-ai-coach-run" type="button"
+              class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span id="btn-ai-coach-label">Обновить разбор</span>
+            </button>
+            <button id="btn-ai-coach-train" type="button"
+              class="hidden py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-indigo-400/50 text-indigo-600 dark:text-indigo-300 text-xs font-bold transition hover:opacity-90">
+              🎯 Тренировать
+            </button>
+            <button id="btn-ai-coach-collapse" type="button"
+              class="py-2 px-3 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition hover:opacity-90">
+              Свернуть
+            </button>
+          </div>
+          <div class="mt-2 flex items-center justify-end">
+            <button id="btn-ai-coach-settings" type="button" class="text-[10px] font-semibold text-slate-400 hover:text-indigo-500 transition">
+              Настроить подключение Gemini
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1860,12 +1978,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.68"></script>
+  <script src="./minsk-data.js?v=0.73"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.68';
+      const APP_VERSION = '0.73';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -3318,7 +3436,7 @@
             renderer: sharedCanvas,
             color: line.color,
             weight: 3,
-            opacity: 0.72,
+            opacity: 0.73,
             interactive: false
           }).addTo(overlayGroups.metro);
 
@@ -3392,7 +3510,7 @@
             renderer: sharedCanvas,
             color: '#475569',
             weight: 2.2,
-            opacity: 0.72,
+            opacity: 0.73,
             dashArray: '6 4',
             interactive: false
           }).addTo(overlayGroups.railways);
@@ -4693,7 +4811,8 @@
         // Mode segmented buttons (compact single-row)
         document.querySelectorAll('.mode-btn').forEach((btn) => {
           const active = btn.dataset.mode === state.selectedMode;
-          btn.className = `mode-btn py-2 px-1 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 ${
+          const spanCls = btn.dataset.mode === 'riddles' ? 'col-span-3 py-1.5 px-2' : 'py-2 px-1';
+          btn.className = `mode-btn ${spanCls} rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 ${
             active
               ? 'bg-indigo-600 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-zinc-800/80'
@@ -5258,6 +5377,8 @@
           }
         }
 
+        state.currentInfoObjectId = id;
+        if (typeof syncInfoCardMnemonic === 'function') syncInfoCardMnemonic(id);
         document.getElementById('info-atlas-nav').classList.toggle('hidden', !isAtlas);
         document.getElementById('btn-next-after-miss').classList.toggle('hidden', !isAfterMiss);
         document.getElementById('btn-close-info').classList.toggle('hidden', isAfterMiss);
@@ -5288,7 +5409,7 @@
         return copy;
       }
 
-      function startGameSession(playMode, isMistakesRun, customIds = null, challengeInfo = null) {
+      function startGameSession(playMode, isMistakesRun, customIds = null, challengeInfo = null, customTitle = null) {
         stopTimers();
         document.getElementById('menu-screen').classList.add('hidden');
         document.getElementById('summary-modal').classList.add('hidden');
@@ -5361,11 +5482,17 @@
           find: 'Найди на карте',
           guess: 'Угадай объект',
           geoguessr: 'ГеоГесср Минска',
-          links: 'Блиц: Связи'
+          links: 'Блиц: Связи',
+          riddles: '✨ ИИ-загадки'
         };
-        document.getElementById('mode-subtitle').textContent = isMistakesRun
-          ? 'Работа над ошибками'
-          : (modeTitles[playMode] || 'Тренировка');
+        document.getElementById('mode-subtitle').textContent = customTitle
+          ? customTitle
+          : (isMistakesRun ? 'Работа над ошибками' : (modeTitles[playMode] || 'Тренировка'));
+        if (playMode === 'riddles' && state.queue.length > 10) {
+          state.queue = state.queue.slice(0, 10);
+        }
+        state.aiRiddlesMap = {};
+        state.aiRiddlesLoading = false;
         document.getElementById('btn-back-menu').classList.remove('hidden');
         document.getElementById('btn-back-menu').classList.add('flex');
         document.getElementById('btn-home').classList.add('hidden', 'sm:flex');
@@ -5399,13 +5526,14 @@
           renderObjectsOnMap(state.queue, { interactive: false, defaultStatus: 'muted' });
           resetCamera();
         } else {
-          const mapPool = (playMode === 'find' && state.studyGeMode)
+          const isMapFind = (playMode === 'find' || playMode === 'riddles');
+          const mapPool = (isMapFind && state.studyGeMode)
             ? [...state.queue]
             : (isMistakesRun
               ? DATA.objects.filter((o) => new Set(pool.map((x) => x.category)).has(o.category))
               : pool);
           renderObjectsOnMap(mapPool, {
-            interactive: playMode === 'find',
+            interactive: isMapFind,
             defaultStatus: playMode === 'guess' ? 'muted' : 'default'
           });
         }
@@ -5426,8 +5554,12 @@
         }
 
         updateOverlayLabels();
-        if (playMode === 'find') resetCamera();
-        loadCurrentQuestion();
+        if (playMode === 'find' || playMode === 'riddles') resetCamera();
+        if (playMode === 'riddles' && typeof prepareAiRiddlesBatch === 'function') {
+          prepareAiRiddlesBatch(state.queue);
+        } else {
+          loadCurrentQuestion();
+        }
       }
 
       function triggerHaptic(kind) {
@@ -5531,6 +5663,7 @@
         const current = state.queue[state.currentIndex];
         state.attemptsOnCurrent = 0;
         state.locked = false;
+        state.questionShownAt = Date.now();
 
         document.getElementById('hud-progress').textContent = `${state.currentIndex + 1} / ${state.queue.length}`;
         const pBar = document.getElementById('hud-progress-bar');
@@ -5548,9 +5681,18 @@
           setObjectStatus(id, state.activePlayMode === 'guess' ? 'muted' : 'default');
         });
 
-        if (state.activePlayMode === 'find') {
+        if (state.activePlayMode === 'find' || state.activePlayMode === 'riddles') {
           const qEl = document.getElementById('hud-question-text');
-          qEl.textContent = current.name;
+          if (state.activePlayMode === 'riddles') {
+            document.getElementById('hud-category-label').textContent = `✨ ИИ-загадка • ${getCategoryName(current.category)}`;
+            const riddleText = (state.aiRiddlesMap && state.aiRiddlesMap[current.id])
+              || (typeof buildFallbackRiddle === 'function' ? buildFallbackRiddle(current) : `Найдите объект категории «${getCategoryName(current.category)}» (${current.district}).`);
+            qEl.textContent = riddleText;
+            qEl.classList.add('text-xs', 'sm:text-sm', 'leading-snug', 'font-semibold');
+          } else {
+            qEl.textContent = current.name;
+            qEl.classList.remove('text-xs', 'sm:text-sm', 'leading-snug', 'font-semibold');
+          }
           qEl.classList.remove('animate-question-in');
           void qEl.offsetWidth;
           qEl.classList.add('animate-question-in');
@@ -6121,6 +6263,12 @@
         p.totalAnswered += 1;
         state.answeredCount += 1;
         item.lastReviewedAt = now;
+        if (state.questionShownAt && typeof recordAiResponseSpeed === 'function') {
+          const elapsedMs = now - state.questionShownAt;
+          if (elapsedMs >= 300 && elapsedMs <= 45000) {
+            recordAiResponseSpeed(objId, elapsedMs, isCorrect && !hadPriorMiss);
+          }
+        }
 
         if (isCorrect && !hadPriorMiss) {
           item.correct += 1;
@@ -6193,7 +6341,7 @@
           selectReviewObject(clickedId);
           return;
         }
-        if (state.screen !== 'play' || state.activePlayMode !== 'find' || state.locked) return;
+        if (state.screen !== 'play' || (state.activePlayMode !== 'find' && state.activePlayMode !== 'riddles') || state.locked) return;
 
         const current = state.queue[state.currentIndex];
         if (!current) return;
@@ -6236,6 +6384,7 @@
           if (state.useLives) {
             state.lives = Math.max(0, state.lives - 1);
           }
+          if (typeof recordAiConfusion === 'function') recordAiConfusion(current.id, clickedId);
           recordAnswer(current.id, false);
           updateHudStats();
           setObjectStatus(current.id, 'correct');
@@ -6249,7 +6398,7 @@
       }
 
       function revealCurrentFindAnswer() {
-        if (state.screen !== 'play' || state.activePlayMode !== 'find' || state.locked) return;
+        if (state.screen !== 'play' || (state.activePlayMode !== 'find' && state.activePlayMode !== 'riddles') || state.locked) return;
         const current = state.queue[state.currentIndex];
         state.locked = true;
         playTone('wrong');
@@ -6330,6 +6479,9 @@
           if (state.useLives) {
             state.lives = Math.max(0, state.lives - 1);
           }
+        }
+        if (!isCorrect && matchedObj && typeof recordAiConfusion === 'function') {
+          recordAiConfusion(current.id, matchedObj.id);
         }
         const guessEarnedXp = recordAnswer(current.id, Boolean(isCorrect));
 
@@ -6551,6 +6703,7 @@
 
         document.getElementById('summary-modal').classList.remove('hidden');
         lucide.createIcons();
+        if (typeof maybeAutoAnalyzeWeakSpots === 'function') setTimeout(maybeAutoAnalyzeWeakSpots, 800);
       }
 
       function enterRoundMapReview() {
@@ -6725,7 +6878,7 @@
             const tilt = ((ALL_MINSK_DISTRICTS.indexOf(distName) % 3) - 1) * 7;
             card.className = `passport-slot active:scale-95 ${stamped ? 'passport-card-stamped' : ''}`;
             card.innerHTML = `
-              <div class="w-full text-[10px] font-extrabold leading-tight tracking-tight break-words ${stamped ? 'text-amber-900 dark:text-amber-100' : 'text-slate-700 dark:text-slate-200'}">${shortName}</div>
+              <div class="w-full text-[9px] sm:text-[10px] font-extrabold leading-tight tracking-tighter whitespace-nowrap ${stamped ? 'text-amber-900 dark:text-amber-100' : 'text-slate-700 dark:text-slate-200'}">${shortName}</div>
               ${stamped
                 ? `<div class="passport-stamp-seal" style="transform:rotate(${tilt - 6}deg)"><span class="text-sm leading-none">★</span><span class="text-[7px] font-black uppercase tracking-wider leading-none mt-0.5">МИНСК</span></div>`
                 : `<div class="passport-stamp-empty"><span class="text-[11px] font-extrabold tabular-nums">${pct}%</span><span class="text-[7px] uppercase tracking-wider opacity-75">печать</span></div>`}
@@ -6840,6 +6993,10 @@
 
         state.resetConfirmArmed = false;
         document.getElementById('btn-reset-progress').textContent = 'Сбросить прогресс';
+        if (typeof syncAiConfigUI === 'function') syncAiConfigUI();
+        if (typeof setAiCoachExpanded === 'function') setAiCoachExpanded(false);
+        if (typeof renderCachedAiCoach === 'function') renderCachedAiCoach();
+        if (typeof maybeAutoAnalyzeWeakSpots === 'function') maybeAutoAnalyzeWeakSpots();
         document.getElementById('stats-modal').classList.remove('hidden');
         lucide.createIcons();
       }
@@ -7627,14 +7784,18 @@
         if (!current) return;
         playTone('click');
         const el = document.getElementById('hud-hint-text');
-        el.textContent = `Подсказка: ${current.fact}`;
+        if (state.activePlayMode === 'riddles') {
+          el.textContent = `Подсказка: район — ${current.district}, метро — ${current.metro}`;
+        } else {
+          el.textContent = `Подсказка: ${current.fact}`;
+        }
         el.classList.toggle('hidden');
       });
       document.getElementById('btn-reveal').addEventListener('click', revealCurrentFindAnswer);
       document.getElementById('btn-next-after-miss').addEventListener('click', () => {
         playTone('click');
         const cur = state.queue[state.currentIndex];
-        if (state.activePlayMode === 'find' && state.studyGeMode && cur) {
+        if ((state.activePlayMode === 'find' || state.activePlayMode === 'riddles') && state.studyGeMode && cur) {
           removeObjectFromMap(cur.id);
         }
         state.currentIndex += 1;
@@ -8802,7 +8963,7 @@ ${pageUrl}` : text)
         preloadMinskTiles(13, false);
       }, 2500);
 
-      // v0.68 Accent Theme Selector & Subtle Menu Camera Drift
+      // v0.73 Accent Theme Selector & Subtle Menu Camera Drift
       function applyAccentTheme(accent) {
         const valid = ['indigo', 'emerald', 'sky', 'amber'].includes(accent) ? accent : 'indigo';
         document.documentElement.setAttribute('data-accent', valid);
@@ -8878,6 +9039,753 @@ ${pageUrl}` : text)
           restartMenuDrift(600);
         }
       });
+
+      // =======================================================================
+      // AI SUITE (GEMINI) v0.73:
+      // 1) Confusion pairs + response speed & staleness telemetry
+      // 2) Session-to-session progress memory
+      // 3) AI-curated personal mini-round (ROUND_IDS)
+      // 4) Per-object "Как запомнить?" mnemonics inside Info Card (cached)
+      // 5) "ИИ-загадки" map riddle mode (1 batch call + offline fallback)
+      // =======================================================================
+      const AI_LOCAL_STORAGE_KEY = 'minskge_ai_local_v1';
+      const AI_TELEMETRY_KEY = 'minskge_ai_telemetry_v1';
+      const AI_MNEMONICS_KEY = 'minskge_ai_mnemonics_v1';
+      const DEFAULT_AI_PROXY_URL = 'https://minskge.igor-kurilenok.workers.dev/';
+      const AI_DIRECT_MODEL = 'gemini-3.5-flash-lite';
+      let aiCoachLastWeakIds = [];
+      let aiCoachLastRoundIds = [];
+      let aiConfigMemCache = null;
+      let aiTelemetryMemCache = null;
+      let aiMnemonicsMemCache = null;
+      let aiCoachExpanded = false;
+      let aiCoachInFlight = false;
+      let aiMnemonicInFlight = false;
+
+      function loadAiTelemetry() {
+        if (aiTelemetryMemCache) return aiTelemetryMemCache;
+        try {
+          const raw = localStorage.getItem(AI_TELEMETRY_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              aiTelemetryMemCache = {
+                confused: parsed.confused && typeof parsed.confused === 'object' ? parsed.confused : {},
+                timing: parsed.timing && typeof parsed.timing === 'object' ? parsed.timing : {}
+              };
+              return aiTelemetryMemCache;
+            }
+          }
+        } catch (e) {}
+        aiTelemetryMemCache = { confused: {}, timing: {} };
+        return aiTelemetryMemCache;
+      }
+
+      function saveAiTelemetry() {
+        if (!aiTelemetryMemCache) return;
+        try { localStorage.setItem(AI_TELEMETRY_KEY, JSON.stringify(aiTelemetryMemCache)); } catch (e) {}
+      }
+
+      function recordAiConfusion(targetId, wrongClickedId) {
+        if (!targetId || !wrongClickedId || targetId === wrongClickedId) return;
+        const tel = loadAiTelemetry();
+        if (!tel.confused[targetId]) tel.confused[targetId] = {};
+        tel.confused[targetId][wrongClickedId] = (tel.confused[targetId][wrongClickedId] || 0) + 1;
+        // Keep top 5 confused partners per object
+        const entries = Object.entries(tel.confused[targetId]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        tel.confused[targetId] = Object.fromEntries(entries);
+        saveAiTelemetry();
+      }
+
+      function recordAiResponseSpeed(objId, elapsedMs, wasCleanCorrect) {
+        if (!objId) return;
+        const tel = loadAiTelemetry();
+        const cur = tel.timing[objId] || { avgMs: 0, count: 0, lastAt: 0 };
+        const clamped = Math.max(400, Math.min(45000, Math.round(elapsedMs)));
+        const nextCount = cur.count + 1;
+        const nextAvg = cur.count === 0 ? clamped : Math.round((cur.avgMs * Math.min(cur.count, 5) + clamped) / (Math.min(cur.count, 5) + 1));
+        tel.timing[objId] = {
+          avgMs: nextAvg,
+          count: nextCount,
+          lastAt: Date.now(),
+          lastCorrect: Boolean(wasCleanCorrect)
+        };
+        saveAiTelemetry();
+      }
+
+      function getTopConfusedPartners(objId, limit = 2) {
+        const tel = loadAiTelemetry();
+        const map = tel.confused[objId];
+        if (!map) return [];
+        const byId = new Map(DATA.objects.map((o) => [o.id, o]));
+        return Object.entries(map)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, limit)
+          .map(([cid, cnt]) => ({ obj: byId.get(cid), count: cnt }))
+          .filter((x) => x.obj);
+      }
+
+      function loadAiMnemonics() {
+        if (aiMnemonicsMemCache) return aiMnemonicsMemCache;
+        try {
+          const raw = localStorage.getItem(AI_MNEMONICS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              aiMnemonicsMemCache = parsed;
+              return aiMnemonicsMemCache;
+            }
+          }
+        } catch (e) {}
+        aiMnemonicsMemCache = {};
+        return aiMnemonicsMemCache;
+      }
+
+      function saveAiMnemonic(objId, text) {
+        const cache = loadAiMnemonics();
+        cache[objId] = String(text || '').trim();
+        try { localStorage.setItem(AI_MNEMONICS_KEY, JSON.stringify(cache)); } catch (e) {}
+      }
+
+      function loadAiLocalConfig() {
+        if (aiConfigMemCache) return Object.assign({}, aiConfigMemCache);
+        try {
+          const raw = localStorage.getItem(AI_LOCAL_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            aiConfigMemCache = {
+              proxyUrl: String(parsed.proxyUrl || DEFAULT_AI_PROXY_URL).trim(),
+              apiKey: String(parsed.apiKey || '').trim(),
+              lastAdvice: String(parsed.lastAdvice || ''),
+              lastAt: Number(parsed.lastAt || 0),
+              lastTotalAnswered: Number(parsed.lastTotalAnswered ?? -1),
+              hasUnread: Boolean(parsed.hasUnread),
+              lastWeakIds: Array.isArray(parsed.lastWeakIds) ? parsed.lastWeakIds : [],
+              lastRoundIds: Array.isArray(parsed.lastRoundIds) ? parsed.lastRoundIds : [],
+              prevMastery: typeof parsed.prevMastery === 'number' ? parsed.prevMastery : null,
+              prevWeakIds: Array.isArray(parsed.prevWeakIds) ? parsed.prevWeakIds : [],
+              prevWeakNames: Array.isArray(parsed.prevWeakNames) ? parsed.prevWeakNames : []
+            };
+            return Object.assign({}, aiConfigMemCache);
+          }
+        } catch (e) {}
+        return {
+          proxyUrl: DEFAULT_AI_PROXY_URL,
+          apiKey: '',
+          lastAdvice: '',
+          lastAt: 0,
+          lastTotalAnswered: -1,
+          hasUnread: false,
+          lastWeakIds: [],
+          lastRoundIds: [],
+          prevMastery: null,
+          prevWeakIds: [],
+          prevWeakNames: []
+        };
+      }
+
+      function saveAiLocalConfig(patch) {
+        const cur = loadAiLocalConfig();
+        const next = Object.assign({}, cur, patch);
+        aiConfigMemCache = Object.assign({}, next);
+        try { localStorage.setItem(AI_LOCAL_STORAGE_KEY, JSON.stringify(next)); } catch (e) {}
+        syncAiConfigUI();
+        return next;
+      }
+
+      function setAiCoachExpanded(expanded) {
+        aiCoachExpanded = Boolean(expanded);
+        const bodyEl = document.getElementById('ai-coach-body');
+        const lblEl = document.getElementById('ai-coach-toggle-label');
+        const iconEl = document.getElementById('ai-coach-toggle-icon');
+        if (bodyEl) bodyEl.classList.toggle('hidden', !aiCoachExpanded);
+        if (lblEl) lblEl.textContent = aiCoachExpanded ? 'Свернуть' : 'Открыть';
+        if (iconEl) iconEl.style.transform = aiCoachExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        if (aiCoachExpanded) {
+          const cfg = loadAiLocalConfig();
+          if (cfg.hasUnread) saveAiLocalConfig({ hasUnread: false });
+          const dotEl = document.getElementById('ai-coach-new-dot');
+          if (dotEl) dotEl.classList.add('hidden');
+          if (!cfg.lastAdvice && !aiCoachInFlight) {
+            runAiCoachAnalysis({ silent: false });
+          }
+        }
+      }
+
+      function syncAiConfigUI() {
+        const cfg = loadAiLocalConfig();
+        const pill = document.getElementById('ai-status-pill');
+        const pInput = document.getElementById('input-ai-proxy-url');
+        const kInput = document.getElementById('input-ai-api-key');
+        const qpInput = document.getElementById('input-ai-quick-proxy');
+        const qkInput = document.getElementById('input-ai-quick-key');
+        if (pInput && document.activeElement !== pInput) pInput.value = cfg.proxyUrl;
+        if (kInput && document.activeElement !== kInput) kInput.value = cfg.apiKey;
+        if (qpInput && document.activeElement !== qpInput) qpInput.value = cfg.proxyUrl;
+        if (qkInput && document.activeElement !== qkInput) qkInput.value = cfg.apiKey;
+        if (pill) {
+          if (cfg.proxyUrl) {
+            pill.textContent = '✓ Cloudflare';
+            pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300';
+          } else if (cfg.apiKey) {
+            pill.textContent = '✓ Ключ Gemini';
+            pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300';
+          } else {
+            pill.textContent = 'Не подключён';
+            pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          }
+        }
+        renderCachedAiCoach();
+      }
+
+      function formatAiCoachHtml(rawText) {
+        const safe = escapeHtml(String(rawText || '').trim());
+        return safe
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-900 dark:text-white">$1</strong>')
+          .split(/\n{2,}/)
+          .map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+          .join('');
+      }
+
+      function renderCachedAiCoach() {
+        const cfg = loadAiLocalConfig();
+        const outEl = document.getElementById('ai-coach-output');
+        const subEl = document.getElementById('ai-coach-subtitle');
+        const lblEl = document.getElementById('btn-ai-coach-label');
+        const trainBtn = document.getElementById('btn-ai-coach-train');
+        const dotEl = document.getElementById('ai-coach-new-dot');
+        aiCoachLastWeakIds = cfg.lastWeakIds || [];
+        aiCoachLastRoundIds = (cfg.lastRoundIds && cfg.lastRoundIds.length) ? cfg.lastRoundIds : aiCoachLastWeakIds;
+        if (dotEl) dotEl.classList.toggle('hidden', !cfg.hasUnread || aiCoachExpanded);
+
+        if (aiCoachInFlight) {
+          if (subEl) subEl.textContent = 'ИИ-тренер обновляет разбор…';
+        } else if (cfg.lastAdvice && outEl) {
+          outEl.innerHTML = formatAiCoachHtml(cfg.lastAdvice);
+          outEl.classList.remove('hidden');
+          if (lblEl) lblEl.textContent = 'Обновить разбор';
+          if (subEl && cfg.lastAt) {
+            const d = new Date(cfg.lastAt);
+            const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            subEl.textContent = cfg.hasUnread ? `Готов новый разбор (${hm}) — нажмите` : `Обновлено в ${hm}`;
+          }
+        } else {
+          if (outEl) outEl.classList.add('hidden');
+          if (lblEl) lblEl.textContent = 'Разобрать слабые места';
+          if (subEl) subEl.textContent = 'Нажмите, чтобы открыть разбор';
+        }
+        if (trainBtn) {
+          const roundCount = aiCoachLastRoundIds.length;
+          trainBtn.textContent = roundCount ? `🎯 ИИ-раунд (${roundCount})` : '🎯 ИИ-раунд';
+          trainBtn.classList.toggle('hidden', roundCount === 0);
+        }
+      }
+
+      function collectWeakSpotsSummary() {
+        const p = state.progress;
+        const tel = loadAiTelemetry();
+        const now = Date.now();
+        const STALE_MS = 3 * 24 * 60 * 60 * 1000;
+        const scored = [];
+        DATA.objects.forEach((obj) => {
+          const st = getItemStats(p, obj.id);
+          const srs = getItemSrsInfo(p, obj.id);
+          const total = (st.correct || 0) + (st.wrong || 0);
+          const tInfo = tel.timing[obj.id];
+          const avgMs = tInfo && tInfo.avgMs ? tInfo.avgMs : 0;
+          const lastAt = Math.max(st.lastReviewedAt || 0, tInfo ? (tInfo.lastAt || 0) : 0);
+          if (total > 0) {
+            const acc = st.correct / total;
+            const partners = getTopConfusedPartners(obj.id, 2);
+            scored.push({ obj, correct: st.correct, wrong: st.wrong, total, acc, avgMs, lastAt, isDue: srs.isDue, partners });
+          }
+        });
+
+        const weak = scored
+          .filter((x) => x.wrong > 0 || x.acc < 0.75)
+          .sort((a, b) => (b.wrong - a.wrong) || (a.acc - b.acc))
+          .slice(0, 10);
+
+        const weakSet = new Set(weak.map((w) => w.obj.id));
+
+        const slow = scored
+          .filter((x) => !weakSet.has(x.obj.id) && x.avgMs >= 5500)
+          .sort((a, b) => b.avgMs - a.avgMs)
+          .slice(0, 5);
+
+        const stale = scored
+          .filter((x) => !weakSet.has(x.obj.id) && (x.isDue || (x.lastAt > 0 && (now - x.lastAt) > STALE_MS)))
+          .sort((a, b) => a.lastAt - b.lastAt)
+          .slice(0, 5);
+
+        // Build unified candidate list (weak + confused partners + slow + stale) for AI personal round
+        const candIds = [];
+        const addCand = (id) => { if (id && !candIds.includes(id) && candIds.length < 16) candIds.push(id); };
+        weak.forEach((w) => {
+          addCand(w.obj.id);
+          w.partners.forEach((pt) => addCand(pt.obj.id));
+        });
+        slow.forEach((s) => addCand(s.obj.id));
+        stale.forEach((s) => addCand(s.obj.id));
+        const byId = new Map(DATA.objects.map((o) => [o.id, o]));
+        const candidates = candIds.map((id) => byId.get(id)).filter(Boolean);
+
+        const distStats = ALL_MINSK_DISTRICTS.map((distName) => {
+          const objs = DATA.objects.filter((o) => o.name === distName || extractAllDistricts(o.district).includes(distName));
+          const mast = objs.filter((o) => isMastered(p, o.id)).length;
+          return { name: distName, pct: objs.length ? Math.round((mast / objs.length) * 100) : 0 };
+        }).sort((a, b) => a.pct - b.pct);
+
+        const catStats = DATA.categories.map((cat) => {
+          const objs = DATA.objects.filter((o) => o.category === cat.id);
+          const mast = objs.filter((o) => isMastered(p, o.id)).length;
+          return { name: cat.name, mast, total: objs.length, pct: objs.length ? Math.round((mast / objs.length) * 100) : 0 };
+        });
+
+        return {
+          totalAnswered: p.totalAnswered || 0,
+          accuracy: p.totalAnswered > 0 ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : 0,
+          overallMastery: getOverallMasteryPct(),
+          weak,
+          slow,
+          stale,
+          candidates,
+          weakestDistricts: distStats.slice(0, 3),
+          strongestDistricts: distStats.slice(-2).reverse(),
+          catStats
+        };
+      }
+
+      async function requestGeminiCoachText(prompt, maxTokens = 750) {
+        const cfg = loadAiLocalConfig();
+        if (cfg.proxyUrl) {
+          const resp = await fetch(cfg.proxyUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.error || `Ошибка сервера (${resp.status})`);
+          if (!data.text) throw new Error('Сервер вернул пустой ответ');
+          return data.text;
+        }
+        if (cfg.apiKey) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_DIRECT_MODEL}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.7, maxOutputTokens: maxTokens }
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            const rawMsg = data && data.error && data.error.message ? data.error.message : '';
+            if (resp.status === 400 || resp.status === 403) throw new Error('Неверный ключ Gemini или доступ ограничен.');
+            if (resp.status === 429) throw new Error('Превышен лимит запросов Gemini — попробуйте чуть позже.');
+            throw new Error(rawMsg || `Ошибка Gemini (${resp.status})`);
+          }
+          const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
+          if (!text) throw new Error('Gemini вернул пустой ответ');
+          return text;
+        }
+        throw new Error('NO_CONFIG');
+      }
+
+      function parseAiCoachResponse(rawText, fallbackIds) {
+        const validIds = new Set(DATA.objects.map((o) => o.id));
+        let cleanText = String(rawText || '').trim();
+        let curatedIds = [];
+        const match = cleanText.match(/ROUND_IDS\s*:\s*([^\n]+)/i);
+        if (match) {
+          curatedIds = match[1]
+            .split(/[,\s;]+/)
+            .map((s) => s.replace(/[^a-zA-Z0-9_-]/g, '').trim())
+            .filter((id) => id && validIds.has(id));
+          curatedIds = Array.from(new Set(curatedIds)).slice(0, 10);
+          cleanText = cleanText.replace(/\n?\s*ROUND_IDS\s*:[^\n]*/ig, '').trim();
+        }
+        if (curatedIds.length < 3) {
+          curatedIds = Array.from(new Set(fallbackIds)).slice(0, 10);
+        }
+        return { advice: cleanText, roundIds: curatedIds };
+      }
+
+      async function runAiCoachAnalysis({ silent = false } = {}) {
+        if (aiCoachInFlight) return;
+        const setupEl = document.getElementById('ai-coach-setup');
+        if (!silent && setupEl && !setupEl.classList.contains('hidden')) {
+          const typedProxy = (document.getElementById('input-ai-quick-proxy')?.value || '').trim();
+          const typedKey = (document.getElementById('input-ai-quick-key')?.value || '').trim();
+          if (typedProxy || typedKey) {
+            saveAiLocalConfig({ proxyUrl: typedProxy, apiKey: typedKey });
+          }
+        }
+        const cfg = loadAiLocalConfig();
+        if (!cfg.proxyUrl && !cfg.apiKey) {
+          if (!silent) {
+            if (setupEl) setupEl.classList.remove('hidden');
+            showToast('Вставьте адрес Cloudflare или личный ключ Gemini', 'info');
+          }
+          return;
+        }
+        const summary = collectWeakSpotsSummary();
+        if (silent && summary.totalAnswered < 3 && cfg.lastAdvice) return;
+
+        aiCoachInFlight = true;
+        if (!silent && setupEl) setupEl.classList.add('hidden');
+        const loadEl = document.getElementById('ai-coach-loading');
+        const outEl = document.getElementById('ai-coach-output');
+        const runBtn = document.getElementById('btn-ai-coach-run');
+        const subEl = document.getElementById('ai-coach-subtitle');
+        if (subEl) subEl.textContent = 'ИИ-тренер обновляет разбор…';
+        if (!silent) {
+          if (outEl) outEl.classList.add('hidden');
+          if (loadEl) loadEl.classList.remove('hidden');
+        }
+        if (runBtn) runBtn.disabled = true;
+
+        let prompt;
+        if (summary.totalAnswered < 3) {
+          prompt = [
+            'Ты дружелюбный тренер по географии Минска в игре MinskGe. Отвечай строго на русском языке, живо, коротко и без сложных терминов (максимум 115 слов).',
+            'Игрок только начинает (ответов пока почти нет), поэтому личных ошибок ещё не накопилось.',
+            'Дай ответ ровно в 3 коротких пунктах с жирными заголовками:',
+            '1. **Связь работает!** — 1 короткая фраза, что ИИ-тренер подключён, а после 1–2 раундов сможет разбирать личные ошибки.',
+            '2. **Главный лайфхак по Минску** — 2 короткие запоминалки для новичка (как Свислочь и две главные ветки метро делят город).',
+            '3. **С чего начать** — 1 совет, какой раунд запустить прямо сейчас.'
+          ].join('\n');
+        } else {
+          const weakLines = summary.weak.length
+            ? summary.weak.map((w) => {
+                const confStr = w.partners.length
+                  ? `; путает с: ${w.partners.map((pt) => `${pt.obj.name} (${pt.count}×)`).join(', ')}`
+                  : '';
+                const spdStr = w.avgMs >= 5500 ? `; думает долго (~${(w.avgMs / 1000).toFixed(1)}с)` : '';
+                return `- ${w.obj.name} (${getCategoryName(w.obj.category)}, район: ${w.obj.district}, метро: ${w.obj.metro}) — ошибок: ${w.wrong}, верных: ${w.correct}${confStr}${spdStr}`;
+              }).join('\n')
+            : 'Явных ошибок пока мало, игрок отвечает уверенно.';
+
+          const slowLines = summary.slow.length
+            ? summary.slow.map((s) => `${s.obj.name} (~${(s.avgMs / 1000).toFixed(1)}с)`).join(', ')
+            : 'нет';
+
+          const staleLines = summary.stale.length
+            ? summary.stale.map((s) => s.obj.name).join(', ')
+            : 'нет';
+
+          const distLines = summary.weakestDistricts.map((d) => `${d.name} (${d.pct}%)`).join(', ');
+          const catLines = summary.catStats.map((c) => `${c.name}: ${c.pct}%`).join('; ');
+
+          // Session-to-session comparison
+          let historyLine = '';
+          if (cfg.prevMastery !== null && cfg.prevWeakNames && cfg.prevWeakNames.length) {
+            const curWeakSet = new Set(summary.weak.map((w) => w.obj.id));
+            const improved = (cfg.prevWeakIds || [])
+              .filter((id) => !curWeakSet.has(id))
+              .map((id) => DATA.objects.find((o) => o.id === id)?.name)
+              .filter(Boolean);
+            historyLine = `Прошлый разбор: освоение было ${cfg.prevMastery}% (сейчас ${summary.overallMastery}%). Раньше слабыми были: ${cfg.prevWeakNames.slice(0, 6).join(', ')}.`
+              + (improved.length ? ` Уже подтянуты: ${improved.slice(0, 5).join(', ')}. Обязательно коротко похвали за этот прогресс и не повторяй старые советы.` : '');
+          }
+
+          const candLines = summary.candidates.map((o) => `${o.id}=${o.name}`).join(', ');
+
+          prompt = [
+            'Ты дружелюбный тренер по географии Минска в игре MinskGe. Отвечай строго на русском языке, живо, коротко и без сложных терминов (максимум 150 слов).',
+            `Статистика игрока: отвечено ${summary.totalAnswered}, точность ${summary.accuracy}%, общее освоение ${summary.overallMastery}%.`,
+            historyLine,
+            `Категории: ${catLines}.`,
+            `Самые слабые районы: ${distLines}.`,
+            `Объекты с ошибками и путаницей:\n${weakLines}`,
+            `Неуверенные ответы (долго думает): ${slowLines}.`,
+            `Давно не повторялись (пора освежить): ${staleLines}.`,
+            'Дай ответ ровно в 3 коротких пунктах с жирными заголовками:',
+            '1. **Прогресс и главная зона роста** — 1–2 предложения: отметь рост с прошлого раза (если есть) и главный пробел сейчас.',
+            '2. **Как перестать путать** — 2–3 короткие запоминалки с ориентирами Минска (метро, Свислочь, проспекты), особенно для пар, которые игрок путает между собой.',
+            '3. **План на следующий раунд** — 1 конкретная рекомендация, что запустить прямо сейчас (учитывая и неуверенные/забытые места).',
+            candLines ? `В самом конце с новой строки добавь служебную строку строго в формате: ROUND_IDS: id1, id2, ... (выбери 6–10 лучших ID для персональной тренировки строго из этого списка: ${candLines}).` : ''
+          ].filter(Boolean).join('\n');
+        }
+
+        try {
+          const rawAdvice = await requestGeminiCoachText(prompt);
+          const fallbackRoundIds = summary.candidates.map((o) => o.id);
+          const parsed = parseAiCoachResponse(rawAdvice, fallbackRoundIds);
+          const weakIds = summary.weak.map((w) => w.obj.id);
+          const weakNames = summary.weak.map((w) => w.obj.name);
+          const prevMastery = cfg.lastAt ? (typeof cfg.prevMastery === 'number' && cfg.lastTotalAnswered === summary.totalAnswered ? cfg.prevMastery : summary.overallMastery) : summary.overallMastery;
+          saveAiLocalConfig({
+            prevMastery: cfg.lastAt && cfg.lastTotalAnswered !== summary.totalAnswered ? (typeof cfg.prevMastery === 'number' ? cfg.prevMastery : summary.overallMastery) : prevMastery,
+            prevWeakIds: cfg.lastWeakIds && cfg.lastWeakIds.length && cfg.lastTotalAnswered !== summary.totalAnswered ? cfg.lastWeakIds : weakIds,
+            prevWeakNames: cfg.lastWeakIds && cfg.lastWeakIds.length && cfg.lastTotalAnswered !== summary.totalAnswered
+              ? cfg.lastWeakIds.map((id) => DATA.objects.find((o) => o.id === id)?.name).filter(Boolean)
+              : weakNames,
+            lastAdvice: parsed.advice,
+            lastAt: Date.now(),
+            lastTotalAnswered: summary.totalAnswered,
+            hasUnread: !aiCoachExpanded,
+            lastWeakIds: weakIds,
+            lastRoundIds: parsed.roundIds
+          });
+        } catch (err) {
+          if (!silent && outEl) {
+            outEl.innerHTML = `<p class="text-rose-600 dark:text-rose-400 font-semibold">${escapeHtml(err.message || 'Не удалось связаться с Gemini')}</p>`;
+            outEl.classList.remove('hidden');
+          }
+        } finally {
+          aiCoachInFlight = false;
+          if (loadEl) loadEl.classList.add('hidden');
+          if (runBtn) runBtn.disabled = false;
+          renderCachedAiCoach();
+        }
+      }
+
+      function maybeAutoAnalyzeWeakSpots() {
+        const cfg = loadAiLocalConfig();
+        if (!cfg.proxyUrl && !cfg.apiKey) return;
+        const total = state.progress.totalAnswered || 0;
+        if (total < 3) return;
+        if (cfg.lastTotalAnswered === total && cfg.lastAdvice) return;
+        runAiCoachAnalysis({ silent: true });
+      }
+
+      // =======================================================================
+      // PER-OBJECT "КАК ЗАПОМНИТЬ?" MNEMONICS (CACHED LOCALLY)
+      // =======================================================================
+      function syncInfoCardMnemonic(objId) {
+        const box = document.getElementById('info-mnemonic-box');
+        const loadEl = document.getElementById('info-mnemonic-loading');
+        const btn = document.getElementById('btn-info-mnemonic');
+        const refBtn = document.getElementById('btn-info-mnemonic-refresh');
+        if (!box || !btn) return;
+        if (loadEl) loadEl.classList.add('hidden');
+        const cached = loadAiMnemonics()[objId];
+        if (cached) {
+          box.innerHTML = formatAiCoachHtml(cached);
+          box.classList.remove('hidden');
+          btn.innerHTML = '<span>✨ Запоминалка от ИИ</span>';
+          if (refBtn) refBtn.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          btn.innerHTML = '<span>✨ Как запомнить?</span>';
+          if (refBtn) refBtn.classList.add('hidden');
+        }
+      }
+
+      async function generateObjectMnemonic(objId, forceRefresh = false) {
+        if (aiMnemonicInFlight || !objId) return;
+        const obj = DATA.objects.find((o) => o.id === objId);
+        if (!obj) return;
+        const cached = loadAiMnemonics()[objId];
+        if (cached && !forceRefresh) {
+          syncInfoCardMnemonic(objId);
+          return;
+        }
+        const cfg = loadAiLocalConfig();
+        if (!cfg.proxyUrl && !cfg.apiKey) {
+          showToast('Подключите ИИ в настройках или статистике', 'info');
+          return;
+        }
+        const box = document.getElementById('info-mnemonic-box');
+        const loadEl = document.getElementById('info-mnemonic-loading');
+        const refBtn = document.getElementById('btn-info-mnemonic-refresh');
+        aiMnemonicInFlight = true;
+        if (box) box.classList.add('hidden');
+        if (loadEl) loadEl.classList.remove('hidden');
+        if (refBtn) refBtn.classList.add('hidden');
+
+        const partners = getTopConfusedPartners(objId, 2);
+        const confHint = partners.length
+          ? `Игрок часто путает это место с: ${partners.map((pt) => pt.obj.name).join(', ')} — обязательно подскажи простое отличие.`
+          : '';
+        const prompt = [
+          'Ты дружелюбный гид по Минску. Придумай 1–2 очень короткие и цепкие запоминалки на русском языке (максимум 45 слов, без вводных фраз), как легко запомнить расположение этого места на карте Минска.',
+          `Объект: ${obj.name} (${getCategoryName(obj.category)}). Район: ${obj.district}. Метро: ${obj.metro}. Факт: ${obj.fact}.`,
+          confHint,
+          forceRefresh ? 'Придумай свежую, другую ассоциацию (не повторяй банальное).' : ''
+        ].filter(Boolean).join('\n');
+
+        try {
+          const text = await requestGeminiCoachText(prompt, 220);
+          saveAiMnemonic(objId, text);
+          if (state.currentInfoObjectId === objId) {
+            syncInfoCardMnemonic(objId);
+          }
+        } catch (err) {
+          if (box && state.currentInfoObjectId === objId) {
+            box.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-semibold">${escapeHtml(err.message || 'Не удалось получить подсказку')}</span>`;
+            box.classList.remove('hidden');
+          }
+        } finally {
+          aiMnemonicInFlight = false;
+          if (loadEl) loadEl.classList.add('hidden');
+        }
+      }
+
+      // =======================================================================
+      // MODE: "ИИ-ЗАГАДКИ" (BATCH RIDDLE GENERATION + OFFLINE FALLBACK)
+      // =======================================================================
+      function buildFallbackRiddle(obj) {
+        const cat = getCategoryName(obj.category).toLowerCase();
+        const escapedName = obj.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        let cleanFact = (obj.fact || '').replace(new RegExp(escapedName, 'gi'), 'это место');
+        if (cleanFact.length > 110) cleanFact = cleanFact.slice(0, 107).trim() + '…';
+        return `Найдите на карте (${cat}): район — ${obj.district}, рядом метро ${obj.metro}. ${cleanFact}`;
+      }
+
+      async function prepareAiRiddlesBatch(queue) {
+        const qEl = document.getElementById('hud-question-text');
+        const catEl = document.getElementById('hud-category-label');
+        if (catEl) catEl.textContent = '✨ ИИ-загадки';
+        if (qEl) {
+          qEl.textContent = '✨ ИИ придумывает загадки по Минску…';
+          qEl.classList.add('text-xs', 'sm:text-sm', 'leading-snug', 'font-semibold');
+        }
+        state.locked = true;
+        state.aiRiddlesLoading = true;
+        const cfg = loadAiLocalConfig();
+        if (!cfg.proxyUrl && !cfg.apiKey) {
+          state.aiRiddlesMap = {};
+          queue.forEach((o) => { state.aiRiddlesMap[o.id] = buildFallbackRiddle(o); });
+          state.aiRiddlesLoading = false;
+          loadCurrentQuestion();
+          return;
+        }
+
+        const listLines = queue.map((o, i) => `${i + 1}. [${o.id}] ${o.name} (${getCategoryName(o.category)}, район: ${o.district}, метро: ${o.metro}, факт: ${o.fact})`).join('\n');
+        const prompt = [
+          'Ты ведущий викторины по Минску. Для каждого объекта ниже придумай 1 живую короткую загадку-описание (1–2 предложения, до 22 слов) на русском языке, чтобы игрок угадал это место на карте.',
+          'СТРОГОЕ ПРАВИЛО: НИКОГДА не упоминай само название объекта (или его корень) в загадке! Опирайся на ориентиры, метро, сторону города, реку, характерные детали.',
+          'Верни ответ строго в формате строк: ID | текст загадки (без нумерации и лишнего текста).',
+          listLines
+        ].join('\n');
+
+        try {
+          const raw = await requestGeminiCoachText(prompt, 950);
+          const map = {};
+          const lines = String(raw || '').split('\n');
+          lines.forEach((line) => {
+            const m = line.match(/^\s*(?:\d+[\.\)]\s*)?\[?([a-zA-Z0-9_-]+)\]?\s*[|:\-—]\s*(.+)$/);
+            if (m) {
+              const id = m[1].trim();
+              const riddle = m[2].trim().replace(/^["«]|["»]$/g, '');
+              if (id && riddle.length >= 12) map[id] = riddle;
+            }
+          });
+          queue.forEach((o) => {
+            if (!map[o.id]) map[o.id] = buildFallbackRiddle(o);
+          });
+          state.aiRiddlesMap = map;
+        } catch (e) {
+          const map = {};
+          queue.forEach((o) => { map[o.id] = buildFallbackRiddle(o); });
+          state.aiRiddlesMap = map;
+          showToast('Загружены офлайн-подсказки для загадок', 'info');
+        } finally {
+          state.aiRiddlesLoading = false;
+          if (state.screen === 'play' && state.activePlayMode === 'riddles') {
+            loadCurrentQuestion();
+          }
+        }
+      }
+
+      const btnInfoMnemonic = document.getElementById('btn-info-mnemonic');
+      if (btnInfoMnemonic) {
+        btnInfoMnemonic.addEventListener('click', () => {
+          playTone('click');
+          if (state.currentInfoObjectId) generateObjectMnemonic(state.currentInfoObjectId, false);
+        });
+      }
+      const btnInfoMnemonicRefresh = document.getElementById('btn-info-mnemonic-refresh');
+      if (btnInfoMnemonicRefresh) {
+        btnInfoMnemonicRefresh.addEventListener('click', () => {
+          playTone('click');
+          if (state.currentInfoObjectId) generateObjectMnemonic(state.currentInfoObjectId, true);
+        });
+      }
+
+      const aiHeaderEl = document.getElementById('ai-coach-header');
+      if (aiHeaderEl) {
+        aiHeaderEl.addEventListener('click', () => {
+          playTone('click');
+          setAiCoachExpanded(!aiCoachExpanded);
+        });
+      }
+      const btnAiCollapse = document.getElementById('btn-ai-coach-collapse');
+      if (btnAiCollapse) {
+        btnAiCollapse.addEventListener('click', () => {
+          playTone('click');
+          setAiCoachExpanded(false);
+        });
+      }
+      const btnSaveAiCfg = document.getElementById('btn-save-ai-config');
+      if (btnSaveAiCfg) {
+        btnSaveAiCfg.addEventListener('click', () => {
+          playTone('click');
+          const proxyUrl = (document.getElementById('input-ai-proxy-url')?.value || '').trim();
+          const apiKey = (document.getElementById('input-ai-api-key')?.value || '').trim();
+          saveAiLocalConfig({ proxyUrl, apiKey });
+          showToast(proxyUrl || apiKey ? 'Настройки ИИ-тренера сохранены' : 'Подключение ИИ отключено', 'success');
+        });
+      }
+      const btnAiCoachSettings = document.getElementById('btn-ai-coach-settings');
+      if (btnAiCoachSettings) {
+        btnAiCoachSettings.addEventListener('click', () => {
+          playTone('click');
+          syncAiConfigUI();
+          const setupEl = document.getElementById('ai-coach-setup');
+          if (setupEl) setupEl.classList.toggle('hidden');
+        });
+      }
+      const btnAiQuickCancel = document.getElementById('btn-ai-quick-cancel');
+      if (btnAiQuickCancel) {
+        btnAiQuickCancel.addEventListener('click', () => {
+          const setupEl = document.getElementById('ai-coach-setup');
+          if (setupEl) setupEl.classList.add('hidden');
+        });
+      }
+      const btnAiQuickSave = document.getElementById('btn-ai-quick-save');
+      if (btnAiQuickSave) {
+        btnAiQuickSave.addEventListener('click', () => {
+          playTone('click');
+          const proxyUrl = (document.getElementById('input-ai-quick-proxy')?.value || '').trim();
+          const apiKey = (document.getElementById('input-ai-quick-key')?.value || '').trim();
+          if (!proxyUrl && !apiKey) {
+            showToast('Введите адрес Cloudflare или ключ Gemini', 'error');
+            return;
+          }
+          saveAiLocalConfig({ proxyUrl, apiKey });
+          runAiCoachAnalysis({ silent: false });
+        });
+      }
+      const btnAiCoachRun = document.getElementById('btn-ai-coach-run');
+      if (btnAiCoachRun) {
+        btnAiCoachRun.addEventListener('click', () => {
+          playTone('click');
+          runAiCoachAnalysis({ silent: false });
+        });
+      }
+      const btnAiCoachTrain = document.getElementById('btn-ai-coach-train');
+      if (btnAiCoachTrain) {
+        btnAiCoachTrain.addEventListener('click', () => {
+          playTone('click');
+          const ids = aiCoachLastRoundIds.length
+            ? aiCoachLastRoundIds.slice()
+            : (aiCoachLastWeakIds.length ? aiCoachLastWeakIds.slice() : getMistakeObjectIds().slice(0, 10));
+          if (!ids.length) {
+            showToast('Слабых объектов пока нет!', 'info');
+            return;
+          }
+          document.getElementById('stats-modal').classList.add('hidden');
+          startGameSession('find', false, ids, null, 'ИИ-тренировка');
+          showToast(`Персональный ИИ-раунд (${ids.length} об.)`, 'info');
+        });
+      }
+      syncAiConfigUI();
+      setTimeout(() => { maybeAutoAnalyzeWeakSpots(); }, 3000);
 
       lucide.createIcons();
       syncSoundUI();
