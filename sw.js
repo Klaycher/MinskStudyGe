@@ -1,4 +1,4 @@
-// MinskGe v0.79 — Network-only for app code + persistent cache ONLY for map tiles
+// MinskGe v0.85 — Network-only for app code + persistent cache ONLY for map tiles
 const TILE_CACHE_NAME = 'minskge-tiles-v1';
 const MAX_CACHED_TILES = 1200;
 

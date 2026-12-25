@@ -65,13 +65,13 @@
       padding-top: calc(0.625rem + var(--sat));
     }
     .safe-bottom {
-      padding-bottom: calc(0.79rem + var(--sab));
+      padding-bottom: calc(0.84rem + var(--sab));
     }
     .leaflet-control-attribution {
       display: none !important;
     }
     .dark .leaflet-control-attribution {
-      background: rgba(15,23,42,0.79) !important;
+      background: rgba(15,23,42,0.84) !important;
       color: #94a3b8 !important;
     }
     .dark .leaflet-control-attribution a {
@@ -135,7 +135,7 @@
     @keyframes heartBreak {
       0% { transform: scale(1); }
       35% { transform: scale(1.38); }
-      70% { transform: scale(0.79); }
+      70% { transform: scale(0.84); }
       100% { transform: scale(1); }
     }
     @keyframes streakBump {
@@ -268,7 +268,7 @@
       scale: 0.88 !important;
       transition: opacity 0.22s ease, scale 0.22s ease !important;
     }
-    /* v0.79 Visual Polish: Full-App Accent Themes, Stamped Passport, Tactile Micro-interactions */
+    /* v0.84 Visual Polish: Full-App Accent Themes, Stamped Passport, Tactile Micro-interactions */
     :root, [data-accent="indigo"] {
       --accent-main: #4f46e5;
       --accent-hover: #6366f1;
@@ -393,7 +393,7 @@
     .passport-booklet {
       position: relative;
       border-radius: 1.25rem;
-      padding: 0.79rem;
+      padding: 0.84rem;
       background: linear-gradient(145deg, rgba(248, 250, 252, 0.95), rgba(238, 242, 255, 0.88));
       border: 1.5px solid rgba(180, 140, 60, 0.42);
       box-shadow: inset 0 0 0 3px rgba(180, 140, 60, 0.10), 0 6px 20px rgba(15, 23, 42, 0.08);
@@ -426,8 +426,8 @@
     }
     .passport-card-stamped {
       border-style: solid !important;
-      background: linear-gradient(135deg, rgba(254, 243, 199, 0.94), rgba(253, 230, 138, 0.79)) !important;
-      border-color: rgba(217, 119, 6, 0.79) !important;
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.94), rgba(253, 230, 138, 0.84)) !important;
+      border-color: rgba(217, 119, 6, 0.84) !important;
       box-shadow: 0 4px 14px rgba(217, 119, 6, 0.22) !important;
     }
     .dark .passport-card-stamped {
@@ -445,7 +445,7 @@
       align-items: center;
       justify-content: center;
       margin: 0.2rem 0 0.3rem;
-      color: rgba(148, 163, 184, 0.79);
+      color: rgba(148, 163, 184, 0.84);
     }
     .passport-stamp-seal {
       position: relative;
@@ -453,7 +453,7 @@
       height: 46px;
       border-radius: 9999px;
       border: 2px double rgba(180, 83, 9, 0.92);
-      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.79), rgba(217, 119, 6, 0.22));
+      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.84), rgba(217, 119, 6, 0.22));
       box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.4), 0 2px 8px rgba(217, 119, 6, 0.3);
       display: flex;
       flex-direction: column;
@@ -511,7 +511,7 @@
       border-bottom-width: 2px;
     }
     @keyframes floatScoreUp {
-      0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.79); }
+      0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.84); }
       18%  { opacity: 1; transform: translate(-50%, -10px) scale(1.06); }
       75%  { opacity: 1; transform: translate(-50%, -34px) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -50px) scale(0.95); }
@@ -554,7 +554,7 @@
       top: calc(6.5rem + var(--tg-top-offset, 0px));
     }
     body.is-tg-miniapp #btn-menu-peek {
-      padding-bottom: max(0.79rem, var(--tg-bottom-offset, 0px));
+      padding-bottom: max(0.84rem, var(--tg-bottom-offset, 0px));
     }
     body.is-tg-miniapp #menu-card {
       padding-bottom: var(--tg-bottom-offset, 0px);
@@ -562,7 +562,7 @@
     body.is-tg-miniapp #btn-basemap {
       margin-top: 0.25rem;
     }
-    /* v0.79 Visual Polish: Top Map Vignette, Scroll Edge Fade, Hot Streak Glow, Medal Achievements */
+    /* v0.84 Visual Polish: Top Map Vignette, Scroll Edge Fade, Hot Streak Glow, Medal Achievements */
     #map-top-vignette {
       position: fixed;
       top: 0;
@@ -578,7 +578,7 @@
       mask-image: linear-gradient(to right, transparent 0px, #000 10px, #000 calc(100% - 16px), transparent 100%);
     }
     #prompt-card.hot-streak {
-      border-color: rgba(245, 158, 11, 0.79) !important;
+      border-color: rgba(245, 158, 11, 0.84) !important;
       box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 10px 28px -8px rgba(245, 158, 11, 0.42) !important;
     }
     .hot-streak-badge {
@@ -602,7 +602,7 @@
       padding: 12px 10px;
       border-radius: 18px;
       border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(248, 250, 252, 0.79);
+      background: rgba(248, 250, 252, 0.84);
       transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
     .dark .ach-medal-card {
@@ -636,7 +636,7 @@
     .ach-medal-card.locked .ach-medal-disc {
       background: rgba(148, 163, 184, 0.16);
       border: 1.5px dashed rgba(148, 163, 184, 0.45);
-      color: rgba(148, 163, 184, 0.79);
+      color: rgba(148, 163, 184, 0.84);
     }
     .dark .ach-medal-card.locked .ach-medal-disc {
       background: rgba(15, 23, 42, 0.5);
@@ -669,7 +669,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.79</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.85</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -823,7 +823,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.79</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.85</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -1630,9 +1630,14 @@
         </div>
         <h3 id="tour-stop-title" class="text-sm sm:text-base font-extrabold leading-snug truncate text-slate-900 dark:text-white">Загрузка маршрута…</h3>
       </div>
-      <button id="btn-tour-close" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition shrink-0">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-tour-voice" type="button" title="Включить или выключить озвучку экскурсии" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
+          <i data-lucide="volume-x" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-tour-close" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
     </div>
     <p id="tour-stop-text" class="text-xs leading-relaxed text-slate-700 dark:text-slate-200 mb-3 min-h-[36px]"></p>
     <div class="flex items-center justify-between gap-2">
@@ -2112,12 +2117,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.79"></script>
+  <script src="./minsk-data.js?v=0.85"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.79';
+      const APP_VERSION = '0.85';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -3572,7 +3577,7 @@
             renderer: sharedCanvas,
             color: line.color,
             weight: 3,
-            opacity: 0.79,
+            opacity: 0.84,
             interactive: false
           }).addTo(overlayGroups.metro);
 
@@ -3646,7 +3651,7 @@
             renderer: sharedCanvas,
             color: '#475569',
             weight: 2.2,
-            opacity: 0.79,
+            opacity: 0.84,
             dashArray: '6 4',
             interactive: false
           }).addTo(overlayGroups.railways);
@@ -4000,7 +4005,7 @@
           : (obj.tier === 1 ? 2.1 : obj.tier === 2 ? 1.7 : 1.35);
         const polyTierOpacity = obj.category === 'districts'
           ? 0.94
-          : (obj.tier === 1 ? 0.92 : obj.tier === 2 ? 0.84 : 0.79);
+          : (obj.tier === 1 ? 0.92 : obj.tier === 2 ? 0.84 : 0.84);
         if (isRegion && state.prefs.multicolorMap) {
           return {
             color: regionColor,
@@ -4254,7 +4259,7 @@
           ? 0.18
           : isActive
             ? 0.92
-            : (tier === 1 ? 0.88 : tier === 2 ? 0.84 : 0.80);
+            : (tier === 1 ? 0.88 : tier === 2 ? 0.84 : 0.84);
         return {
           color: darkVec ? '#0f172a' : '#ffffff',
           weight: (visualWeight || 3.6) + pad,
@@ -4567,7 +4572,7 @@
 
             document.getElementById('info-card').classList.add('hidden');
             document.getElementById('gps-info-card').classList.remove('hidden');
-            map.flyTo([lat, lng], distToCenter < 25000 ? 14 : 11.5, { duration: 0.79 });
+            map.flyTo([lat, lng], distToCenter < 25000 ? 14 : 11.5, { duration: 0.84 });
             lucide.createIcons();
           },
           (err) => {
@@ -9126,7 +9131,7 @@ ${pageUrl}` : text)
         preloadMinskTiles(13, false);
       }, 2500);
 
-      // v0.79 Accent Theme Selector & Subtle Menu Camera Drift
+      // v0.84 Accent Theme Selector & Subtle Menu Camera Drift
       function applyAccentTheme(accent) {
         const valid = ['indigo', 'emerald', 'sky', 'amber'].includes(accent) ? accent : 'indigo';
         document.documentElement.setAttribute('data-accent', valid);
@@ -9204,7 +9209,7 @@ ${pageUrl}` : text)
       });
 
       // =======================================================================
-      // AI SUITE (GEMINI) v0.79:
+      // AI SUITE (GEMINI) v0.85:
       // 1) Confusion pairs + response speed & staleness telemetry
       // 2) Session-to-session progress memory
       // 3) AI-curated personal mini-round (ROUND_IDS)
@@ -9515,7 +9520,7 @@ ${pageUrl}` : text)
         });
 
         const weak = scored
-          .filter((x) => x.wrong > 0 || x.acc < 0.79)
+          .filter((x) => x.wrong > 0 || x.acc < 0.84)
           .sort((a, b) => (b.wrong - a.wrong) || (a.acc - b.acc))
           .slice(0, 10);
 
@@ -10007,7 +10012,7 @@ ${pageUrl}` : text)
         });
       }
       // =======================================================================
-      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.79)
+      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.85)
       // =======================================================================
       const AI_DIFFS_KEY = 'minskge_ai_diffs_v1';
       let aiDiffsMemCache = null;
@@ -10348,18 +10353,23 @@ ${pageUrl}` : text)
           const val = inp.value.trim();
           if (!val) return;
           inp.value = '';
+          if (state.prefs.aiVoiceOut && typeof unlockSpeechSynthesis === 'function') unlockSpeechSynthesis();
           sendAiGuideMessage(val);
         });
       }
       document.querySelectorAll('.guide-preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           playTone('click');
+          if (state.prefs.aiVoiceOut && typeof unlockSpeechSynthesis === 'function') unlockSpeechSynthesis();
           sendAiGuideMessage(btn.dataset.guideQ || btn.textContent);
         });
       });
 
       // --- STAGE 3: Atlas AI Walking Tour ---
+      let _tourPrefetchSeq = 0;
       function closeAtlasTour() {
+        _tourPrefetchSeq += 1;
+        if (typeof stopActiveTts === 'function') stopActiveTts();
         const dock = document.getElementById('atlas-tour-dock');
         const picker = document.getElementById('atlas-tour-picker');
         if (dock) dock.classList.add('hidden');
@@ -10379,7 +10389,10 @@ ${pageUrl}` : text)
         document.getElementById('tour-step-badge').textContent = `${atlasTourIndex + 1} / ${atlasTourStops.length} • ${tourCatEmoji[stop.obj.category] || '📍'} ${getCategoryName(stop.obj.category)}`;
         document.getElementById('tour-stop-title').textContent = stop.obj.name;
         document.getElementById('tour-stop-text').textContent = stop.story;
-        if (typeof speakMinskText === 'function' && state.prefs.aiVoiceOut) speakMinskText(`${stop.obj.name}. ${stop.story}`);
+        if (typeof speakMinskText === 'function' && state.prefs.aiVoiceOut) {
+          speakMinskText(`${stop.obj.name}. ${stop.story}`);
+          if (typeof prefetchNextTourStop === 'function') prefetchNextTourStop(atlasTourIndex + 1);
+        }
 
         const prevBtn = document.getElementById('btn-tour-prev');
         const nextBtn = document.getElementById('btn-tour-next');
@@ -10463,6 +10476,7 @@ ${pageUrl}` : text)
         }));
         atlasTourIndex = 0;
         renderAtlasTourStop();
+
       }
 
       const btnAtlasTour = document.getElementById('btn-atlas-ai-tour');
@@ -10480,6 +10494,7 @@ ${pageUrl}` : text)
               b.textContent = d.replace(' район', '');
               b.addEventListener('click', () => {
                 playTone('click');
+                if (state.prefs.aiVoiceOut && typeof unlockSpeechSynthesis === 'function') unlockSpeechSynthesis();
                 startAtlasDistrictTour(d);
               });
               listEl.appendChild(b);
@@ -10509,6 +10524,7 @@ ${pageUrl}` : text)
         btnTourPrev.addEventListener('click', () => {
           if (atlasTourIndex > 0) {
             playTone('click');
+            if (state.prefs.aiVoiceOut && typeof unlockSpeechSynthesis === 'function') unlockSpeechSynthesis();
             atlasTourIndex -= 1;
             renderAtlasTourStop();
           }
@@ -10519,6 +10535,7 @@ ${pageUrl}` : text)
         btnTourNext.addEventListener('click', () => {
           if (atlasTourIndex < atlasTourStops.length - 1) {
             playTone('click');
+            if (state.prefs.aiVoiceOut && typeof unlockSpeechSynthesis === 'function') unlockSpeechSynthesis();
             atlasTourIndex += 1;
             renderAtlasTourStop();
           }
@@ -10537,7 +10554,7 @@ ${pageUrl}` : text)
       }
 
       // =======================================================================
-      // AI v0.79: AUTO-RETRY, PERSISTENT CHAT, VOICE CONTROL, CLICKABLE PLACES, WEEKLY PLAN
+      // AI v0.85: AUTO-RETRY, PERSISTENT CHAT, VOICE CONTROL, CLICKABLE PLACES, WEEKLY PLAN
       // =======================================================================
       const AI_GUIDE_CHAT_KEY = 'minskge_ai_guide_chat_v1';
       const AI_WEEKLY_PLAN_KEY = 'minskge_ai_weekly_plan_v1';
@@ -10593,7 +10610,7 @@ ${pageUrl}` : text)
         saveAiGuideHistory();
         // Add subtle speak button on each AI bubble
         const box = document.getElementById('ai-guide-messages');
-        if (!box || !('speechSynthesis' in window)) return;
+        if (!box) return;
         const aiBubbles = box.querySelectorAll('div.flex.justify-start > div');
         let aiIdx = 0;
         const aiMsgs = aiGuideHistory.filter((m) => m.role === 'ai' && !m.pending);
@@ -10605,7 +10622,7 @@ ${pageUrl}` : text)
           spk.title = 'Озвучить ответ';
           spk.className = 'mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 hover:text-indigo-500 transition';
           spk.textContent = '🔊 Озвучить';
-          spk.addEventListener('click', () => speakMinskText(msgObj.text));
+          spk.addEventListener('click', () => speakMinskText(msgObj.text, { userInitiated: true, triggerBtn: spk }));
           b.appendChild(spk);
         });
       };
@@ -10621,24 +10638,353 @@ ${pageUrl}` : text)
         }
       };
 
-      // 3) Voice Output (TTS) & Voice Input (Microphone)
-      function speakMinskText(rawText) {
-        if (!('speechSynthesis' in window)) return;
+      // 3) Voice Output via Cloudflare Gemini 3.8 Flash TTS (single unlocked player + anti-overlap token)
+      const AI_TTS_MODEL = 'gemini-3.8-flash-tts';
+      const _ttsBlobCache = new Map();
+      const _ttsInFlight = new Map();
+      const _ttsPlayer = new Audio();
+      _ttsPlayer.preload = 'auto';
+      const _SILENT_WAV_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      let _ttsPlayerUnlocked = false;
+      let _ttsSeq = 0;
+      let _activeTtsBtn = null;
+
+      function stopActiveTts() {
+        _ttsSeq += 1;
+        try {
+          _ttsPlayer.pause();
+          _ttsPlayer.currentTime = 0;
+        } catch (e) {}
+        if (_activeTtsBtn) {
+          _activeTtsBtn.textContent = '🔊 Озвучить';
+          _activeTtsBtn = null;
+        }
+      }
+
+      function unlockSpeechSynthesis() {
+        try {
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+        if (_ttsPlayerUnlocked) return;
+        try {
+          _ttsPlayer.src = _SILENT_WAV_URI;
+          const p = _ttsPlayer.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              _ttsPlayer.pause();
+              _ttsPlayerUnlocked = true;
+            }).catch(() => {});
+          } else {
+            _ttsPlayerUnlocked = true;
+          }
+        } catch (e) {}
+      }
+
+      function pcm16ToWavBytes(pcmBytes, sampleRate = 24000, numChannels = 1) {
+        const dataSize = pcmBytes.byteLength;
+        const buf = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buf);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * numChannels * 2, true);
+        view.setUint16(32, numChannels * 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataSize, true);
+        new Uint8Array(buf, 44).set(pcmBytes);
+        return new Uint8Array(buf);
+      }
+
+      // Persistent browser audio cache (IndexedDB) so repeated cards & replies use zero quota
+      const TTS_IDB_NAME = 'minskge_tts_cache_v1';
+      const TTS_IDB_STORE = 'clips';
+      const TTS_IDB_MAX_ITEMS = 120;
+      const TTS_FALLBACK_TTL_MS = 2 * 60 * 60 * 1000;
+      let _ttsIdbPromise = null;
+
+      function openTtsIdb() {
+        if (_ttsIdbPromise) return _ttsIdbPromise;
+        if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+        _ttsIdbPromise = new Promise((resolve) => {
+          try {
+            const req = indexedDB.open(TTS_IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(TTS_IDB_STORE)) {
+                const st = db.createObjectStore(TTS_IDB_STORE, { keyPath: 'key' });
+                st.createIndex('ts', 'ts', { unique: false });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        return _ttsIdbPromise;
+      }
+
+      async function idbGetTtsClip(key) {
+        try {
+          const db = await openTtsIdb();
+          if (!db) return null;
+          return await new Promise((resolve) => {
+            const tx = db.transaction(TTS_IDB_STORE, 'readonly');
+            const req = tx.objectStore(TTS_IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function idbPutTtsClip(key, blob, provider) {
+        try {
+          const db = await openTtsIdb();
+          if (!db) return;
+          await new Promise((resolve) => {
+            const tx = db.transaction(TTS_IDB_STORE, 'readwrite');
+            const st = tx.objectStore(TTS_IDB_STORE);
+            st.put({ key, blob, provider: provider || 'gemini', ts: Date.now() });
+            const countReq = st.count();
+            countReq.onsuccess = () => {
+              const excess = (countReq.result || 0) - TTS_IDB_MAX_ITEMS;
+              if (excess > 0) {
+                let removed = 0;
+                const curReq = st.index('ts').openCursor();
+                curReq.onsuccess = (ev) => {
+                  const cursor = ev.target.result;
+                  if (cursor && removed < excess) {
+                    cursor.delete();
+                    removed += 1;
+                    cursor.continue();
+                  }
+                };
+              }
+            };
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch (e) {}
+      }
+
+      function base64ToAudioBlob(base64Str, mimeType) {
+        const binStr = atob(base64Str);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        const isRiff = bytes.length >= 4 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46;
+        const isMp3OrOgg = /mpeg|mp3|ogg|webm|mp4/i.test(String(mimeType || ''));
+        let finalBytes = bytes;
+        let finalMime = mimeType || 'audio/wav';
+        if (!isRiff && !isMp3OrOgg) {
+          const rateMatch = String(mimeType || '').match(/rate=(\d+)/i);
+          const rate = rateMatch ? Number(rateMatch[1]) : 24000;
+          finalBytes = pcm16ToWavBytes(bytes, rate, 1);
+          finalMime = 'audio/wav';
+        }
+        return new Blob([finalBytes], { type: finalMime });
+      }
+
+      function putInMemoryTtsCache(cleanText, blobUrl) {
+        if (_ttsBlobCache.size >= 30) {
+          const firstKey = _ttsBlobCache.keys().next().value;
+          try { URL.revokeObjectURL(_ttsBlobCache.get(firstKey)); } catch (e) {}
+          _ttsBlobCache.delete(firstKey);
+        }
+        _ttsBlobCache.set(cleanText, blobUrl);
+      }
+
+      async function fetchGeminiTtsAudioUrl(cleanText) {
+        if (_ttsBlobCache.has(cleanText)) return _ttsBlobCache.get(cleanText);
+        if (_ttsInFlight.has(cleanText)) return _ttsInFlight.get(cleanText);
+
+        const job = (async () => {
+          // 1) Check persistent browser cache first (0 API quota!)
+          const cachedRec = await idbGetTtsClip(cleanText);
+          if (cachedRec && cachedRec.blob) {
+            const isStudio = cachedRec.provider === 'gemini';
+            const isFreshFallback = (Date.now() - (cachedRec.ts || 0)) < TTS_FALLBACK_TTL_MS;
+            if (isStudio || isFreshFallback) {
+              const cachedUrl = URL.createObjectURL(cachedRec.blob);
+              putInMemoryTtsCache(cleanText, cachedUrl);
+              return cachedUrl;
+            }
+          }
+
+          // 2) Fetch from Cloudflare Worker (with automatic free Russian fallback) or direct key
+          const cfg = loadAiLocalConfig();
+          let audioBase64 = '';
+          let mimeType = 'audio/wav';
+          let provider = 'gemini';
+
+          if (cfg.proxyUrl) {
+            const resp = await fetch(cfg.proxyUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'tts', text: cleanText, voice: 'Kore' })
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              const rawErr = String(data.error || '');
+              if (/пустой запрос/i.test(rawErr)) throw new Error('NEED_WORKER_UPDATE');
+              if (resp.status === 429 || /quota|rate|resource_exhausted/i.test(rawErr)) {
+                _ttsRateLimitedUntil = Date.now() + 20000;
+                throw new Error('Лимит озвучки временно исчерпан — обновите код Cloudflare для запасного голоса.');
+              }
+              if (resp.status === 503 || /high demand|overloaded/i.test(rawErr)) {
+                throw new Error('Голосовой сервер временно перегружен — попробуйте через пару секунд.');
+              }
+              throw new Error(rawErr || `Ошибка озвучки (${resp.status})`);
+            }
+            if (!data.audioBase64) throw new Error('NEED_WORKER_UPDATE');
+            audioBase64 = data.audioBase64;
+            mimeType = data.mimeType || 'audio/wav';
+            provider = data.provider || 'gemini';
+          } else if (cfg.apiKey) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_TTS_MODEL}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: cleanText }] }],
+                generationConfig: {
+                  responseModalities: ['AUDIO'],
+                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } }
+                }
+              })
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error((data && data.error && data.error.message) || `Gemini TTS (${resp.status})`);
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const ap = parts.find((p) => p && p.inlineData && p.inlineData.data);
+            if (!ap) throw new Error('Модель не вернула аудио');
+            audioBase64 = ap.inlineData.data;
+            mimeType = ap.inlineData.mimeType || 'audio/wav';
+          } else {
+            throw new Error('NO_CONFIG');
+          }
+
+          const blob = base64ToAudioBlob(audioBase64, mimeType);
+          const blobUrl = URL.createObjectURL(blob);
+          putInMemoryTtsCache(cleanText, blobUrl);
+          idbPutTtsClip(cleanText, blob, provider);
+          return blobUrl;
+        })();
+
+        _ttsInFlight.set(cleanText, job);
+        try {
+          return await job;
+        } finally {
+          _ttsInFlight.delete(cleanText);
+        }
+      }
+
+      async function speakMinskText(rawText, { userInitiated = false, triggerBtn = null } = {}) {
+        if (!isAiEnabled()) return;
         const clean = sanitizeAiDisplayText(rawText)
           .replace(/\*\*/g, '')
           .replace(/[✨🎯🗺️🏘️🛣️🏛️📍🔊🎙️📅↻•]/g, '')
-          .trim();
+          .trim()
+          .slice(0, 680);
         if (!clean) return;
+
+        // Clicking the currently active/loading button stops it cleanly
+        if (triggerBtn && _activeTtsBtn === triggerBtn) {
+          stopActiveTts();
+          return;
+        }
+
+        // Stop any previous playback & invalidate any in-flight fetch
+        stopActiveTts();
+        if (userInitiated) unlockSpeechSynthesis();
+
+        const mySeq = _ttsSeq;
+        if (triggerBtn) {
+          _activeTtsBtn = triggerBtn;
+          triggerBtn.textContent = '⏳ Озвучиваю…';
+        }
+
         try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(clean);
-          u.lang = 'ru-RU';
-          u.rate = 1.04;
-          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          const ru = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ru'));
-          if (ru) u.voice = ru;
-          window.speechSynthesis.speak(u);
-        } catch (e) {}
+          const audioUrl = await fetchGeminiTtsAudioUrl(clean);
+          // Stale request check: NEVER allow overlapping voices!
+          if (mySeq !== _ttsSeq) return;
+
+          _ttsPlayer.onended = () => {
+            if (mySeq === _ttsSeq) {
+              if (_activeTtsBtn) {
+                _activeTtsBtn.textContent = '🔊 Озвучить';
+                _activeTtsBtn = null;
+              }
+            }
+          };
+          _ttsPlayer.onerror = () => {
+            if (mySeq === _ttsSeq) {
+              if (_activeTtsBtn) {
+                _activeTtsBtn.textContent = '🔊 Озвучить';
+                _activeTtsBtn = null;
+              }
+              if (userInitiated) showToast('Не удалось воспроизвести аудио', 'info');
+            }
+          };
+
+          _ttsPlayer.src = audioUrl;
+          _ttsPlayer.currentTime = 0;
+          if (triggerBtn && _activeTtsBtn === triggerBtn) triggerBtn.textContent = '⏹ Стоп';
+          await _ttsPlayer.play();
+        } catch (err) {
+          if (mySeq !== _ttsSeq) return;
+          if (triggerBtn && _activeTtsBtn === triggerBtn) {
+            triggerBtn.textContent = '🔊 Озвучить';
+            _activeTtsBtn = null;
+          }
+          const msg = String(err && err.message ? err.message : '');
+          if (msg === 'NEED_WORKER_UPDATE') {
+            if (userInitiated) showToast('Обновите код в Cloudflare, чтобы заработала живая озвучка', 'info');
+          } else if (err && err.name === 'NotAllowedError') {
+            if (userInitiated) showToast('Нажмите «Озвучить» ещё раз — браузер заблокировал автозапуск звука', 'info');
+          } else if (userInitiated) {
+            showToast(msg || 'Не удалось озвучить — попробуйте через пару секунд', 'info');
+          }
+        }
+      }
+
+      function cleanTtsText(rawText) {
+        return sanitizeAiDisplayText(rawText)
+          .replace(/\*\*/g, '')
+          .replace(/[✨🎯🗺️🏘️🛣️🏛️📍🔊🎙️📅↻•]/g, '')
+          .trim()
+          .slice(0, 680);
+      }
+
+      let _ttsRateLimitedUntil = 0;
+      let _tourPrefetchTimer = null;
+
+      function prefetchNextTourStop(nextIdx) {
+        clearTimeout(_tourPrefetchTimer);
+        if (!isAiEnabled() || !state.prefs.aiVoiceOut) return;
+        if (!Array.isArray(atlasTourStops) || nextIdx >= atlasTourStops.length) return;
+        if (Date.now() < _ttsRateLimitedUntil) return;
+        const st = atlasTourStops[nextIdx];
+        if (!st || !st.obj) return;
+        const txt = cleanTtsText(`${st.obj.name}. ${st.story}`);
+        if (!txt || _ttsBlobCache.has(txt)) return;
+        const myPrefetch = ++_tourPrefetchSeq;
+        // Wait 3.5s while current stop plays, then gently preload ONLY the single next stop
+        _tourPrefetchTimer = setTimeout(async () => {
+          if (myPrefetch !== _tourPrefetchSeq || !state.prefs.aiVoiceOut || !atlasTourStops.length) return;
+          if (Date.now() < _ttsRateLimitedUntil || _ttsBlobCache.has(txt)) return;
+          try {
+            await fetchGeminiTtsAudioUrl(txt);
+          } catch (e) {}
+        }, 3500);
       }
 
       function syncAiVoiceUI() {
@@ -10647,16 +10993,16 @@ ${pageUrl}` : text)
         if (tgl) tgl.checked = on;
         const row = document.getElementById('settings-ai-voice-row');
         if (row) row.classList.toggle('hidden', !isAiEnabled());
-        const btn = document.getElementById('btn-ai-guide-voice');
-        if (btn) {
+        [document.getElementById('btn-ai-guide-voice'), document.getElementById('btn-tour-voice')].forEach((btn) => {
+          if (!btn) return;
           btn.className = on
             ? 'p-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 transition'
             : 'p-1.5 rounded-xl text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition';
           btn.innerHTML = on
             ? '<i data-lucide="volume-2" class="w-4 h-4"></i>'
             : '<i data-lucide="volume-x" class="w-4 h-4"></i>';
-          if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
+        });
+        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
       const toggleVoiceEl = document.getElementById('toggle-ai-voice');
@@ -10665,7 +11011,8 @@ ${pageUrl}` : text)
           playTone('click');
           state.prefs.aiVoiceOut = Boolean(e.target.checked);
           savePrefs();
-          if (!state.prefs.aiVoiceOut && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+          if (state.prefs.aiVoiceOut) unlockSpeechSynthesis();
+          else stopActiveTts();
           syncAiVoiceUI();
           showToast(state.prefs.aiVoiceOut ? 'Озвучка ИИ включена' : 'Озвучка ИИ выключена', 'info');
         });
@@ -10676,18 +11023,51 @@ ${pageUrl}` : text)
           playTone('click');
           state.prefs.aiVoiceOut = !state.prefs.aiVoiceOut;
           savePrefs();
-          if (!state.prefs.aiVoiceOut && 'speechSynthesis' in window) window.speechSynthesis.cancel();
           syncAiVoiceUI();
-          showToast(state.prefs.aiVoiceOut ? 'Озвучка ответов включена' : 'Озвучка ответов выключена', 'info');
+          if (state.prefs.aiVoiceOut) {
+            unlockSpeechSynthesis();
+            showToast('Автоозвучка ответов включена', 'info');
+            const lastAi = [...aiGuideHistory].reverse().find((m) => m.role === 'ai' && !m.pending);
+            if (lastAi && lastAi.text) {
+              speakMinskText(lastAi.text, { userInitiated: true });
+            }
+          } else {
+            stopActiveTts();
+            showToast('Озвучка ответов выключена', 'info');
+          }
+        });
+      }
+      const btnTourVoice = document.getElementById('btn-tour-voice');
+      if (btnTourVoice) {
+        btnTourVoice.addEventListener('click', () => {
+          playTone('click');
+          state.prefs.aiVoiceOut = !state.prefs.aiVoiceOut;
+          savePrefs();
+          syncAiVoiceUI();
+          if (state.prefs.aiVoiceOut) {
+            unlockSpeechSynthesis();
+            showToast('Озвучка экскурсии включена', 'info');
+            const curStop = atlasTourStops[atlasTourIndex];
+            if (curStop && curStop.obj) {
+              speakMinskText(`${curStop.obj.name}. ${curStop.story}`, { userInitiated: true });
+            }
+            prefetchNextTourStop(atlasTourIndex + 1);
+          } else {
+            _tourPrefetchSeq += 1;
+            stopActiveTts();
+            showToast('Озвучка экскурсии выключена', 'info');
+          }
         });
       }
 
       const btnGuideMic = document.getElementById('btn-ai-guide-mic');
       if (btnGuideMic) {
         btnGuideMic.addEventListener('click', () => {
+          const inp = document.getElementById('ai-guide-input');
           const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
           if (!SR) {
-            showToast('Голосовой ввод не поддерживается в этом браузере', 'info');
+            if (inp) inp.focus();
+            showToast('Встроенный браузер не даёт доступ к микрофону — используйте микрофон на клавиатуре телефона или откройте в Chrome', 'info');
             return;
           }
           if (aiMicListening && aiSpeechRec) {
@@ -10695,6 +11075,7 @@ ${pageUrl}` : text)
             return;
           }
           playTone('click');
+          unlockSpeechSynthesis();
           const rec = new SR();
           rec.lang = 'ru-RU';
           rec.interimResults = true;
@@ -10702,7 +11083,6 @@ ${pageUrl}` : text)
           aiSpeechRec = rec;
           aiMicListening = true;
           btnGuideMic.className = 'p-2 rounded-xl bg-rose-500 text-white animate-pulse transition shrink-0';
-          const inp = document.getElementById('ai-guide-input');
           let finalText = '';
 
           rec.onresult = (ev) => {
@@ -10714,8 +11094,17 @@ ${pageUrl}` : text)
             }
             if (inp) inp.value = (finalText + interim).trim();
           };
-          rec.onerror = () => {
-            showToast('Не удалось распознать голос — проверьте доступ к микрофону', 'info');
+          rec.onerror = (ev) => {
+            const errCode = ev && ev.error ? ev.error : '';
+            if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+              if (inp) inp.focus();
+              showToast('Доступ к микрофону запрещён встроенным браузером — нажмите микрофон на клавиатуре телефона или откройте в Chrome', 'info');
+            } else if (errCode === 'no-speech') {
+              showToast('Речь не распознана — попробуйте сказать чуть громче', 'info');
+            } else {
+              if (inp) inp.focus();
+              showToast('Голосовой ввод недоступен здесь — используйте микрофон на клавиатуре телефона', 'info');
+            }
           };
           rec.onend = () => {
             aiMicListening = false;
@@ -10726,7 +11115,14 @@ ${pageUrl}` : text)
               sendAiGuideMessage(spoken);
             }
           };
-          try { rec.start(); } catch (e) { aiMicListening = false; }
+          try {
+            rec.start();
+          } catch (e) {
+            aiMicListening = false;
+            btnGuideMic.className = 'p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 hover:text-indigo-600 transition shrink-0';
+            if (inp) inp.focus();
+            showToast('Используйте микрофон на клавиатуре телефона или откройте игру в Chrome', 'info');
+          }
         });
       }
 
