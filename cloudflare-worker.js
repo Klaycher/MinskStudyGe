@@ -1,4 +1,4 @@
-// MinskGe — Бесплатный посредник для Gemini API (Текст + Живая озвучка с запасным русским голосом)
+// MinskGe — Бесплатный посредник для Gemini API (Текст + Живая озвучка со стилями и запасным голосом)
 // Как обновить (1 минута):
 // 1. Откройте ваш Worker на dash.cloudflare.com -> Edit code
 // 2. Замените весь код на этот и нажмите Deploy
@@ -6,6 +6,7 @@
 
 const GEMINI_TEXT_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_TTS_MODEL = 'gemini-3.8-flash-tts';
+const ALLOWED_VOICES = new Set(['Kore', 'Aoede', 'Puck', 'Charon', 'Fenrir', 'Leda', 'Zephyr', 'Orus']);
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -20,8 +21,12 @@ function jsonResp(obj, status = 200) {
   });
 }
 
+function stripCombiningStress(str) {
+  return String(str || '').replace(/\u0301/g, '');
+}
+
 function splitTextForFallbackTts(text, maxLen = 175) {
-  const cleaned = String(text || '').replace(/\s+/g, ' ').trim();
+  const cleaned = stripCombiningStress(text).replace(/\s+/g, ' ').trim();
   if (!cleaned) return [];
   const sentences = cleaned.split(/(?<=[.!?…;])\s+/);
   const chunks = [];
@@ -150,11 +155,20 @@ export default {
     try {
       const body = await request.json();
 
-      // Режим 1: Озвучка (Gemini 3.8 Flash TTS -> при лимите автопереключение на бесплатный русский голос)
+      // Режим 1: Озвучка (Gemini 3.8 Flash TTS со стилем -> при лимите автопереключение на бесплатный русский голос)
       if (body && body.action === 'tts') {
-        const text = String(body.text || '').trim().slice(0, 700);
+        const text = String(body.text || '').trim().slice(0, 750);
         if (!text) return jsonResp({ error: 'Пустой текст для озвучки' }, 400);
-        const voiceName = String(body.voice || 'Kore').trim() || 'Kore';
+        const rawVoice = String(body.voice || 'Kore').trim();
+        const voiceName = ALLOWED_VOICES.has(rawVoice) ? rawVoice : 'Kore';
+        const style = String(body.style || '').trim();
+
+        let geminiPrompt = text;
+        if (style === 'tour') {
+          geminiPrompt = `Прочитай тепло, выразительно и с живыми паузами, как увлекательный минский экскурсовод на прогулке:\n${text}`;
+        } else if (style === 'chat') {
+          geminiPrompt = `Прочитай бодро, дружелюбно и естественно, как живой собеседник:\n${text}`;
+        }
 
         let lastErr = '';
         if (env.GEMINI_API_KEY) {
@@ -164,7 +178,7 @@ export default {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                contents: [{ role: 'user', parts: [{ text }] }],
+                contents: [{ role: 'user', parts: [{ text: geminiPrompt }] }],
                 generationConfig: {
                   responseModalities: ['AUDIO'],
                   speechConfig: {

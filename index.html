@@ -669,7 +669,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.85</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.86</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -823,7 +823,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.85</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.86</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -968,6 +968,31 @@
                 </span>
                 <input id="toggle-ai-voice" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer shrink-0" />
               </label>
+              <div id="settings-ai-voice-panel" class="px-2.5 py-2 mb-1.5 rounded-xl bg-slate-100/70 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="select-ai-voice" class="text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">Голос диктора</label>
+                  <select id="select-ai-voice" class="px-2 py-1 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-[11px] font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="Kore">Кора (мягкий женский)</option>
+                    <option value="Aoede">Аэда (выразительный женский)</option>
+                    <option value="Puck">Пак (бодрый мужской)</option>
+                    <option value="Charon">Харон (спокойный мужской)</option>
+                    <option value="Fenrir">Фенрир (глубокий мужской)</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">Скорость речи</span>
+                  <div id="tts-rate-group" class="flex items-center gap-1">
+                    <button type="button" data-tts-rate="0.9" class="tts-rate-btn px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition">0.9×</button>
+                    <button type="button" data-tts-rate="1" class="tts-rate-btn px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-indigo-600 text-white border border-indigo-600 transition">1.0×</button>
+                    <button type="button" data-tts-rate="1.15" class="tts-rate-btn px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition">1.15×</button>
+                    <button type="button" data-tts-rate="1.25" class="tts-rate-btn px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition">1.25×</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60 dark:border-white/10">
+                  <span id="tts-cache-count" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">В памяти: 0 фраз</span>
+                  <button id="btn-clear-tts-cache" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">Очистить кэш</button>
+                </div>
+              </div>
               <details id="ai-settings-details" class="rounded-xl bg-slate-100/70 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10 overflow-hidden">
                 <summary class="cursor-pointer list-none flex items-center justify-between gap-2 px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-white/10 transition font-semibold">
                   <span class="flex items-center gap-2">
@@ -1624,13 +1649,18 @@
   <div id="atlas-tour-dock" class="hidden fixed bottom-0 left-0 right-0 sm:bottom-4 sm:left-1/2 sm:-translate-x-1/2 sm:w-[440px] sm:max-w-[92vw] z-[520] glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-2xl p-4 safe-bottom border border-indigo-400/40">
     <div class="flex items-start justify-between gap-2 mb-1.5">
       <div class="min-w-0">
-        <div class="flex items-center gap-1.5 mb-0.5">
+        <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
           <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 text-white">✨ ИИ-экскурсия</span>
           <span id="tour-step-badge" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300">1 / 5</span>
+          <span id="tour-voice-status" class="hidden px-1.5 py-0.5 rounded-md text-[9.5px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300"></span>
         </div>
         <h3 id="tour-stop-title" class="text-sm sm:text-base font-extrabold leading-snug truncate text-slate-900 dark:text-white">Загрузка маршрута…</h3>
       </div>
       <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-tour-pause" type="button" title="Пауза / продолжить озвучку" class="hidden p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
+          <i data-lucide="pause" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-tour-auto" type="button" title="Автогид: сам переходит к следующей точке" class="px-2 py-1 rounded-xl text-[10.5px] font-bold text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">Авто</button>
         <button id="btn-tour-voice" type="button" title="Включить или выключить озвучку экскурсии" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
           <i data-lucide="volume-x" class="w-4 h-4"></i>
         </button>
@@ -1658,7 +1688,10 @@
             <i data-lucide="sparkles" class="w-4 h-4"></i>
           </span>
           <div class="min-w-0">
-            <h2 class="text-sm font-extrabold leading-tight truncate">Гид по Минску</h2>
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-sm font-extrabold leading-tight truncate">Гид по Минску</h2>
+              <span id="guide-voice-status" class="hidden px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 shrink-0"></span>
+            </div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Объясню город и соберу тренировку</div>
           </div>
         </div>
@@ -2117,12 +2150,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.85"></script>
+  <script src="./minsk-data.js?v=0.86"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.85';
+      const APP_VERSION = '0.86';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -9209,7 +9242,7 @@ ${pageUrl}` : text)
       });
 
       // =======================================================================
-      // AI SUITE (GEMINI) v0.85:
+      // AI SUITE (GEMINI) v0.86:
       // 1) Confusion pairs + response speed & staleness telemetry
       // 2) Session-to-session progress memory
       // 3) AI-curated personal mini-round (ROUND_IDS)
@@ -10012,7 +10045,7 @@ ${pageUrl}` : text)
         });
       }
       // =======================================================================
-      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.85)
+      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.86)
       // =======================================================================
       const AI_DIFFS_KEY = 'minskge_ai_diffs_v1';
       let aiDiffsMemCache = null;
@@ -10389,8 +10422,14 @@ ${pageUrl}` : text)
         document.getElementById('tour-step-badge').textContent = `${atlasTourIndex + 1} / ${atlasTourStops.length} • ${tourCatEmoji[stop.obj.category] || '📍'} ${getCategoryName(stop.obj.category)}`;
         document.getElementById('tour-stop-title').textContent = stop.obj.name;
         document.getElementById('tour-stop-text').textContent = stop.story;
+        if (typeof clearTourAutoAdvance === 'function') clearTourAutoAdvance();
         if (typeof speakMinskText === 'function' && state.prefs.aiVoiceOut) {
-          speakMinskText(`${stop.obj.name}. ${stop.story}`);
+          speakMinskText(`${stop.obj.name}. ${stop.story}`, {
+            style: 'tour',
+            onFinish: () => {
+              if (typeof scheduleTourAutoAdvance === 'function') scheduleTourAutoAdvance();
+            }
+          });
           if (typeof prefetchNextTourStop === 'function') prefetchNextTourStop(atlasTourIndex + 1);
         }
 
@@ -10554,7 +10593,7 @@ ${pageUrl}` : text)
       }
 
       // =======================================================================
-      // AI v0.85: AUTO-RETRY, PERSISTENT CHAT, VOICE CONTROL, CLICKABLE PLACES, WEEKLY PLAN
+      // AI v0.86: AUTO-RETRY, PERSISTENT CHAT, VOICE CONTROL, CLICKABLE PLACES, WEEKLY PLAN
       // =======================================================================
       const AI_GUIDE_CHAT_KEY = 'minskge_ai_guide_chat_v1';
       const AI_WEEKLY_PLAN_KEY = 'minskge_ai_weekly_plan_v1';
@@ -10638,7 +10677,7 @@ ${pageUrl}` : text)
         }
       };
 
-      // 3) Voice Output via Cloudflare Gemini 3.8 Flash TTS (single unlocked player + anti-overlap token)
+      // 3) Voice Output v0.86: Minsk Pronunciation Dictionary, Voice/Speed Picker, Tour Style, Pause/Resume, Auto-Guide & Cache Manager
       const AI_TTS_MODEL = 'gemini-3.8-flash-tts';
       const _ttsBlobCache = new Map();
       const _ttsInFlight = new Map();
@@ -10648,9 +10687,66 @@ ${pageUrl}` : text)
       let _ttsPlayerUnlocked = false;
       let _ttsSeq = 0;
       let _activeTtsBtn = null;
+      let _ttsPaused = false;
+      let _ttsActiveContext = '';
+      let _ttsCurrentBadge = '';
+      let _tourAutoTimer = null;
+
+      function getSelectedAiVoice() {
+        const v = String((state.prefs && state.prefs.aiVoiceName) || 'Kore').trim();
+        return ['Kore', 'Aoede', 'Puck', 'Charon', 'Fenrir'].includes(v) ? v : 'Kore';
+      }
+
+      function getSelectedAiVoiceRate() {
+        const r = Number(state.prefs && state.prefs.aiVoiceRate);
+        return [0.9, 1, 1.15, 1.25].includes(r) ? r : 1;
+      }
+
+      function clearTourAutoAdvance() {
+        if (_tourAutoTimer) {
+          clearTimeout(_tourAutoTimer);
+          _tourAutoTimer = null;
+        }
+      }
+
+      function setTtsStatusBadge(label) {
+        _ttsCurrentBadge = label || '';
+        const tourEl = document.getElementById('tour-voice-status');
+        const guideEl = document.getElementById('guide-voice-status');
+        if (tourEl) {
+          if (label && _ttsActiveContext === 'tour') {
+            tourEl.textContent = label;
+            tourEl.classList.remove('hidden');
+          } else {
+            tourEl.classList.add('hidden');
+          }
+        }
+        if (guideEl) {
+          if (label && _ttsActiveContext !== 'tour') {
+            guideEl.textContent = label;
+            guideEl.classList.remove('hidden');
+          } else {
+            guideEl.classList.add('hidden');
+          }
+        }
+      }
+
+      function syncTourPauseBtn() {
+        const btn = document.getElementById('btn-tour-pause');
+        if (!btn) return;
+        const isTourAudio = _ttsActiveContext === 'tour' && (!_ttsPlayer.paused || _ttsPaused);
+        btn.classList.toggle('hidden', !isTourAudio);
+        btn.innerHTML = _ttsPaused
+          ? '<i data-lucide="play" class="w-4 h-4"></i>'
+          : '<i data-lucide="pause" class="w-4 h-4"></i>';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
 
       function stopActiveTts() {
         _ttsSeq += 1;
+        _ttsPaused = false;
+        _ttsActiveContext = '';
+        clearTourAutoAdvance();
         try {
           _ttsPlayer.pause();
           _ttsPlayer.currentTime = 0;
@@ -10658,6 +10754,27 @@ ${pageUrl}` : text)
         if (_activeTtsBtn) {
           _activeTtsBtn.textContent = '🔊 Озвучить';
           _activeTtsBtn = null;
+        }
+        setTtsStatusBadge('');
+        syncTourPauseBtn();
+      }
+
+      function togglePauseActiveTts() {
+        if (!_ttsPlayer.src || _ttsPlayer.src === _SILENT_WAV_URI) return;
+        if (_ttsPaused) {
+          _ttsPaused = false;
+          _ttsPlayer.playbackRate = getSelectedAiVoiceRate();
+          _ttsPlayer.play().catch(() => {});
+          if (_activeTtsBtn) _activeTtsBtn.textContent = '⏸ Пауза';
+          setTtsStatusBadge(_ttsCurrentBadge.replace(/^⏸ Пауза • /, '') || '🔊 Озвучка');
+          syncTourPauseBtn();
+        } else if (!_ttsPlayer.paused) {
+          _ttsPaused = true;
+          clearTourAutoAdvance();
+          try { _ttsPlayer.pause(); } catch (e) {}
+          if (_activeTtsBtn) _activeTtsBtn.textContent = '▶ Продолжить';
+          setTtsStatusBadge('⏸ Пауза');
+          syncTourPauseBtn();
         }
       }
 
@@ -10700,6 +10817,63 @@ ${pageUrl}` : text)
         view.setUint32(40, dataSize, true);
         new Uint8Array(buf, 44).set(pcmBytes);
         return new Uint8Array(buf);
+      }
+
+      // Minsk pronunciation dictionary: expands abbreviations & adds natural stress marks
+      const MINSK_PRONUNCIATION_RULES = [
+        [/(^|[\s(«"])ст\.\s*м\.?\s+/gi, '$1станция метро '],
+        [/(^|[\s(«"])пр-т\.?\s+/gi, '$1проспект '],
+        [/(^|[\s(«"])пр\.\s+/gi, '$1проспект '],
+        [/(^|[\s(«"])ул\.\s+/gi, '$1улица '],
+        [/(^|[\s(«"])пл\.\s+/gi, '$1площадь '],
+        [/(^|[\s(«"])пер\.\s+/gi, '$1переулок '],
+        [/(^|[\s(«"])б-р\.?\s+/gi, '$1бульвар '],
+        [/(^|[\s(«"])наб\.\s+/gi, '$1набережная '],
+        [/(^|[\s(«"])мкр\.?\s+/gi, '$1микрорайон '],
+        [/(^|[\s(«"])м-н\.?\s+/gi, '$1микрорайон '],
+        [/(^|[\s(«"])р-н\.?\s+/gi, '$1район '],
+        [/Немиг([аеиу]|ой)/gi, 'Неми́г$1'],
+        [/Лошиц([аеуы]|ей)/gi, 'Ло́шиц$1'],
+        [/Грушевк([аеиу]|ой)/gi, 'Гру́шевк$1'],
+        [/Шабан(ы|ах|ам|ами|ов)/gi, 'Шабаны́'.replace('ы́', '') + '$1'],
+        [/Уручь([еяю]|ем)/gi, 'Уру́чь$1'],
+        [/Сухарев([оеау])/gi, 'Су́харев$1'],
+        [/Серебрянк([аеиу]|ой)/gi, 'Серебря́нк$1'],
+        [/Курасовщин([аеуы]|ой)/gi, 'Курасо́вщин$1'],
+        [/Малиновк([аеиу]|ой)/gi, 'Мали́новк$1'],
+        [/Чижовк([аеиу]|ой)/gi, 'Чижо́вк$1'],
+        [/Кунцевщин([аеуы]|ой)/gi, 'Кунце́вщин$1'],
+        [/Дражн([яеию]|ей)/gi, 'Дра́жн$1'],
+        [/Степянк([аеиу]|ой)/gi, 'Степя́нк$1'],
+        [/Масюковщин([аеуы]|ой)/gi, 'Масюко́вщин$1'],
+        [/Комаровк([аеиу]|ой)/gi, 'Комаро́вк$1'],
+        [/Осмоловк([аеиу]|ой)/gi, 'Осмоло́вк$1'],
+        [/Свислоч([ьи]|ью)/gi, 'Сви́слоч$1'],
+        [/Бангалор([аеу]?)/gi, 'Бангало́р$1'],
+        [/Колас([аеу])/gi, 'Ко́лас$1'],
+        [/Кальварийск(ая|ой|ую)/gi, 'Кальвари́йск$1'],
+        [/Притыцк(ого|ому)/gi, 'Приты́цк$1'],
+        [/Дзержинск(ого|ому)/gi, 'Дзержи́нск$1'],
+        [/Рокоссовск(ого|ому)/gi, 'Рокоссо́вск$1'],
+        [/Каменн(ая|ой|ую)\s+Горк([аеиу]|ой)/gi, 'Ка́менн$1 Го́рк$2'],
+      ];
+
+      function prepareMinskTtsText(rawText) {
+        let txt = sanitizeAiDisplayText(rawText)
+          .replace(/\*\*/g, '')
+          .replace(/[✨🎯🗺️🏘️🛣️🏛️📍🔊🎙️📅↻•⏸▶⏹]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 720);
+        if (!txt) return '';
+        // Fix Шабаны stress accurately
+        txt = txt.replace(/Шабаны(?![а-яё])/gi, 'Шабаны́')
+                 .replace(/Шабанах/gi, 'Шабана́х');
+        for (const [re, rep] of MINSK_PRONUNCIATION_RULES) {
+          if (re.source.startsWith('Шабан')) continue;
+          txt = txt.replace(re, rep);
+        }
+        return txt.trim();
       }
 
       // Persistent browser audio cache (IndexedDB) so repeated cards & replies use zero quota
@@ -10746,6 +10920,50 @@ ${pageUrl}` : text)
         }
       }
 
+      async function idbCountTtsClips() {
+        try {
+          const db = await openTtsIdb();
+          if (!db) return _ttsBlobCache.size;
+          return await new Promise((resolve) => {
+            const tx = db.transaction(TTS_IDB_STORE, 'readonly');
+            const req = tx.objectStore(TTS_IDB_STORE).count();
+            req.onsuccess = () => resolve(req.result || 0);
+            req.onerror = () => resolve(0);
+          });
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      async function refreshTtsCacheCountUI() {
+        const el = document.getElementById('tts-cache-count');
+        if (!el) return;
+        const n = await idbCountTtsClips();
+        const mod10 = n % 10, mod100 = n % 100;
+        const word = (mod10 === 1 && mod100 !== 11) ? 'фраза' : (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) ? 'фразы' : 'фраз';
+        el.textContent = `В памяти: ${n} ${word}`;
+      }
+
+      async function clearAllTtsCache() {
+        stopActiveTts();
+        _ttsBlobCache.forEach((entry) => {
+          try { URL.revokeObjectURL(entry.url); } catch (e) {}
+        });
+        _ttsBlobCache.clear();
+        try {
+          const db = await openTtsIdb();
+          if (db) {
+            await new Promise((resolve) => {
+              const tx = db.transaction(TTS_IDB_STORE, 'readwrite');
+              tx.objectStore(TTS_IDB_STORE).clear();
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            });
+          }
+        } catch (e) {}
+        await refreshTtsCacheCountUI();
+      }
+
       async function idbPutTtsClip(key, blob, provider) {
         try {
           const db = await openTtsIdb();
@@ -10773,6 +10991,7 @@ ${pageUrl}` : text)
             tx.oncomplete = () => resolve();
             tx.onerror = () => resolve();
           });
+          refreshTtsCacheCountUI();
         } catch (e) {}
       }
 
@@ -10793,33 +11012,38 @@ ${pageUrl}` : text)
         return new Blob([finalBytes], { type: finalMime });
       }
 
-      function putInMemoryTtsCache(cleanText, blobUrl) {
+      function putInMemoryTtsCache(cacheKey, entry) {
         if (_ttsBlobCache.size >= 30) {
           const firstKey = _ttsBlobCache.keys().next().value;
-          try { URL.revokeObjectURL(_ttsBlobCache.get(firstKey)); } catch (e) {}
+          try { URL.revokeObjectURL(_ttsBlobCache.get(firstKey).url); } catch (e) {}
           _ttsBlobCache.delete(firstKey);
         }
-        _ttsBlobCache.set(cleanText, blobUrl);
+        _ttsBlobCache.set(cacheKey, entry);
       }
 
-      async function fetchGeminiTtsAudioUrl(cleanText) {
-        if (_ttsBlobCache.has(cleanText)) return _ttsBlobCache.get(cleanText);
-        if (_ttsInFlight.has(cleanText)) return _ttsInFlight.get(cleanText);
+      async function fetchGeminiTtsAudio(cleanText, style = 'chat') {
+        const voiceName = getSelectedAiVoice();
+        const cacheKey = `${voiceName}::${style}::${cleanText}`;
+        if (_ttsBlobCache.has(cacheKey)) {
+          const hit = _ttsBlobCache.get(cacheKey);
+          return { url: hit.url, provider: hit.provider, fromCache: true };
+        }
+        if (_ttsInFlight.has(cacheKey)) return _ttsInFlight.get(cacheKey);
 
         const job = (async () => {
           // 1) Check persistent browser cache first (0 API quota!)
-          const cachedRec = await idbGetTtsClip(cleanText);
+          const cachedRec = await idbGetTtsClip(cacheKey);
           if (cachedRec && cachedRec.blob) {
             const isStudio = cachedRec.provider === 'gemini';
             const isFreshFallback = (Date.now() - (cachedRec.ts || 0)) < TTS_FALLBACK_TTL_MS;
             if (isStudio || isFreshFallback) {
               const cachedUrl = URL.createObjectURL(cachedRec.blob);
-              putInMemoryTtsCache(cleanText, cachedUrl);
-              return cachedUrl;
+              putInMemoryTtsCache(cacheKey, { url: cachedUrl, provider: cachedRec.provider || 'gemini' });
+              return { url: cachedUrl, provider: cachedRec.provider || 'gemini', fromCache: true };
             }
           }
 
-          // 2) Fetch from Cloudflare Worker (with automatic free Russian fallback) or direct key
+          // 2) Fetch from Cloudflare Worker (with style + automatic free Russian fallback) or direct key
           const cfg = loadAiLocalConfig();
           let audioBase64 = '';
           let mimeType = 'audio/wav';
@@ -10829,7 +11053,7 @@ ${pageUrl}` : text)
             const resp = await fetch(cfg.proxyUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ action: 'tts', text: cleanText, voice: 'Kore' })
+              body: JSON.stringify({ action: 'tts', text: cleanText, voice: voiceName, style })
             });
             const data = await resp.json().catch(() => ({}));
             if (!resp.ok) {
@@ -10850,14 +11074,17 @@ ${pageUrl}` : text)
             provider = data.provider || 'gemini';
           } else if (cfg.apiKey) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_TTS_MODEL}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+            const stylePrefix = style === 'tour'
+              ? 'Прочитай тепло, выразительно и с живыми паузами, как увлекательный минский экскурсовод на прогулке:\n'
+              : 'Прочитай бодро, дружелюбно и естественно, как живой собеседник:\n';
             const resp = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                contents: [{ role: 'user', parts: [{ text: cleanText }] }],
+                contents: [{ role: 'user', parts: [{ text: stylePrefix + cleanText }] }],
                 generationConfig: {
                   responseModalities: ['AUDIO'],
-                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } }
+                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
                 }
               })
             });
@@ -10874,31 +11101,27 @@ ${pageUrl}` : text)
 
           const blob = base64ToAudioBlob(audioBase64, mimeType);
           const blobUrl = URL.createObjectURL(blob);
-          putInMemoryTtsCache(cleanText, blobUrl);
-          idbPutTtsClip(cleanText, blob, provider);
-          return blobUrl;
+          putInMemoryTtsCache(cacheKey, { url: blobUrl, provider });
+          idbPutTtsClip(cacheKey, blob, provider);
+          return { url: blobUrl, provider, fromCache: false };
         })();
 
-        _ttsInFlight.set(cleanText, job);
+        _ttsInFlight.set(cacheKey, job);
         try {
           return await job;
         } finally {
-          _ttsInFlight.delete(cleanText);
+          _ttsInFlight.delete(cacheKey);
         }
       }
 
-      async function speakMinskText(rawText, { userInitiated = false, triggerBtn = null } = {}) {
+      async function speakMinskText(rawText, { userInitiated = false, triggerBtn = null, style = 'chat', onFinish = null } = {}) {
         if (!isAiEnabled()) return;
-        const clean = sanitizeAiDisplayText(rawText)
-          .replace(/\*\*/g, '')
-          .replace(/[✨🎯🗺️🏘️🛣️🏛️📍🔊🎙️📅↻•]/g, '')
-          .trim()
-          .slice(0, 680);
+        const clean = prepareMinskTtsText(rawText);
         if (!clean) return;
 
-        // Clicking the currently active/loading button stops it cleanly
-        if (triggerBtn && _activeTtsBtn === triggerBtn) {
-          stopActiveTts();
+        // Clicking the currently active button toggles Pause / Resume instead of losing place
+        if (triggerBtn && _activeTtsBtn === triggerBtn && _ttsPlayer.src && _ttsPlayer.src !== _SILENT_WAV_URI) {
+          togglePauseActiveTts();
           return;
         }
 
@@ -10907,44 +11130,62 @@ ${pageUrl}` : text)
         if (userInitiated) unlockSpeechSynthesis();
 
         const mySeq = _ttsSeq;
+        _ttsActiveContext = style === 'tour' ? 'tour' : 'chat';
         if (triggerBtn) {
           _activeTtsBtn = triggerBtn;
           triggerBtn.textContent = '⏳ Озвучиваю…';
         }
+        setTtsStatusBadge('⏳ Готовлю голос…');
 
         try {
-          const audioUrl = await fetchGeminiTtsAudioUrl(clean);
+          const audioRes = await fetchGeminiTtsAudio(clean, style);
           // Stale request check: NEVER allow overlapping voices!
           if (mySeq !== _ttsSeq) return;
 
+          const badgeText = audioRes.provider === 'fallback'
+            ? (audioRes.fromCache ? '🔊 Запасной • кэш' : '🔊 Запасной голос')
+            : (audioRes.fromCache ? '✨ Студийный • кэш' : '✨ Студийный ИИ');
+
           _ttsPlayer.onended = () => {
             if (mySeq === _ttsSeq) {
+              _ttsPaused = false;
               if (_activeTtsBtn) {
                 _activeTtsBtn.textContent = '🔊 Озвучить';
                 _activeTtsBtn = null;
               }
+              syncTourPauseBtn();
+              if (typeof onFinish === 'function') onFinish();
             }
           };
           _ttsPlayer.onerror = () => {
             if (mySeq === _ttsSeq) {
+              _ttsPaused = false;
               if (_activeTtsBtn) {
                 _activeTtsBtn.textContent = '🔊 Озвучить';
                 _activeTtsBtn = null;
               }
+              setTtsStatusBadge('');
+              syncTourPauseBtn();
               if (userInitiated) showToast('Не удалось воспроизвести аудио', 'info');
             }
           };
 
-          _ttsPlayer.src = audioUrl;
+          _ttsPlayer.src = audioRes.url;
           _ttsPlayer.currentTime = 0;
-          if (triggerBtn && _activeTtsBtn === triggerBtn) triggerBtn.textContent = '⏹ Стоп';
+          _ttsPlayer.playbackRate = getSelectedAiVoiceRate();
+          if (triggerBtn && _activeTtsBtn === triggerBtn) triggerBtn.textContent = '⏸ Пауза';
+          setTtsStatusBadge(badgeText);
           await _ttsPlayer.play();
+          syncTourPauseBtn();
         } catch (err) {
           if (mySeq !== _ttsSeq) return;
+          _ttsPaused = false;
           if (triggerBtn && _activeTtsBtn === triggerBtn) {
             triggerBtn.textContent = '🔊 Озвучить';
             _activeTtsBtn = null;
           }
+          setTtsStatusBadge('');
+          syncTourPauseBtn();
           const msg = String(err && err.message ? err.message : '');
           if (msg === 'NEED_WORKER_UPDATE') {
             if (userInitiated) showToast('Обновите код в Cloudflare, чтобы заработала живая озвучка', 'info');
@@ -10956,12 +11197,22 @@ ${pageUrl}` : text)
         }
       }
 
-      function cleanTtsText(rawText) {
-        return sanitizeAiDisplayText(rawText)
-          .replace(/\*\*/g, '')
-          .replace(/[✨🎯🗺️🏘️🛣️🏛️📍🔊🎙️📅↻•]/g, '')
-          .trim()
-          .slice(0, 680);
+      function scheduleTourAutoAdvance() {
+        clearTourAutoAdvance();
+        if (!state.prefs.tourAutoAdvance || !state.prefs.aiVoiceOut) return;
+        if (!Array.isArray(atlasTourStops) || !atlasTourStops.length) return;
+        if (atlasTourIndex >= atlasTourStops.length - 1) {
+          showToast('Экскурсия завершена — можно закрепить в викторине!', 'ok');
+          return;
+        }
+        _tourAutoTimer = setTimeout(() => {
+          _tourAutoTimer = null;
+          if (!state.prefs.tourAutoAdvance || !state.prefs.aiVoiceOut || !atlasTourStops.length) return;
+          if (atlasTourIndex < atlasTourStops.length - 1) {
+            atlasTourIndex += 1;
+            renderAtlasTourStop();
+          }
+        }, 1100);
       }
 
       let _ttsRateLimitedUntil = 0;
@@ -10974,25 +11225,50 @@ ${pageUrl}` : text)
         if (Date.now() < _ttsRateLimitedUntil) return;
         const st = atlasTourStops[nextIdx];
         if (!st || !st.obj) return;
-        const txt = cleanTtsText(`${st.obj.name}. ${st.story}`);
-        if (!txt || _ttsBlobCache.has(txt)) return;
+        const txt = prepareMinskTtsText(`${st.obj.name}. ${st.story}`);
+        const cacheKey = `${getSelectedAiVoice()}::tour::${txt}`;
+        if (!txt || _ttsBlobCache.has(cacheKey)) return;
         const myPrefetch = ++_tourPrefetchSeq;
         // Wait 3.5s while current stop plays, then gently preload ONLY the single next stop
         _tourPrefetchTimer = setTimeout(async () => {
           if (myPrefetch !== _tourPrefetchSeq || !state.prefs.aiVoiceOut || !atlasTourStops.length) return;
-          if (Date.now() < _ttsRateLimitedUntil || _ttsBlobCache.has(txt)) return;
+          if (Date.now() < _ttsRateLimitedUntil || _ttsBlobCache.has(cacheKey)) return;
           try {
-            await fetchGeminiTtsAudioUrl(txt);
+            await fetchGeminiTtsAudio(txt, 'tour');
           } catch (e) {}
         }, 3500);
       }
 
       function syncAiVoiceUI() {
         const on = Boolean(state.prefs.aiVoiceOut);
+        const aiOn = isAiEnabled();
         const tgl = document.getElementById('toggle-ai-voice');
         if (tgl) tgl.checked = on;
         const row = document.getElementById('settings-ai-voice-row');
-        if (row) row.classList.toggle('hidden', !isAiEnabled());
+        if (row) row.classList.toggle('hidden', !aiOn);
+        const panel = document.getElementById('settings-ai-voice-panel');
+        if (panel) panel.classList.toggle('hidden', !aiOn);
+
+        const selVoice = document.getElementById('select-ai-voice');
+        if (selVoice) selVoice.value = getSelectedAiVoice();
+        const curRate = getSelectedAiVoiceRate();
+        document.querySelectorAll('.tts-rate-btn').forEach((b) => {
+          const r = Number(b.getAttribute('data-tts-rate'));
+          const active = Math.abs(r - curRate) < 0.01;
+          b.className = active
+            ? 'tts-rate-btn px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-indigo-600 text-white border border-indigo-600 transition'
+            : 'tts-rate-btn px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-white dark:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-indigo-400 transition';
+        });
+
+        const autoBtn = document.getElementById('btn-tour-auto');
+        if (autoBtn) {
+          const autoOn = Boolean(state.prefs.tourAutoAdvance);
+          autoBtn.className = autoOn
+            ? 'px-2 py-1 rounded-xl text-[10.5px] font-bold bg-indigo-600 text-white shadow-sm transition'
+            : 'px-2 py-1 rounded-xl text-[10.5px] font-bold text-slate-500 bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition';
+          autoBtn.textContent = autoOn ? 'Авто ✓' : 'Авто';
+        }
+
         [document.getElementById('btn-ai-guide-voice'), document.getElementById('btn-tour-voice')].forEach((btn) => {
           if (!btn) return;
           btn.className = on
@@ -11002,6 +11278,8 @@ ${pageUrl}` : text)
             ? '<i data-lucide="volume-2" class="w-4 h-4"></i>'
             : '<i data-lucide="volume-x" class="w-4 h-4"></i>';
         });
+        syncTourPauseBtn();
+        refreshTtsCacheCountUI();
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
@@ -11017,6 +11295,60 @@ ${pageUrl}` : text)
           showToast(state.prefs.aiVoiceOut ? 'Озвучка ИИ включена' : 'Озвучка ИИ выключена', 'info');
         });
       }
+      const selAiVoiceEl = document.getElementById('select-ai-voice');
+      if (selAiVoiceEl) {
+        selAiVoiceEl.addEventListener('change', (e) => {
+          playTone('click');
+          state.prefs.aiVoiceName = e.target.value || 'Kore';
+          savePrefs();
+          stopActiveTts();
+          showToast('Голос диктора обновлён', 'info');
+        });
+      }
+      document.querySelectorAll('.tts-rate-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          const r = Number(btn.getAttribute('data-tts-rate')) || 1;
+          state.prefs.aiVoiceRate = r;
+          savePrefs();
+          try { _ttsPlayer.playbackRate = r; } catch (e) {}
+          syncAiVoiceUI();
+        });
+      });
+      const btnClearTtsCache = document.getElementById('btn-clear-tts-cache');
+      if (btnClearTtsCache) {
+        btnClearTtsCache.addEventListener('click', async () => {
+          playTone('click');
+          await clearAllTtsCache();
+          showToast('Кэш озвучки очищен', 'info');
+        });
+      }
+      const btnTourPause = document.getElementById('btn-tour-pause');
+      if (btnTourPause) {
+        btnTourPause.addEventListener('click', () => {
+          playTone('click');
+          togglePauseActiveTts();
+        });
+      }
+      const btnTourAuto = document.getElementById('btn-tour-auto');
+      if (btnTourAuto) {
+        btnTourAuto.addEventListener('click', () => {
+          playTone('click');
+          state.prefs.tourAutoAdvance = !state.prefs.tourAutoAdvance;
+          if (state.prefs.tourAutoAdvance && !state.prefs.aiVoiceOut) {
+            state.prefs.aiVoiceOut = true;
+            unlockSpeechSynthesis();
+          }
+          savePrefs();
+          syncAiVoiceUI();
+          if (state.prefs.tourAutoAdvance) {
+            showToast('Автогид включён: карта сама перейдёт к следующей точке', 'info');
+          } else {
+            clearTourAutoAdvance();
+            showToast('Автогид выключен', 'info');
+          }
+        });
+      }
       const btnGuideVoice = document.getElementById('btn-ai-guide-voice');
       if (btnGuideVoice) {
         btnGuideVoice.addEventListener('click', () => {
@@ -11029,7 +11361,7 @@ ${pageUrl}` : text)
             showToast('Автоозвучка ответов включена', 'info');
             const lastAi = [...aiGuideHistory].reverse().find((m) => m.role === 'ai' && !m.pending);
             if (lastAi && lastAi.text) {
-              speakMinskText(lastAi.text, { userInitiated: true });
+              speakMinskText(lastAi.text, { userInitiated: true, style: 'chat' });
             }
           } else {
             stopActiveTts();
@@ -11049,11 +11381,16 @@ ${pageUrl}` : text)
             showToast('Озвучка экскурсии включена', 'info');
             const curStop = atlasTourStops[atlasTourIndex];
             if (curStop && curStop.obj) {
-              speakMinskText(`${curStop.obj.name}. ${curStop.story}`, { userInitiated: true });
+              speakMinskText(`${curStop.obj.name}. ${curStop.story}`, {
+                userInitiated: true,
+                style: 'tour',
+                onFinish: () => scheduleTourAutoAdvance()
+              });
             }
             prefetchNextTourStop(atlasTourIndex + 1);
           } else {
             _tourPrefetchSeq += 1;
+            clearTourAutoAdvance();
             stopActiveTts();
             showToast('Озвучка экскурсии выключена', 'info');
           }
