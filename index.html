@@ -669,7 +669,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.91</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.91.1</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -823,7 +823,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.91</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.91.1</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -2193,12 +2193,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.91"></script>
+  <script src="./minsk-data.js?v=0.91.1"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.91';
+      const APP_VERSION = '0.91.1';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -9285,7 +9285,7 @@ ${pageUrl}` : text)
       });
 
       // =======================================================================
-      // AI SUITE (GEMINI) v0.91:
+      // AI SUITE (GEMINI) v0.91.1:
       // 1) Confusion pairs + response speed & staleness telemetry
       // 2) Session-to-session progress memory
       // 3) AI-curated personal mini-round (ROUND_IDS)
@@ -10207,7 +10207,7 @@ ${pageUrl}` : text)
         });
       }
       // =======================================================================
-      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.91)
+      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.91.1)
       // =======================================================================
       const AI_DIFFS_KEY = 'minskge_ai_diffs_v1';
       let aiDiffsMemCache = null;
@@ -10767,7 +10767,7 @@ ${pageUrl}` : text)
       }
 
       // =======================================================================
-      // AI v0.91: AUTO-RETRY, PERSISTENT CHAT, VOICE CONTROL, CLICKABLE PLACES, WEEKLY PLAN
+      // AI v0.91.1: AUTO-RETRY, PERSISTENT CHAT, VOICE CONTROL, CLICKABLE PLACES, WEEKLY PLAN
       // =======================================================================
       const AI_GUIDE_CHAT_KEY = 'minskge_ai_guide_chat_v1';
       const AI_WEEKLY_PLAN_KEY = 'minskge_ai_weekly_plan_v1';
@@ -10851,7 +10851,7 @@ ${pageUrl}` : text)
         }
       };
 
-      // 3) Voice Output v0.91: Minsk Pronunciation Dictionary, Voice/Speed Picker, Tour Style, Pause/Resume, Auto-Guide & Cache Manager
+      // 3) Voice Output v0.91.1: Minsk Pronunciation Dictionary, Voice/Speed Picker, Tour Style, Pause/Resume, Auto-Guide & Cache Manager
       const AI_TTS_MODEL = 'gemini-3.8-flash-tts';
       const _ttsBlobCache = new Map();
       const _ttsInFlight = new Map();
@@ -11041,6 +11041,53 @@ ${pageUrl}` : text)
         [/Янк([ие])/gi, 'Я́нк$1'],
         [/Брыл([яею])/gi, 'Бры́л$1'],
         [/Привокзальн(ая|ой|ую)/gi, 'Привокза́льн$1'],
+        [/Брилевич([иа]|ах|ей)/gi, 'Бриле́вич$1'],
+        [/Петровщин([аеуы]|ой)/gi, 'Петро́вщин$1'],
+        [/Медвежин([оеау])/gi, 'Медве́жин$1'],
+        [/Веснянк([аеиу]|ой)/gi, 'Весня́нк$1'],
+        [/Лебяж(ий|ьем|ьего)/gi, 'Лебя́ж$1'],
+        [/Ангарск(ая|ой|ую)/gi, 'Анга́рск$1'],
+        [/Слепянк([аеиу]|ой)/gi, 'Слепя́нк$1'],
+        [/Слепянск(ая|ой|ую)/gi, 'Слепя́нск$1'],
+        [/Новинк([иа]|ах)/gi, 'Нови́нк$1'],
+        [/Ржав(ец|це|ца)/gi, 'Ржа́в$1'],
+        [/Харьковск(ая|ой|ую)/gi, 'Ха́рьковск$1'],
+        [/Богданович([аеу]?)/gi, 'Богдано́вич$1'],
+        [/Сурганов([аеу])/gi, 'Сурга́нов$1'],
+        [/Орловск(ая|ой|ую)/gi, 'Орло́вск$1'],
+        [/Тимирязев([аеу])/gi, 'Тимиря́зев$1'],
+        [/Маяковск(ого|ому)/gi, 'Маяко́вск$1'],
+        [/Кижеватов([аеу])/gi, 'Кижева́тов$1'],
+        [/Ванеев([аеу])/gi, 'Ване́ев$1'],
+        [/Денисовск(ая|ой|ую)/gi, 'Дени́совск$1'],
+        [/Ташкентск(ая|ой|ую)/gi, 'Ташке́нтск$1'],
+        [/Долгобродск(ая|ой|ую)/gi, 'Долгобро́дск$1'],
+        [/Козлов([аеу])/gi, 'Козло́в$1'],
+        [/Шарангович([аеу]?)/gi, 'Шаранго́вич$1'],
+        [/Горецк(ого|ому)/gi, 'Горе́цк$1'],
+        [/Логойск(ий|ого|ом)/gi, 'Лого́йск$1'],
+        [/Долгиновск(ий|ого|ом)/gi, 'Долги́новск$1'],
+        [/Борисовск(ий|ого|ом)/gi, 'Бори́совск$1'],
+        [/Казинц([аеу])/gi, 'Казинца́'.replace('а́', '') + '$1́'],
+        [/Филимонов([аеу])/gi, 'Филимо́нов$1'],
+        [/Куйбышев([аеу])/gi, 'Ку́йбышев$1'],
+        [/Хоружей/gi, 'Хору́жей'],
+        [/Ольшевск(ого|ому)/gi, 'Ольше́вск$1'],
+        [/Есенин([аеу])/gi, 'Есе́нин$1'],
+        [/Плеханов([аеу])/gi, 'Плеха́нов$1'],
+        [/Уборевич([аеу]?)/gi, 'Уборе́вич$1'],
+        [/Калиновск(ого|ому)/gi, 'Калино́вск$1'],
+        [/Каменногорск(ая|ой|ую)/gi, 'Каменного́рск$1'],
+        [/Франтишк([аеу])/gi, 'Франти́шк$1'],
+        [/Богушевич([аеу]?)/gi, 'Богуше́вич$1'],
+        [/Мясников([аеу])/gi, 'Мяснико́в$1'],
+        [/Запорожск(ая|ой|ую)/gi, 'Запоро́жск$1'],
+        [/Челюскинц(ев|ам)/gi, 'Челю́скинц$1'],
+        [/Купаловск(ая|ой|ую)/gi, 'Купа́ловск$1'],
+        [/Зеленолужск(ая|ой|ую)/gi, 'Зеленолу́жск$1'],
+        [/Неморшанск(ий|ого|ом)/gi, 'Неморша́нск$1'],
+        [/Дрозд(ы|ах)/gi, 'Дрозд$1́'],
+        [/Тивали/gi, 'Ти́вали'],
       ];
 
       function prepareMinskTtsText(rawText) {
@@ -11208,7 +11255,7 @@ ${pageUrl}` : text)
 
       async function fetchGeminiTtsAudio(cleanText, style = 'chat') {
         const voiceName = getSelectedAiVoice();
-        const cacheKey = `v4::${voiceName}::${style}::${cleanText}`;
+        const cacheKey = `v5::${voiceName}::${style}::${cleanText}`;
         if (_ttsBlobCache.has(cacheKey)) {
           const hit = _ttsBlobCache.get(cacheKey);
           appendAiLog({ kind: 'tts', provider: `${hit.provider} (кэш памяти)`, ok: true, ms: 0, request: `[Голос: ${voiceName}, стиль: ${style}]\n${cleanText}`, response: 'Взято мгновенно из памяти вкладки (0 запросов в сеть)' });
@@ -11429,7 +11476,7 @@ ${pageUrl}` : text)
         const st = atlasTourStops[nextIdx];
         if (!st || !st.obj) return;
         const txt = prepareMinskTtsText(`${st.obj.name}. ${st.story}`);
-        const cacheKey = `v4::${getSelectedAiVoice()}::tour::${txt}`;
+        const cacheKey = `v5::${getSelectedAiVoice()}::tour::${txt}`;
         if (!txt || _ttsBlobCache.has(cacheKey)) return;
         const myPrefetch = ++_tourPrefetchSeq;
         // Wait 3.5s while current stop plays, then gently preload ONLY the single next stop
