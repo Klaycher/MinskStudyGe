@@ -1,15 +1,24 @@
-// MinskGe — Посредник для Gemini API + 3-уровневая озвучка (Gemini -> SpeechifyAI Simba 3.5 -> запасной голос)
+// MinskGe — Посредник для Gemini API + 3-уровневая озвучка (Gemini -> SpeechifyAI Simba 3.5 [нативные русские голоса] -> запасной голос)
 // Секреты в Cloudflare (Settings -> Variables and Secrets):
 // 1. GEMINI_API_KEY (обязательно — для текста и голоса Gemini)
-// 2. SPEECHIFY_API_KEY (по желанию — бесплатный ключ с platform.speechify.ai для красивого нейроголоса)
+// 2. SPEECHIFY_API_KEY (по желанию — бесплатный ключ с platform.speechify.ai для красивого русского нейроголоса)
 
 const GEMINI_TEXT_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_TTS_MODEL = 'gemini-3.8-flash-tts';
 const ALLOWED_VOICES = new Set(['Kore', 'Aoede', 'Puck', 'Charon', 'Fenrir', 'Leda', 'Zephyr', 'Orus']);
-const MALE_VOICES = new Set(['Puck', 'Charon', 'Fenrir', 'Orus']);
 
+// Официальные нативные русские (ru-RU) голоса SpeechifyAI Simba 3.5
 const SPEECHIFY_API_BASE = 'https://eu.api.speechify.ai';
-let _cachedSpeechifyVoices = null;
+const SPEECHIFY_RU_VOICE_MAP = {
+  Kore: 'vasilisa',   // Василиса (женский, ru-RU)
+  Aoede: 'vasilisa',  // Василиса (женский, ru-RU)
+  Leda: 'vasilisa',
+  Zephyr: 'vasilisa',
+  Puck: 'savva',      // Алексей / savva (мужской, ru-RU)
+  Charon: 'tikhon',   // Владимир / tikhon (мужской, ru-RU)
+  Fenrir: 'tikhon',   // Владимир / tikhon (мужской, ru-RU)
+  Orus: 'savva',
+};
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -28,56 +37,11 @@ function stripCombiningStress(str) {
   return String(str || '').replace(/\u0301/g, '');
 }
 
-async function resolveSpeechifyRussianVoice(apiKey, preferMale) {
-  if (!_cachedSpeechifyVoices) {
-    let list = [];
-    try {
-      const r = await fetch(`${SPEECHIFY_API_BASE}/v1/voices?type=shared&locale=ru&model=simba-3.5&limit=50`, {
-        headers: { Authorization: `Bearer ${apiKey}` },
-      });
-      if (r.ok) {
-        const data = await r.json();
-        list = Array.isArray(data) ? data : (Array.isArray(data?.voices) ? data.voices : []);
-      }
-    } catch (e) {}
-
-    if (!list.length) {
-      try {
-        const r2 = await fetch(`${SPEECHIFY_API_BASE}/v1/voices?type=shared&limit=100`, {
-          headers: { Authorization: `Bearer ${apiKey}` },
-        });
-        if (r2.ok) {
-          const data2 = await r2.json();
-          const all = Array.isArray(data2) ? data2 : (Array.isArray(data2?.voices) ? data2.voices : []);
-          const ruOnly = all.filter((v) => {
-            const loc = String(v?.locale || v?.language || '').toLowerCase();
-            return loc.startsWith('ru');
-          });
-          list = ruOnly.length ? ruOnly : all;
-        }
-      } catch (e) {}
-    }
-
-    const female = list.find((v) => String(v?.gender || '').toLowerCase() === 'female') || list[0] || null;
-    const male = list.find((v) => String(v?.gender || '').toLowerCase() === 'male') || list[0] || null;
-    if (female || male) {
-      _cachedSpeechifyVoices = {
-        femaleId: female?.id || male?.id || '',
-        maleId: male?.id || female?.id || '',
-      };
-    }
-  }
-
-  if (!_cachedSpeechifyVoices) return '';
-  return preferMale ? (_cachedSpeechifyVoices.maleId || _cachedSpeechifyVoices.femaleId) : (_cachedSpeechifyVoices.femaleId || _cachedSpeechifyVoices.maleId);
-}
-
-async function synthesizeSpeechifyTts(text, apiKey, preferMale) {
+async function synthesizeSpeechifyTts(text, apiKey, geminiVoiceName) {
   const cleanText = stripCombiningStress(text).trim();
   if (!cleanText) return null;
 
-  const voiceId = await resolveSpeechifyRussianVoice(apiKey, preferMale);
-  if (!voiceId) throw new Error('Speechify: не найден русский голос');
+  const voiceId = SPEECHIFY_RU_VOICE_MAP[geminiVoiceName] || 'vasilisa';
 
   const resp = await fetch(`${SPEECHIFY_API_BASE}/v1/audio/speech`, {
     method: 'POST',
@@ -239,13 +203,12 @@ export default {
     try {
       const body = await request.json();
 
-      // Режим 1: Озвучка (1. Gemini 3.8 Flash TTS -> 2. SpeechifyAI Simba 3.5 -> 3. Запасной русский голос)
+      // Режим 1: Озвучка (1. Gemini 3.8 Flash TTS -> 2. SpeechifyAI Simba 3.5 [нативные ru-RU голоса] -> 3. Запасной голос)
       if (body && body.action === 'tts') {
         const text = String(body.text || '').trim().slice(0, 750);
         if (!text) return jsonResp({ error: 'Пустой текст для озвучки' }, 400);
         const rawVoice = String(body.voice || 'Kore').trim();
         const voiceName = ALLOWED_VOICES.has(rawVoice) ? rawVoice : 'Kore';
-        const preferMale = MALE_VOICES.has(voiceName);
         const style = String(body.style || '').trim();
 
         let geminiPrompt = text;
@@ -297,10 +260,10 @@ export default {
           }
         }
 
-        // Уровень 2: Бесплатный нейроголос SpeechifyAI (Simba 3.5, 333K-500K символов/мес)
+        // Уровень 2: Бесплатный нативный русский нейроголос SpeechifyAI (vasilisa / tikhon / savva)
         if (env.SPEECHIFY_API_KEY) {
           try {
-            const speechifyAudio = await synthesizeSpeechifyTts(text, env.SPEECHIFY_API_KEY, preferMale);
+            const speechifyAudio = await synthesizeSpeechifyTts(text, env.SPEECHIFY_API_KEY, voiceName);
             if (speechifyAudio && speechifyAudio.audioBase64) {
               return jsonResp(speechifyAudio);
             }
