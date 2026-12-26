@@ -669,7 +669,7 @@
           class="glass-panel shadow-glass rounded-2xl px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 hover:bg-white dark:hover:bg-slate-800 transition active:scale-95">
           <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">M</span>
           <div class="text-left min-w-0">
-            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.88</span></div>
+            <div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-bold leading-tight tracking-tight truncate">MinskGe</span><span id="brand-version-badge" title="Нажмите, чтобы проверить обновление" class="cursor-pointer hover:opacity-80 transition px-1.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[9px] font-bold leading-none">v0.90</span></div>
             <div id="mode-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">География Минска</div>
           </div>
         </button>
@@ -823,7 +823,7 @@
           <div id="settings-popover" class="hidden absolute right-0 mt-2 w-72 max-h-[80dvh] overflow-y-auto thin-scroll glass-panel shadow-glass-lg rounded-2xl p-3.5 text-xs space-y-3 z-[560]">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Оформление</span>
-              <span class="text-[10px] font-semibold text-slate-400">v0.88</span>
+              <span class="text-[10px] font-semibold text-slate-400">v0.90</span>
             </div>
 
             <!-- 3-way Theme Selector -->
@@ -993,6 +993,13 @@
                   <button id="btn-clear-tts-cache" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">Очистить кэш</button>
                 </div>
               </div>
+              <button id="btn-open-ai-log" type="button" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 mb-1.5 rounded-xl bg-slate-100/70 dark:bg-zinc-900/70 hover:bg-slate-200/70 dark:hover:bg-white/10 border border-slate-200/70 dark:border-white/10 transition text-left">
+                <span class="flex items-center gap-2 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                  <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i>
+                  <span>Лог запросов ИИ</span>
+                </span>
+                <span id="ai-log-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300">0</span>
+              </button>
               <details id="ai-settings-details" class="rounded-xl bg-slate-100/70 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-white/10 overflow-hidden">
                 <summary class="cursor-pointer list-none flex items-center justify-between gap-2 px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-white/10 transition font-semibold">
                   <span class="flex items-center gap-2">
@@ -1678,6 +1685,42 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- AI REQUESTS & RESPONSES LOG MODAL (v0.90)                             -->
+  <!-- ===================================================================== -->
+  <div id="ai-log-modal" class="hidden fixed inset-0 z-[720] flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-sm">
+    <div class="glass-panel shadow-glass-lg rounded-t-3xl sm:rounded-3xl w-full sm:max-w-lg h-[84dvh] sm:h-[640px] max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="scroll-text" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <h2 class="text-sm font-extrabold leading-tight truncate">Лог запросов ИИ</h2>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Промпты, озвучка и ответы серверов</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btn-ai-log-copy" type="button" title="Скопировать лог" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-ai-log-clear" type="button" title="Очистить лог" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-ai-log-close" type="button" class="p-1.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="px-3 py-2 border-b border-slate-200/60 dark:border-white/10 flex items-center gap-1.5 shrink-0">
+        <button type="button" data-log-filter="all" class="ai-log-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-600 text-white transition">Все</button>
+        <button type="button" data-log-filter="text" class="ai-log-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 transition">📝 Текст</button>
+        <button type="button" data-log-filter="tts" class="ai-log-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 transition">🔊 Озвучка</button>
+      </div>
+      <div id="ai-log-list" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- AI GUIDE MINI-CHAT MODAL                                              -->
   <!-- ===================================================================== -->
   <div id="ai-guide-modal" class="hidden fixed inset-0 z-[660] flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/45 dark:bg-slate-950/70 backdrop-blur-sm">
@@ -2150,12 +2193,12 @@
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.470.0/dist/umd/lucide.min.js"></script>
-  <script src="./minsk-data.js?v=0.88"></script>
+  <script src="./minsk-data.js?v=0.90"></script>
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '0.88';
+      const APP_VERSION = '0.90';
       let TG = null;
       let IS_TG = false;
       let tgInitialized = false;
@@ -9242,7 +9285,7 @@ ${pageUrl}` : text)
       });
 
       // =======================================================================
-      // AI SUITE (GEMINI) v0.88:
+      // AI SUITE (GEMINI) v0.90:
       // 1) Confusion pairs + response speed & staleness telemetry
       // 2) Session-to-session progress memory
       // 3) AI-curated personal mini-round (ROUND_IDS)
@@ -9607,50 +9650,169 @@ ${pageUrl}` : text)
         };
       }
 
+      // AI Request/Response Log (v0.90)
+      const AI_LOG_STORAGE_KEY = 'minskge_ai_log_v1';
+      const AI_LOG_MAX_ENTRIES = 50;
+      let _aiLogEntries = [];
+      let _aiLogFilter = 'all';
+
+      function loadAiLogEntries() {
+        try {
+          const raw = localStorage.getItem(AI_LOG_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          _aiLogEntries = Array.isArray(parsed) ? parsed.slice(0, AI_LOG_MAX_ENTRIES) : [];
+        } catch (e) {
+          _aiLogEntries = [];
+        }
+      }
+
+      function saveAiLogEntries() {
+        try {
+          localStorage.setItem(AI_LOG_STORAGE_KEY, JSON.stringify(_aiLogEntries.slice(0, AI_LOG_MAX_ENTRIES)));
+        } catch (e) {}
+      }
+
+      function syncAiLogBadge() {
+        const badge = document.getElementById('ai-log-badge');
+        if (badge) badge.textContent = String(_aiLogEntries.length);
+      }
+
+      function appendAiLog(entry) {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        _aiLogEntries.unshift({
+          id: Date.now() + Math.random(),
+          time: timeStr,
+          kind: entry.kind || 'text',
+          provider: String(entry.provider || ''),
+          ok: entry.ok !== false,
+          ms: typeof entry.ms === 'number' ? Math.round(entry.ms) : null,
+          request: String(entry.request || '').slice(0, 4500),
+          response: String(entry.response || '').slice(0, 4500),
+        });
+        if (_aiLogEntries.length > AI_LOG_MAX_ENTRIES) _aiLogEntries.length = AI_LOG_MAX_ENTRIES;
+        saveAiLogEntries();
+        syncAiLogBadge();
+        const modal = document.getElementById('ai-log-modal');
+        if (modal && !modal.classList.contains('hidden')) renderAiLogModal();
+      }
+
+      function escapeLogHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderAiLogModal() {
+        const list = document.getElementById('ai-log-list');
+        if (!list) return;
+        document.querySelectorAll('.ai-log-filter-btn').forEach((b) => {
+          const active = b.getAttribute('data-log-filter') === _aiLogFilter;
+          b.className = active
+            ? 'ai-log-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-600 text-white transition'
+            : 'ai-log-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 transition';
+        });
+        const items = _aiLogEntries.filter((it) => _aiLogFilter === 'all' || it.kind === _aiLogFilter);
+        if (!items.length) {
+          list.innerHTML = '<div class="py-10 text-center text-slate-400 text-xs">Пока нет записей. Задайте вопрос гиду или включите озвучку — запросы появятся здесь.</div>';
+          return;
+        }
+        list.innerHTML = items.map((it) => {
+          const kindBadge = it.kind === 'tts'
+            ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300">🔊 Озвучка</span>'
+            : '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">📝 Текст</span>';
+          const statusCls = it.ok
+            ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300'
+            : 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300';
+          const statusLabel = it.provider || (it.ok ? 'OK' : 'Ошибка');
+          const msStr = it.ms !== null ? `<span class="text-[10px] text-slate-400">${it.ms} мс</span>` : '';
+          return `
+            <div class="rounded-2xl p-2.5 bg-white/80 dark:bg-zinc-900/80 border border-slate-200/70 dark:border-white/10 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-mono text-slate-400">${escapeLogHtml(it.time)}</span>
+                  ${kindBadge}
+                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${statusCls}">${escapeLogHtml(statusLabel)}</span>
+                </div>
+                ${msStr}
+              </div>
+              <details open class="rounded-xl bg-slate-100/80 dark:bg-zinc-800/70 px-2.5 py-1.5">
+                <summary class="cursor-pointer text-[10.5px] font-bold text-slate-600 dark:text-slate-300">→ Отправлено</summary>
+                <pre class="mt-1 whitespace-pre-wrap break-words text-[10.5px] leading-snug text-slate-700 dark:text-slate-200 font-mono max-h-40 overflow-y-auto">${escapeLogHtml(it.request)}</pre>
+              </details>
+              <details open class="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/35 px-2.5 py-1.5">
+                <summary class="cursor-pointer text-[10.5px] font-bold text-indigo-700 dark:text-indigo-300">← Ответ</summary>
+                <pre class="mt-1 whitespace-pre-wrap break-words text-[10.5px] leading-snug text-slate-800 dark:text-slate-100 font-mono max-h-44 overflow-y-auto">${escapeLogHtml(it.response)}</pre>
+              </details>
+            </div>`;
+        }).join('');
+      }
+
+      loadAiLogEntries();
+      syncAiLogBadge();
+
       async function requestGeminiCoachText(prompt, maxTokens = 750) {
         const cfg = loadAiLocalConfig();
-        if (cfg.proxyUrl) {
-          const resp = await fetch(cfg.proxyUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt })
-          });
-          const data = await resp.json().catch(() => ({}));
-          if (!resp.ok) {
-            const rawErr = String(data.error || '');
-            if (/high demand|overloaded|503|temporarily/i.test(rawErr) || resp.status === 503) {
-              throw new Error('Сервер ИИ сейчас временно перегружен — попробуйте через пару секунд.');
+        const t0 = performance.now();
+        try {
+          if (cfg.proxyUrl) {
+            const resp = await fetch(cfg.proxyUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ prompt })
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              const rawErr = String(data.error || '');
+              let userErr = rawErr || `Ошибка сервера (${resp.status})`;
+              if (/high demand|overloaded|503|temporarily/i.test(rawErr) || resp.status === 503) {
+                userErr = 'Сервер ИИ сейчас временно перегружен — попробуйте через пару секунд.';
+              } else if (resp.status === 429) {
+                userErr = 'Слишком много запросов подряд — подождите несколько секунд.';
+              }
+              appendAiLog({ kind: 'text', provider: `Cloudflare HTTP ${resp.status}`, ok: false, ms: performance.now() - t0, request: prompt, response: rawErr || userErr });
+              throw new Error(userErr);
             }
-            if (resp.status === 429) {
-              throw new Error('Слишком много запросов подряд — подождите несколько секунд.');
+            if (!data.text) {
+              appendAiLog({ kind: 'text', provider: 'Cloudflare', ok: false, ms: performance.now() - t0, request: prompt, response: 'Пустой ответ' });
+              throw new Error('Сервер вернул пустой ответ');
             }
-            throw new Error(rawErr || `Ошибка сервера (${resp.status})`);
+            appendAiLog({ kind: 'text', provider: 'Gemini (Cloudflare)', ok: true, ms: performance.now() - t0, request: prompt, response: data.text });
+            return data.text;
           }
-          if (!data.text) throw new Error('Сервер вернул пустой ответ');
-          return data.text;
-        }
-        if (cfg.apiKey) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_DIRECT_MODEL}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.7, maxOutputTokens: maxTokens }
-            })
-          });
-          const data = await resp.json().catch(() => ({}));
-          if (!resp.ok) {
-            const rawMsg = data && data.error && data.error.message ? data.error.message : '';
-            if (resp.status === 400 || resp.status === 403) throw new Error('Неверный ключ Gemini или доступ ограничен.');
-            if (resp.status === 429) throw new Error('Превышен лимит запросов Gemini — попробуйте чуть позже.');
-            throw new Error(rawMsg || `Ошибка Gemini (${resp.status})`);
+          if (cfg.apiKey) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_DIRECT_MODEL}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.7, maxOutputTokens: maxTokens }
+              })
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              const rawMsg = data && data.error && data.error.message ? data.error.message : '';
+              let userErr = rawMsg || `Ошибка Gemini (${resp.status})`;
+              if (resp.status === 400 || resp.status === 403) userErr = 'Неверный ключ Gemini или доступ ограничен.';
+              else if (resp.status === 429) userErr = 'Превышен лимит запросов Gemini — попробуйте чуть позже.';
+              appendAiLog({ kind: 'text', provider: `Gemini HTTP ${resp.status}`, ok: false, ms: performance.now() - t0, request: prompt, response: rawMsg || userErr });
+              throw new Error(userErr);
+            }
+            const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
+            if (!text) {
+              appendAiLog({ kind: 'text', provider: 'Gemini', ok: false, ms: performance.now() - t0, request: prompt, response: 'Пустой ответ' });
+              throw new Error('Gemini вернул пустой ответ');
+            }
+            appendAiLog({ kind: 'text', provider: 'Gemini (прямой)', ok: true, ms: performance.now() - t0, request: prompt, response: text });
+            return text;
           }
-          const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
-          if (!text) throw new Error('Gemini вернул пустой ответ');
-          return text;
+          throw new Error('NO_CONFIG');
+        } catch (err) {
+          throw err;
         }
-        throw new Error('NO_CONFIG');
       }
 
       function parseAiCoachResponse(rawText, fallbackIds) {
@@ -10045,7 +10207,7 @@ ${pageUrl}` : text)
         });
       }
       // =======================================================================
-      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.88)
+      // AI MASTER TOGGLE + STAGE 1, 2, 3 FEATURES (v0.90)
       // =======================================================================
       const AI_DIFFS_KEY = 'minskge_ai_diffs_v1';
       let aiDiffsMemCache = null;
@@ -10593,7 +10755,7 @@ ${pageUrl}` : text)
       }
 
       // =======================================================================
-      // AI v0.88: AUTO-RETRY, PERSISTENT CHAT, VOICE CONTROL, CLICKABLE PLACES, WEEKLY PLAN
+      // AI v0.90: AUTO-RETRY, PERSISTENT CHAT, VOICE CONTROL, CLICKABLE PLACES, WEEKLY PLAN
       // =======================================================================
       const AI_GUIDE_CHAT_KEY = 'minskge_ai_guide_chat_v1';
       const AI_WEEKLY_PLAN_KEY = 'minskge_ai_weekly_plan_v1';
@@ -10677,7 +10839,7 @@ ${pageUrl}` : text)
         }
       };
 
-      // 3) Voice Output v0.88: Minsk Pronunciation Dictionary, Voice/Speed Picker, Tour Style, Pause/Resume, Auto-Guide & Cache Manager
+      // 3) Voice Output v0.90: Minsk Pronunciation Dictionary, Voice/Speed Picker, Tour Style, Pause/Resume, Auto-Guide & Cache Manager
       const AI_TTS_MODEL = 'gemini-3.8-flash-tts';
       const _ttsBlobCache = new Map();
       const _ttsInFlight = new Map();
@@ -11023,14 +11185,16 @@ ${pageUrl}` : text)
 
       async function fetchGeminiTtsAudio(cleanText, style = 'chat') {
         const voiceName = getSelectedAiVoice();
-        const cacheKey = `v2::${voiceName}::${style}::${cleanText}`;
+        const cacheKey = `v3::${voiceName}::${style}::${cleanText}`;
         if (_ttsBlobCache.has(cacheKey)) {
           const hit = _ttsBlobCache.get(cacheKey);
+          appendAiLog({ kind: 'tts', provider: `${hit.provider} (кэш памяти)`, ok: true, ms: 0, request: `[Голос: ${voiceName}, стиль: ${style}]\n${cleanText}`, response: 'Взято мгновенно из памяти вкладки (0 запросов в сеть)' });
           return { url: hit.url, provider: hit.provider, fromCache: true };
         }
         if (_ttsInFlight.has(cacheKey)) return _ttsInFlight.get(cacheKey);
 
         const job = (async () => {
+          const t0 = performance.now();
           // 1) Check persistent browser cache first (0 API quota!)
           const cachedRec = await idbGetTtsClip(cacheKey);
           if (cachedRec && cachedRec.blob) {
@@ -11039,6 +11203,8 @@ ${pageUrl}` : text)
             if (isStudio || isFreshFallback) {
               const cachedUrl = URL.createObjectURL(cachedRec.blob);
               putInMemoryTtsCache(cacheKey, { url: cachedUrl, provider: cachedRec.provider || 'gemini' });
+              const kb = (cachedRec.blob.size / 1024).toFixed(1);
+              appendAiLog({ kind: 'tts', provider: `${cachedRec.provider || 'gemini'} (кэш диска)`, ok: true, ms: performance.now() - t0, request: `[Голос: ${voiceName}, стиль: ${style}]\n${cleanText}`, response: `Взято из постоянного кэша (${kb} КБ, 0 запросов в сеть)` });
               return { url: cachedUrl, provider: cachedRec.provider || 'gemini', fromCache: true };
             }
           }
@@ -11058,6 +11224,7 @@ ${pageUrl}` : text)
             const data = await resp.json().catch(() => ({}));
             if (!resp.ok) {
               const rawErr = String(data.error || '');
+              appendAiLog({ kind: 'tts', provider: `Ошибка HTTP ${resp.status}`, ok: false, ms: performance.now() - t0, request: `[Голос: ${voiceName}, стиль: ${style}]\n${cleanText}`, response: rawErr || `HTTP ${resp.status}` });
               if (/пустой запрос/i.test(rawErr)) throw new Error('NEED_WORKER_UPDATE');
               if (resp.status === 429 || /quota|rate|resource_exhausted/i.test(rawErr)) {
                 _ttsRateLimitedUntil = Date.now() + 20000;
@@ -11072,6 +11239,17 @@ ${pageUrl}` : text)
             audioBase64 = data.audioBase64;
             mimeType = data.mimeType || 'audio/wav';
             provider = data.provider || 'gemini';
+            const approxKb = ((audioBase64.length * 0.75) / 1024).toFixed(1);
+            const usedVoice = data.voiceUsed ? `, диктор: ${data.voiceUsed}` : '';
+            const exactSent = data.sentText || cleanText;
+            appendAiLog({
+              kind: 'tts',
+              provider: `${provider}${usedVoice}`,
+              ok: true,
+              ms: performance.now() - t0,
+              request: `[Запрошен: ${voiceName}, стиль: ${style}]\n${exactSent}`,
+              response: `Аудио получено: ${mimeType}, ~${approxKb} КБ (сервис: ${provider}${usedVoice})`
+            });
           } else if (cfg.apiKey) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_TTS_MODEL}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
             const stylePrefix = style === 'tour'
@@ -11228,7 +11406,7 @@ ${pageUrl}` : text)
         const st = atlasTourStops[nextIdx];
         if (!st || !st.obj) return;
         const txt = prepareMinskTtsText(`${st.obj.name}. ${st.story}`);
-        const cacheKey = `v2::${getSelectedAiVoice()}::tour::${txt}`;
+        const cacheKey = `v3::${getSelectedAiVoice()}::tour::${txt}`;
         if (!txt || _ttsBlobCache.has(cacheKey)) return;
         const myPrefetch = ++_tourPrefetchSeq;
         // Wait 3.5s while current stop plays, then gently preload ONLY the single next stop
@@ -11250,6 +11428,8 @@ ${pageUrl}` : text)
         if (row) row.classList.toggle('hidden', !aiOn);
         const panel = document.getElementById('settings-ai-voice-panel');
         if (panel) panel.classList.toggle('hidden', !aiOn);
+        const logBtn = document.getElementById('btn-open-ai-log');
+        if (logBtn) logBtn.classList.toggle('hidden', !aiOn);
 
         const selVoice = document.getElementById('select-ai-voice');
         if (selVoice) selVoice.value = getSelectedAiVoice();
@@ -11323,6 +11503,64 @@ ${pageUrl}` : text)
           playTone('click');
           await clearAllTtsCache();
           showToast('Кэш озвучки очищен', 'info');
+        });
+      }
+      const btnOpenAiLog = document.getElementById('btn-open-ai-log');
+      const aiLogModalEl = document.getElementById('ai-log-modal');
+      if (btnOpenAiLog && aiLogModalEl) {
+        btnOpenAiLog.addEventListener('click', () => {
+          playTone('click');
+          renderAiLogModal();
+          aiLogModalEl.classList.remove('hidden');
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+      }
+      const btnCloseAiLog = document.getElementById('btn-ai-log-close');
+      if (btnCloseAiLog && aiLogModalEl) {
+        btnCloseAiLog.addEventListener('click', () => {
+          playTone('click');
+          aiLogModalEl.classList.add('hidden');
+        });
+      }
+      if (aiLogModalEl) {
+        aiLogModalEl.addEventListener('click', (e) => {
+          if (e.target === aiLogModalEl) aiLogModalEl.classList.add('hidden');
+        });
+      }
+      document.querySelectorAll('.ai-log-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          _aiLogFilter = btn.getAttribute('data-log-filter') || 'all';
+          renderAiLogModal();
+        });
+      });
+      const btnClearAiLog = document.getElementById('btn-ai-log-clear');
+      if (btnClearAiLog) {
+        btnClearAiLog.addEventListener('click', () => {
+          playTone('click');
+          _aiLogEntries = [];
+          saveAiLogEntries();
+          syncAiLogBadge();
+          renderAiLogModal();
+          showToast('Лог запросов очищен', 'info');
+        });
+      }
+      const btnCopyAiLog = document.getElementById('btn-ai-log-copy');
+      if (btnCopyAiLog) {
+        btnCopyAiLog.addEventListener('click', async () => {
+          playTone('click');
+          const items = _aiLogEntries.filter((it) => _aiLogFilter === 'all' || it.kind === _aiLogFilter);
+          if (!items.length) {
+            showToast('Лог пока пустой', 'info');
+            return;
+          }
+          const txt = items.map((it) => `[${it.time}] [${it.kind === 'tts' ? 'Озвучка' : 'Текст'}] [${it.provider}]${it.ms !== null ? ' (' + it.ms + ' мс)' : ''}\n-> ОТПРАВЛЕНО:\n${it.request}\n<- ОТВЕТ:\n${it.response}`).join('\n\n---\n\n');
+          try {
+            await navigator.clipboard.writeText(txt);
+            showToast('Лог скопирован в буфер обмена', 'ok');
+          } catch (e) {
+            showToast('Не удалось скопировать автоматически', 'info');
+          }
         });
       }
       const btnTourPause = document.getElementById('btn-tour-pause');

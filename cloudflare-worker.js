@@ -1,4 +1,4 @@
-// MinskGe — Посредник для Gemini API + 3-уровневая озвучка (Gemini -> SpeechifyAI Simba 3.5 [нативные русские голоса] -> запасной голос)
+// MinskGe — Посредник для Gemini API + 3-уровневая озвучка (Gemini -> SpeechifyAI Simba 3.5 [нативные русские голоса с ударениями] -> запасной голос)
 // Секреты в Cloudflare (Settings -> Variables and Secrets):
 // 1. GEMINI_API_KEY (обязательно — для текста и голоса Gemini)
 // 2. SPEECHIFY_API_KEY (по желанию — бесплатный ключ с platform.speechify.ai для красивого русского нейроголоса)
@@ -38,8 +38,9 @@ function stripCombiningStress(str) {
 }
 
 async function synthesizeSpeechifyTts(text, apiKey, geminiVoiceName) {
-  const cleanText = stripCombiningStress(text).trim();
-  if (!cleanText) return null;
+  // Сохраняем знаки ударений (\u0301), чтобы Speechify правильно произносил минские названия
+  const stressedText = String(text || '').trim();
+  if (!stressedText) return null;
 
   const voiceId = SPEECHIFY_RU_VOICE_MAP[geminiVoiceName] || 'vasilisa';
 
@@ -50,7 +51,7 @@ async function synthesizeSpeechifyTts(text, apiKey, geminiVoiceName) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      input: cleanText,
+      input: stressedText,
       voice_id: voiceId,
       language: 'ru-RU',
       model: 'simba-3.5',
@@ -70,6 +71,8 @@ async function synthesizeSpeechifyTts(text, apiKey, geminiVoiceName) {
     audioBase64: data.audio_data,
     mimeType: 'audio/mpeg',
     provider: 'speechify',
+    voiceUsed: voiceId,
+    sentText: stressedText,
   };
 }
 
@@ -188,6 +191,8 @@ async function synthesizeFallbackRuTts(text) {
     audioBase64: bytesToBase64(combined),
     mimeType: 'audio/mpeg',
     provider: 'fallback',
+    voiceUsed: 'google-translate',
+    sentText: chunks.join(' '),
   };
 }
 
@@ -203,7 +208,7 @@ export default {
     try {
       const body = await request.json();
 
-      // Режим 1: Озвучка (1. Gemini 3.8 Flash TTS -> 2. SpeechifyAI Simba 3.5 [нативные ru-RU голоса] -> 3. Запасной голос)
+      // Режим 1: Озвучка (1. Gemini 3.8 Flash TTS -> 2. SpeechifyAI Simba 3.5 -> 3. Запасной голос)
       if (body && body.action === 'tts') {
         const text = String(body.text || '').trim().slice(0, 750);
         if (!text) return jsonResp({ error: 'Пустой текст для озвучки' }, 400);
@@ -249,6 +254,8 @@ export default {
                   audioBase64: audioPart.inlineData.data,
                   mimeType: audioPart.inlineData.mimeType || 'audio/wav',
                   provider: 'gemini',
+                  voiceUsed: voiceName,
+                  sentText: geminiPrompt,
                 });
               }
             } else {
@@ -260,7 +267,7 @@ export default {
           }
         }
 
-        // Уровень 2: Бесплатный нативный русский нейроголос SpeechifyAI (vasilisa / tikhon / savva)
+        // Уровень 2: Бесплатный нативный русский нейроголос SpeechifyAI (vasilisa / tikhon / savva) с ударениями
         if (env.SPEECHIFY_API_KEY) {
           try {
             const speechifyAudio = await synthesizeSpeechifyTts(text, env.SPEECHIFY_API_KEY, voiceName);
