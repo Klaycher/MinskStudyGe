@@ -1,12 +1,15 @@
-// MinskGe — Бесплатный посредник для Gemini API (Текст + Живая озвучка со стилями и запасным голосом)
-// Как обновить (1 минута):
-// 1. Откройте ваш Worker на dash.cloudflare.com -> Edit code
-// 2. Замените весь код на этот и нажмите Deploy
-// 3. Секрет GEMINI_API_KEY уже сохранён — менять его не нужно!
+// MinskGe — Посредник для Gemini API + 3-уровневая озвучка (Gemini -> SpeechifyAI Simba 3.5 -> запасной голос)
+// Секреты в Cloudflare (Settings -> Variables and Secrets):
+// 1. GEMINI_API_KEY (обязательно — для текста и голоса Gemini)
+// 2. SPEECHIFY_API_KEY (по желанию — бесплатный ключ с platform.speechify.ai для красивого нейроголоса)
 
 const GEMINI_TEXT_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_TTS_MODEL = 'gemini-3.8-flash-tts';
 const ALLOWED_VOICES = new Set(['Kore', 'Aoede', 'Puck', 'Charon', 'Fenrir', 'Leda', 'Zephyr', 'Orus']);
+const MALE_VOICES = new Set(['Puck', 'Charon', 'Fenrir', 'Orus']);
+
+const SPEECHIFY_API_BASE = 'https://eu.api.speechify.ai';
+let _cachedSpeechifyVoices = null;
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -23,6 +26,87 @@ function jsonResp(obj, status = 200) {
 
 function stripCombiningStress(str) {
   return String(str || '').replace(/\u0301/g, '');
+}
+
+async function resolveSpeechifyRussianVoice(apiKey, preferMale) {
+  if (!_cachedSpeechifyVoices) {
+    let list = [];
+    try {
+      const r = await fetch(`${SPEECHIFY_API_BASE}/v1/voices?type=shared&locale=ru&model=simba-3.5&limit=50`, {
+        headers: { Authorization: `Bearer ${apiKey}` },
+      });
+      if (r.ok) {
+        const data = await r.json();
+        list = Array.isArray(data) ? data : (Array.isArray(data?.voices) ? data.voices : []);
+      }
+    } catch (e) {}
+
+    if (!list.length) {
+      try {
+        const r2 = await fetch(`${SPEECHIFY_API_BASE}/v1/voices?type=shared&limit=100`, {
+          headers: { Authorization: `Bearer ${apiKey}` },
+        });
+        if (r2.ok) {
+          const data2 = await r2.json();
+          const all = Array.isArray(data2) ? data2 : (Array.isArray(data2?.voices) ? data2.voices : []);
+          const ruOnly = all.filter((v) => {
+            const loc = String(v?.locale || v?.language || '').toLowerCase();
+            return loc.startsWith('ru');
+          });
+          list = ruOnly.length ? ruOnly : all;
+        }
+      } catch (e) {}
+    }
+
+    const female = list.find((v) => String(v?.gender || '').toLowerCase() === 'female') || list[0] || null;
+    const male = list.find((v) => String(v?.gender || '').toLowerCase() === 'male') || list[0] || null;
+    if (female || male) {
+      _cachedSpeechifyVoices = {
+        femaleId: female?.id || male?.id || '',
+        maleId: male?.id || female?.id || '',
+      };
+    }
+  }
+
+  if (!_cachedSpeechifyVoices) return '';
+  return preferMale ? (_cachedSpeechifyVoices.maleId || _cachedSpeechifyVoices.femaleId) : (_cachedSpeechifyVoices.femaleId || _cachedSpeechifyVoices.maleId);
+}
+
+async function synthesizeSpeechifyTts(text, apiKey, preferMale) {
+  const cleanText = stripCombiningStress(text).trim();
+  if (!cleanText) return null;
+
+  const voiceId = await resolveSpeechifyRussianVoice(apiKey, preferMale);
+  if (!voiceId) throw new Error('Speechify: не найден русский голос');
+
+  const resp = await fetch(`${SPEECHIFY_API_BASE}/v1/audio/speech`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      input: cleanText,
+      voice_id: voiceId,
+      language: 'ru-RU',
+      model: 'simba-3.5',
+      audio_format: 'mp3',
+    }),
+  });
+
+  if (!resp.ok) {
+    const errText = await resp.text().catch(() => '');
+    throw new Error(`Speechify HTTP ${resp.status}: ${errText.slice(0, 120)}`);
+  }
+
+  const data = await resp.json();
+  if (!data || !data.audio_data) throw new Error('Speechify не вернул аудио');
+
+  return {
+    audioBase64: data.audio_data,
+    mimeType: 'audio/mpeg',
+    provider: 'speechify',
+  };
 }
 
 function splitTextForFallbackTts(text, maxLen = 175) {
@@ -155,12 +239,13 @@ export default {
     try {
       const body = await request.json();
 
-      // Режим 1: Озвучка (Gemini 3.8 Flash TTS со стилем -> при лимите автопереключение на бесплатный русский голос)
+      // Режим 1: Озвучка (1. Gemini 3.8 Flash TTS -> 2. SpeechifyAI Simba 3.5 -> 3. Запасной русский голос)
       if (body && body.action === 'tts') {
         const text = String(body.text || '').trim().slice(0, 750);
         if (!text) return jsonResp({ error: 'Пустой текст для озвучки' }, 400);
         const rawVoice = String(body.voice || 'Kore').trim();
         const voiceName = ALLOWED_VOICES.has(rawVoice) ? rawVoice : 'Kore';
+        const preferMale = MALE_VOICES.has(voiceName);
         const style = String(body.style || '').trim();
 
         let geminiPrompt = text;
@@ -171,6 +256,8 @@ export default {
         }
 
         let lastErr = '';
+
+        // Уровень 1: Студийный голос Gemini 3.8 Flash TTS
         if (env.GEMINI_API_KEY) {
           try {
             const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TTS_MODEL}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
@@ -210,7 +297,19 @@ export default {
           }
         }
 
-        // Автоматический запасной бесплатный русский голос (без суточного лимита Gemini)
+        // Уровень 2: Бесплатный нейроголос SpeechifyAI (Simba 3.5, 333K-500K символов/мес)
+        if (env.SPEECHIFY_API_KEY) {
+          try {
+            const speechifyAudio = await synthesizeSpeechifyTts(text, env.SPEECHIFY_API_KEY, preferMale);
+            if (speechifyAudio && speechifyAudio.audioBase64) {
+              return jsonResp(speechifyAudio);
+            }
+          } catch (spErr) {
+            lastErr = String(spErr && spErr.message ? spErr.message : lastErr || 'Speechify TTS error');
+          }
+        }
+
+        // Уровень 3: Крайний резерв — бесплатный русский голос (без ключей и лимитов)
         try {
           const fallbackAudio = await synthesizeFallbackRuTts(text);
           if (fallbackAudio && fallbackAudio.audioBase64) {
